@@ -218,7 +218,7 @@ exports[`LoginPage - Navegación y Heurísticas de Usabilidad > debe coincidir c
                 class="text-ink-muted text-xs leading-tight"
                 id="usuario-helper"
               >
-                Ingrese el usuario asignado por el administrador. Ej.: Rosa
+                Ejemplo: Rosa
               </p>
             </div>
           </div>

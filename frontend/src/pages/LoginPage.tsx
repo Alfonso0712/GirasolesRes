@@ -204,7 +204,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           onBlur={handleBlurUsuario}
           disabled={isSubmitting}
           placeholder="Ingrese su usuario"
-          helperText="Ingrese el usuario asignado por el administrador. Ej.: Rosa"
+          helperText="Ejemplo: Rosa"
           required
           error={errors.usuario}
           leftIcon={<User className="w-4 h-4" />}
