@@ -184,6 +184,8 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
             error={errores.contrasenaActual}
             placeholder="Ingrese su clave actual"
             inputRef={contrasenaActualRef}
+            autoComplete="current-password"
+            enterKeyHint="next"
           />
 
           <ChangePasswordField
@@ -197,6 +199,8 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
             onToggleMostrar={() => setMostrarNueva(!mostrarNueva)}
             error={errores.nuevaContrasena}
             placeholder="Mínimo 8 caracteres"
+            autoComplete="new-password"
+            enterKeyHint="next"
           />
 
           <ChangePasswordField
@@ -210,6 +214,8 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
             onToggleMostrar={() => setMostrarConfirmar(!mostrarConfirmar)}
             error={errores.confirmarContrasena}
             placeholder="Repita la nueva contraseña"
+            autoComplete="new-password"
+            enterKeyHint="done"
           />
 
           <ChangePasswordFooter
