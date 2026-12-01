@@ -153,7 +153,7 @@ export function App() {
       applyUserHandedness(parsed.usuario);
       setCurrentPage('home');
       if (typeof window !== 'undefined' && (window.location.pathname === '/login' || window.location.pathname === '/forgot-password')) {
-        window.history.replaceState(null, '', '/');
+        window.history.replaceState(null, '', `/${window.location.hash || ''}`);
       }
       setVerificandoSesion(false);
 

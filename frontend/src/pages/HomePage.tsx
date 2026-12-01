@@ -1,9 +1,15 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { MainLayout } from '../layouts/MainLayout';
 import { cajaService } from '../services/cajaService';
 import { useKitchenNotifications } from '../hooks/useKitchenNotifications';
 import { useSessionLifecycle } from '../hooks/useSessionLifecycle';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import {
+  buildHashForPagina,
+  canRoleAccessPagina,
+  normalizePaginaId,
+  parseHashToPagina,
+} from '../config/navigationConfig';
 import type { UserSession } from '../types/auth';
 import type { CajaActualResponseDto } from '../types/caja';
 import { HomeActiveView, HomePageModals } from './home';
@@ -18,14 +24,76 @@ interface HomePageProps {
   paginaInicial?: string;
 }
 
+const MSG_HASH_INVALIDO =
+  'La dirección solicitada no es válida. Se le ha redirigido a la pantalla de inicio.';
+const MSG_HASH_SIN_PERMISO =
+  'Su perfil no cuenta con permisos para acceder a esa sección. Se le ha redirigido a la pantalla de inicio.';
+
 export const HomePage: React.FC<HomePageProps> = ({
   session,
   onLogout,
   onUpdateSession,
   paginaInicial,
 }) => {
-  // RN-124, RV-144, E-346: Todo usuario llega a su pantalla de inicio tras iniciar sesión
-  const [paginaActiva, setPaginaActiva] = useState(paginaInicial || 'inicio');
+  const resolverRutaInicial = (): { pagina: string; aviso: string | null } => {
+    if (paginaInicial) {
+      return { pagina: paginaInicial, aviso: null };
+    }
+    if (typeof window === 'undefined') {
+      return { pagina: 'inicio', aviso: null };
+    }
+    const desdeHash = parseHashToPagina(window.location.hash);
+    if (!desdeHash) {
+      return { pagina: 'inicio', aviso: null };
+    }
+    const check = canRoleAccessPagina(session.rol, desdeHash);
+    if (!check.valid) {
+      return { pagina: 'inicio', aviso: MSG_HASH_INVALIDO };
+    }
+    if (!check.allowed) {
+      return { pagina: 'inicio', aviso: MSG_HASH_SIN_PERMISO };
+    }
+    if (check.normalized === 'pedidos-mesa') {
+      return { pagina: 'mesas', aviso: null };
+    }
+    return { pagina: check.normalized, aviso: null };
+  };
+
+  const inicialRef = useRef<{ pagina: string; aviso: string | null } | null>(null);
+  if (inicialRef.current === null) {
+    inicialRef.current = resolverRutaInicial();
+  }
+
+  // RN-124, RV-144, E-346 + P06: Sincronización de pantalla activa con location.hash
+  const [paginaActiva, setPaginaActivaState] = useState<string>(inicialRef.current.pagina);
+
+  const sincronizarHash = useCallback((pagina: string, replace = false) => {
+    if (typeof window === 'undefined') return;
+    const hashDestino = buildHashForPagina(pagina);
+    if (window.location.hash === hashDestino) return;
+    const urlDestino = `${window.location.pathname}${window.location.search}${hashDestino}`;
+    if (replace) {
+      window.history.replaceState({ pagina: normalizePaginaId(pagina) }, '', urlDestino);
+    } else {
+      window.history.pushState({ pagina: normalizePaginaId(pagina) }, '', urlDestino);
+    }
+  }, []);
+
+  const setPaginaActiva = useCallback(
+    (nuevaPagina: string) => {
+      const normalizada = normalizePaginaId(nuevaPagina);
+      setPaginaActivaState(normalizada);
+      sincronizarHash(normalizada, false);
+    },
+    [sincronizarHash]
+  );
+
+  // Sincronizar hash inicial sin añadir entrada extra al historial
+  useEffect(() => {
+    sincronizarHash(paginaActiva, true);
+    // Solo en el montaje inicial para reflejar la ruta vigente en la URL
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Actualiza dinámicamente el título del navegador según la pantalla activa
   useDocumentTitle(paginaActiva);
@@ -115,8 +183,74 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [mostrarModalPassword, setMostrarModalPassword] = useState(false);
   const [mostrarModalConfiguracion, setMostrarModalConfiguracion] = useState(false);
 
-  // RV-28: Mensaje flotante de confirmación (Toast) durante 4 segundos
-  const [toastMensaje, setToastMensaje] = useState<string | null>(null);
+  // RV-28 + P06: Mensaje flotante de confirmación o aviso formal (4 segundos)
+  const [toastMensaje, setToastMensaje] = useState<string | null>(inicialRef.current.aviso);
+  const [toastTipo, setToastTipo] = useState<'success' | 'warning' | 'error'>(
+    inicialRef.current.aviso ? 'warning' : 'success'
+  );
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const mostrarAvisoTemporal = useCallback(
+    (mensaje: string, tipo: 'success' | 'warning' | 'error' = 'success') => {
+      setToastTipo(tipo);
+      setToastMensaje(mensaje);
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = setTimeout(() => {
+        setToastMensaje(null);
+      }, 4500);
+    },
+    []
+  );
+
+  useEffect(() => {
+    if (inicialRef.current?.aviso) {
+      toastTimerRef.current = setTimeout(() => {
+        setToastMensaje(null);
+      }, 4500);
+    }
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  // P06: Escuchar hashchange y popstate para que Atrás/Adelante y edición manual de hash funcionen con control de permisos
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const handleNavegacionUrl = () => {
+      const desdeHash = parseHashToPagina(window.location.hash) || 'inicio';
+      const check = canRoleAccessPagina(session.rol, desdeHash);
+
+      if (!check.valid) {
+        setPaginaActivaState('inicio');
+        sincronizarHash('inicio', true);
+        mostrarAvisoTemporal(MSG_HASH_INVALIDO, 'warning');
+        return;
+      }
+
+      if (!check.allowed) {
+        setPaginaActivaState('inicio');
+        sincronizarHash('inicio', true);
+        mostrarAvisoTemporal(MSG_HASH_SIN_PERMISO, 'warning');
+        return;
+      }
+
+      if (check.normalized === 'pedidos-mesa' && !mesaSeleccionadaParaPedido) {
+        setPaginaActivaState('mesas');
+        sincronizarHash('mesas', true);
+        return;
+      }
+
+      setPaginaActivaState(check.normalized);
+    };
+
+    window.addEventListener('hashchange', handleNavegacionUrl);
+    window.addEventListener('popstate', handleNavegacionUrl);
+    return () => {
+      window.removeEventListener('hashchange', handleNavegacionUrl);
+      window.removeEventListener('popstate', handleNavegacionUrl);
+    };
+  }, [session.rol, mesaSeleccionadaParaPedido, sincronizarHash, mostrarAvisoTemporal]);
 
   const {
     mostrarModalLogout,
@@ -147,10 +281,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   // Éxito al cambiar contraseña (HU-09 / RF-07 / Vista 3.2)
   const handlePasswordSuccess = (nuevoToken: string, mensaje: string) => {
     onUpdateSession({ ...session, token: nuevoToken });
-    setToastMensaje(mensaje || 'Contraseña actualizada correctamente.');
-    setTimeout(() => {
-      setToastMensaje(null);
-    }, 4000);
+    mostrarAvisoTemporal(mensaje || 'Contraseña actualizada correctamente.', 'success');
   };
 
   // Bloqueo por 5 intentos fallidos consecutivos (RN-17 / E-51)
@@ -288,6 +419,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         setAvisoNuevaComandaCocinero={setAvisoNuevaComandaCocinero}
         setPaginaActiva={setPaginaActiva}
         toastMensaje={toastMensaje}
+        toastTipo={toastTipo}
         setToastMensaje={setToastMensaje}
       />
     </MainLayout>

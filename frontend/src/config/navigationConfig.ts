@@ -213,3 +213,86 @@ export function resolveBreadcrumbs(paginaActiva: string): BreadcrumbResolution {
   const { section, page } = resolveNavigation(paginaActiva);
   return { section, page };
 }
+
+const ALL_ROLES: RolUsuario[] = ['Administrador', 'Cajero', 'Mozo', 'Cocinero'];
+
+/**
+ * Normaliza un identificador de página o segmento de hash a su ruta canónica interna.
+ */
+export function normalizePaginaId(raw: string): string {
+  const clean = raw
+    .trim()
+    .replace(/^#/, '')
+    .replace(/^\/+/, '')
+    .replace(/\/+$/, '')
+    .split('/')[0]
+    .toLowerCase();
+
+  if (!clean || clean === 'dashboard') return 'inicio';
+  if (clean === 'cobros') return 'caja';
+  if (clean === 'pedido-llevar') return 'pedidos-llevar';
+  if (clean === 'pedido-mesa') return 'pedidos-mesa';
+  return clean;
+}
+
+/**
+ * Devuelve los roles autorizados para una ruta interna reutilizando NAVIGATION_GROUPS,
+ * o null si la ruta no existe en el sistema.
+ */
+export function getAllowedRolesForPagina(pagina: string): RolUsuario[] | null {
+  const normalized = normalizePaginaId(pagina);
+
+  if (normalized === 'inicio' || normalized === 'configuracion') {
+    return ALL_ROLES;
+  }
+  if (normalized === 'pedidos-llevar') {
+    return ['Cajero'];
+  }
+  if (normalized === 'pedidos-mesa') {
+    return ['Administrador', 'Mozo'];
+  }
+
+  for (const group of NAVIGATION_GROUPS) {
+    for (const item of group.items) {
+      if (item.id === normalized || item.matchPaths?.includes(normalized)) {
+        return item.roles;
+      }
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Evalúa si una ruta existe y si el rol indicado tiene permiso para abrirla.
+ */
+export function canRoleAccessPagina(
+  rol: RolUsuario,
+  pagina: string
+): { valid: boolean; allowed: boolean; normalized: string } {
+  const normalized = normalizePaginaId(pagina);
+  const roles = getAllowedRolesForPagina(normalized);
+  if (!roles) {
+    return { valid: false, allowed: false, normalized };
+  }
+  return { valid: true, allowed: roles.includes(rol), normalized };
+}
+
+/**
+ * Extrae el identificador de página desde window.location.hash (ej. "#/mesas" -> "mesas").
+ * Devuelve null cuando no hay hash específico.
+ */
+export function parseHashToPagina(hash: string): string | null {
+  const trimmed = (hash || '').trim();
+  if (!trimmed || trimmed === '#' || trimmed === '#/') {
+    return null;
+  }
+  return normalizePaginaId(trimmed);
+}
+
+/**
+ * Construye el hash canónico para una página interna (ej. "mesas" -> "#/mesas").
+ */
+export function buildHashForPagina(pagina: string): string {
+  return `#/${normalizePaginaId(pagina)}`;
+}

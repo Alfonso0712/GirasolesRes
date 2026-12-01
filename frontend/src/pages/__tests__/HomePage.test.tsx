@@ -19,6 +19,7 @@ describe('HomePage - Pruebas de Caracterización y Layout Principal', () => {
 
   beforeEach(() => {
     vi.restoreAllMocks();
+    window.history.replaceState(null, '', '/');
     vi.spyOn(cajaService, 'obtenerActual').mockResolvedValue({
       estado: 'abierta',
       apertura: {
@@ -247,5 +248,70 @@ describe('HomePage - Pruebas de Caracterización y Layout Principal', () => {
     );
     const avisoSinAnimacion = screen.getByTestId('aviso-pedidos-listos-mozo');
     expect(avisoSinAnimacion.className).not.toContain('animate-pulse');
+  });
+
+  it('P06: mantiene la página interna al recargar con location.hash y soporta Atrás/Adelante', async () => {
+    window.history.replaceState(null, '', '/#/configuracion');
+
+    render(
+      <HomePage
+        session={mockSession}
+        onLogout={vi.fn()}
+        onUpdateSession={vi.fn()}
+      />
+    );
+
+    await waitFor(() => {
+      expect(document.title).toBe('Configuración - Girasoles');
+      expect(window.location.hash).toBe('#/configuracion');
+    });
+
+    // Simular navegación Atrás hacia #/inicio mediante hashchange/popstate
+    window.history.replaceState(null, '', '/#/inicio');
+    window.dispatchEvent(new Event('popstate'));
+
+    await waitFor(() => {
+      expect(document.title).toBe('Inicio - Girasoles');
+      expect(window.location.hash).toBe('#/inicio');
+    });
+  });
+
+  it('P06: redirige al inicio con aviso formal si el rol no tiene permiso o el hash es inválido', async () => {
+    const mozoSession: UserSession = {
+      token: 'jwt-mozo',
+      usuario: 'mozo01',
+      nombre: 'Mario Mozo',
+      rol: 'Mozo',
+    };
+    vi.spyOn(inicioService, 'obtenerInicio').mockResolvedValue({
+      rol: 'Mozo',
+      fecha: '2026-10-30',
+      bloques: {},
+    });
+
+    window.history.replaceState(null, '', '/#/reportes');
+
+    render(
+      <HomePage
+        session={mozoSession}
+        onLogout={vi.fn()}
+        onUpdateSession={vi.fn()}
+      />
+    );
+
+    await waitFor(() => {
+      expect(window.location.hash).toBe('#/inicio');
+      expect(document.title).toBe('Inicio - Girasoles');
+    });
+    expect(screen.getByRole('alert')).toHaveTextContent(/no cuenta con permisos/i);
+
+    // Simular edición manual a hash inválido
+    window.history.replaceState(null, '', '/#/ruta-inexistente');
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+
+    await waitFor(() => {
+      expect(window.location.hash).toBe('#/inicio');
+      expect(screen.getByRole('alert')).toHaveTextContent(/no es válida/i);
+    });
   });
 });
