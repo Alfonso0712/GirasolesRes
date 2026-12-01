@@ -969,7 +969,7 @@ public class CorreccionesTrazabilidadUnitTests
 
     // ------------------------------------------------------------------------
 
-    // PUNTO 3: CAPACIDAD DE MESA ELIMINADA POR COMPLETO
+    // PUNTO 3 (Actualizado por P32): CAPACIDAD DE MESA ESTRICTAMENTE OPCIONAL (NULLABLE)
 
     // ------------------------------------------------------------------------
 
@@ -999,11 +999,11 @@ public class CorreccionesTrazabilidadUnitTests
 
         {
 
-            var props = tipo.GetProperties();
+            var propCapacidad = tipo.GetProperties().FirstOrDefault(p => p.Name.ToLowerInvariant().Contains("capacidad"));
 
-            var tieneCapacidad = props.Any(p => p.Name.ToLowerInvariant().Contains("capacidad"));
+            Assert.NotNull(propCapacidad);
 
-            Assert.False(tieneCapacidad, $"El tipo {tipo.Name} no debe contener ninguna propiedad de capacidad.");
+            Assert.Equal(typeof(int?), propCapacidad!.PropertyType);
 
         }
 
@@ -1014,6 +1014,10 @@ public class CorreccionesTrazabilidadUnitTests
         Assert.Equal("Mesa Salón 1", mesa.Mes_Nombre);
 
         Assert.Equal(EstadoOcupacionMesa.Libre, mesa.Mes_Ocupacion);
+
+        Assert.Null(mesa.Mes_Capacidad);
+
+        Assert.Null(mesa.Mes_Zona);
 
     }
 
