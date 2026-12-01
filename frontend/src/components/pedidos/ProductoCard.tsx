@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { Plus, Minus } from 'lucide-react';
+import { Plus, Minus, Ban } from 'lucide-react';
 import { Tooltip } from '../ui';
 import { formatCategoriaLabel } from '../../utils/formatCategory';
 import { obtenerIconoCategoria } from '../../config/categoriaIconos';
@@ -99,125 +99,101 @@ export const ProductoCard: React.FC<ProductoCardProps> = ({
 
   return (
     <div
-      className={`p-3.5 rounded-xl border transition-colors flex flex-col justify-between relative ${
+      className={`p-3.5 rounded-xl border transition-colors flex items-start gap-3 relative ${
         esAgotado
-          ? 'bg-neutral-100/70 border-neutral-300/80 text-neutral-500 select-none opacity-65'
+          ? 'bg-neutral-100/70 border-neutral-300/80 select-none'
           : cantEnBorrador > 0
           ? 'bg-amber-50/40 border-accent ring-1 ring-inset ring-accent/30'
           : 'bg-surface border-neutral-200 hover:border-neutral-300'
       }`}
     >
-      {cantEnBorrador > 0 && !esAgotado && (
-        <span className="absolute top-2 right-2 bg-primary text-white text-xs font-bold min-w-6 h-6 px-1.5 rounded-full flex items-center justify-center z-10 tabular-nums pointer-events-none">
-          {cantEnBorrador}
-        </span>
-      )}
-
+      {/* Bloque izquierdo: miniatura de 80 px (foto o ícono de categoría en surface-warm) */}
       {imagenUrl ? (
-        <div className="flex items-start gap-3">
-          <img
-            src={resolveApiUrl(imagenUrl)}
-            alt={nombre}
-            loading="lazy"
-            decoding="async"
-            className="w-16 h-16 rounded-lg object-cover border border-neutral-200 shrink-0"
-          />
-          <div className="min-w-0 flex-1">
-            <div className={`flex items-start justify-between gap-2 ${!esAgotado ? 'pr-7' : ''}`}>
-              <Tooltip content={esTruncado ? nombre : null}>
-                <h4
-                  ref={titleRef}
-                  tabIndex={esTruncado ? 0 : undefined}
-                  className="font-sans text-base font-semibold text-ink leading-snug line-clamp-2 break-words min-w-0 flex-1"
-                >
-                  {nombre}
-                </h4>
-              </Tooltip>
-              {esAgotado && (
-                <span className="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 shadow-2xs">
-                  Agotado
-                </span>
-              )}
-            </div>
-
-            {mostrarCategoria && categoria && (
-              <span className="block text-xs text-ink-muted mt-0.5">
-                {formatCategoriaLabel(categoria)}
-              </span>
-            )}
-            {renderInfoOpcional()}
-          </div>
-        </div>
+        <img
+          src={resolveApiUrl(imagenUrl)}
+          alt={nombre}
+          loading="lazy"
+          decoding="async"
+          className="w-20 h-20 rounded-xl object-cover border border-neutral-200 shrink-0"
+        />
       ) : (
-        <div className="flex items-start gap-2.5">
-          <div
-            aria-hidden="true"
-            className="w-9 h-9 rounded-lg bg-amber-50/70 border border-amber-200/60 text-accent flex items-center justify-center shrink-0 mt-0.5"
-          >
-            <IconoCategoriaRespaldo className="w-4 h-4" aria-hidden="true" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className={`flex items-start justify-between gap-2 ${!esAgotado ? 'pr-7' : ''}`}>
-              <Tooltip content={esTruncado ? nombre : null}>
-                <h4
-                  ref={titleRef}
-                  tabIndex={esTruncado ? 0 : undefined}
-                  className="font-sans text-base font-semibold text-ink leading-snug line-clamp-2 break-words min-w-0 flex-1"
-                >
-                  {nombre}
-                </h4>
-              </Tooltip>
-              {esAgotado && (
-                <span className="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 shadow-2xs">
-                  Agotado
-                </span>
-              )}
-            </div>
-
-            {mostrarCategoria && categoria && (
-              <span className="block text-xs text-ink-muted mt-0.5">
-                {formatCategoriaLabel(categoria)}
-              </span>
-            )}
-            {renderInfoOpcional()}
-          </div>
+        <div
+          aria-hidden="true"
+          className="w-20 h-20 rounded-xl bg-surface-warm border border-neutral-200/80 text-accent flex items-center justify-center shrink-0"
+        >
+          <IconoCategoriaRespaldo className="w-7 h-7" aria-hidden="true" />
         </div>
       )}
 
-      <div className="mt-auto pt-3 border-t border-neutral-100 flex items-center justify-between gap-2">
-        <span className="font-sans text-base font-bold text-accent tabular-nums whitespace-nowrap shrink-0">
+      {/* Bloque central: nombre, categoría opcional, descripción y etiquetas */}
+      <div className="min-w-0 flex-1 flex flex-col justify-center">
+        <Tooltip content={esTruncado ? nombre : null}>
+          <h4
+            ref={titleRef}
+            tabIndex={esTruncado ? 0 : undefined}
+            className="font-sans text-base font-semibold text-ink leading-snug line-clamp-2 break-words min-w-0"
+          >
+            {nombre}
+          </h4>
+        </Tooltip>
+
+        {mostrarCategoria && categoria && (
+          <span className="block text-xs text-ink-muted mt-0.5">
+            {formatCategoriaLabel(categoria)}
+          </span>
+        )}
+        {renderInfoOpcional()}
+      </div>
+
+      {/* Bloque derecho: precio alineado con el nombre y controles/estado */}
+      <div className="flex flex-col items-end justify-between gap-2.5 shrink-0 self-stretch">
+        <span
+          className={`font-sans text-base font-semibold tabular-nums whitespace-nowrap leading-snug ${
+            esAgotado ? 'text-ink-muted' : 'text-accent'
+          }`}
+        >
           S/ {precio.toFixed(2)}
         </span>
 
-        <div className="flex items-center gap-1.5 shrink-0 h-9">
-          {cantEnBorrador > 0 && onDisminuir && (
+        {esAgotado ? (
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-300 shrink-0">
+            <Ban className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Agotado</span>
+          </span>
+        ) : (
+          <div className="flex items-center gap-1.5 shrink-0">
+            {cantEnBorrador > 0 && onDisminuir && (
+              <button
+                type="button"
+                onClick={onDisminuir}
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border border-neutral-300 bg-surface hover:bg-neutral-50 text-neutral-700 flex items-center justify-center transition-colors cursor-pointer"
+                aria-label={`Disminuir ${nombre}`}
+                title="Disminuir cantidad"
+              >
+                <Minus className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
+              </button>
+            )}
+
+            {cantEnBorrador > 0 && (
+              <span
+                aria-label={`${cantEnBorrador} en el pedido`}
+                className="min-w-7 px-1.5 h-7 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center tabular-nums"
+              >
+                {cantEnBorrador}
+              </span>
+            )}
+
             <button
               type="button"
-              onClick={onDisminuir}
-              className="w-9 h-9 rounded-lg border border-neutral-300 bg-surface hover:bg-neutral-50 text-neutral-700 flex items-center justify-center transition-colors cursor-pointer"
-              aria-label={`Disminuir ${nombre}`}
-              title="Disminuir cantidad"
+              onClick={onAgregar}
+              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center transition-colors bg-primary hover:bg-primary-hover text-white cursor-pointer"
+              aria-label={`Agregar ${nombre}`}
+              title="Agregar plato al pedido"
             >
-              <Minus className="w-4 h-4 stroke-[2.5]" />
+              <Plus className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
             </button>
-          )}
-
-          <button
-            type="button"
-            onClick={onAgregar}
-            disabled={esAgotado}
-            aria-disabled={esAgotado}
-            className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors ${
-              esAgotado
-                ? 'bg-neutral-200 text-neutral-500 border border-neutral-300 cursor-not-allowed opacity-60'
-                : 'bg-primary hover:bg-primary-hover text-white cursor-pointer'
-            }`}
-            aria-label={`Agregar ${nombre}`}
-            title={esAgotado ? 'Plato agotado - No disponible' : 'Agregar plato al pedido'}
-          >
-            <Plus className="w-4 h-4 stroke-[2.5]" />
-          </button>
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );

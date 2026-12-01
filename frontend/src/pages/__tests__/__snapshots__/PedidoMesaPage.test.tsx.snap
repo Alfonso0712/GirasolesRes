@@ -110,7 +110,7 @@ exports[`PedidoMesaPage - Pruebas de Caracterización y Toma de Pedidos > debe r
           class="flex-1 flex flex-col min-h-0 lg:overflow-hidden bg-surface rounded-2xl border border-neutral-200/80 p-4 sm:p-5 shadow-2xs"
         >
           <div
-            class="shrink-0 flex flex-col sm:flex-row gap-3 mb-3"
+            class="shrink-0 flex flex-col sm:flex-row gap-3 mb-4"
           >
             <div
               class="relative flex-1 min-w-0"
@@ -139,7 +139,7 @@ exports[`PedidoMesaPage - Pruebas de Caracterización y Toma de Pedidos > debe r
               </svg>
               <input
                 aria-label="Buscar plato o bebida"
-                class="w-full min-h-[42px] pl-9 pr-8 py-2 text-xs sm:text-sm rounded-xl border border-neutral-200 bg-surface text-ink placeholder:text-neutral-500 focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+                class="w-full min-h-[44px] pl-10 pr-11 py-2 text-xs sm:text-sm rounded-xl border border-neutral-200 bg-surface text-ink placeholder:text-neutral-500 focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
                 placeholder="Buscar plato o bebida..."
                 type="text"
                 value=""
@@ -201,22 +201,22 @@ exports[`PedidoMesaPage - Pruebas de Caracterización y Toma de Pedidos > debe r
           >
             <nav
               aria-label="Categorías del catálogo"
-              class="sticky top-0 z-20 bg-surface pt-1 pb-1.5 mb-3 border-b border-line-soft/80 shrink-0"
+              class="sticky top-0 z-20 bg-surface pt-1.5 pb-2 mb-4 border-b border-line-soft/80 shrink-0"
             >
               <div
                 class="relative"
               >
                 <div
-                  class="flex items-center gap-1.5 overflow-x-auto pb-1.5 scroll-thin"
+                  class="flex items-center gap-2 overflow-x-auto pb-1.5 scroll-thin"
                 >
                   <button
                     aria-current="true"
-                    class="px-3.5 py-2 min-h-[44px] rounded-full text-xs font-semibold tracking-wide whitespace-nowrap transition-all cursor-pointer inline-flex items-center gap-1.5 focus:outline-hidden focus:ring-2 focus:ring-accent/40 bg-sidebar text-white shadow-xs"
+                    class="px-3.5 py-2 min-h-[44px] rounded-full text-xs tracking-wide whitespace-nowrap transition-all cursor-pointer inline-flex items-center gap-1.5 focus:outline-hidden focus:ring-2 focus:ring-accent/40 bg-sidebar text-white font-bold border-2 border-sidebar shadow-xs"
                     type="button"
                   >
                     <svg
                       aria-hidden="true"
-                      class="lucide lucide-layout-grid w-3.5 h-3.5 shrink-0"
+                      class="lucide lucide-layout-grid w-4 h-4 shrink-0 stroke-[2.25]"
                       fill="none"
                       height="24"
                       stroke="currentColor"
@@ -259,14 +259,31 @@ exports[`PedidoMesaPage - Pruebas de Caracterización y Toma de Pedidos > debe r
                     <span>
                       Todas
                     </span>
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-check w-3.5 h-3.5 shrink-0 stroke-[2.5]"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M20 6 9 17l-5-5"
+                      />
+                    </svg>
                   </button>
                   <button
-                    class="px-3.5 py-2 min-h-[44px] rounded-full text-xs font-semibold tracking-wide whitespace-nowrap transition-all cursor-pointer inline-flex items-center gap-1.5 focus:outline-hidden focus:ring-2 focus:ring-accent/40 bg-neutral-100 hover:bg-neutral-200 text-ink-muted hover:text-ink"
+                    class="px-3.5 py-2 min-h-[44px] rounded-full text-xs tracking-wide whitespace-nowrap transition-all cursor-pointer inline-flex items-center gap-1.5 focus:outline-hidden focus:ring-2 focus:ring-accent/40 bg-neutral-100 hover:bg-neutral-200 text-ink-muted hover:text-ink font-medium border border-neutral-200"
                     type="button"
                   >
                     <svg
                       aria-hidden="true"
-                      class="lucide lucide-utensils-crossed lucide-fork-knife-crossed w-3.5 h-3.5 shrink-0"
+                      class="lucide lucide-utensils-crossed lucide-fork-knife-crossed w-4 h-4 shrink-0"
                       fill="none"
                       height="24"
                       stroke="currentColor"
@@ -298,7 +315,7 @@ exports[`PedidoMesaPage - Pruebas de Caracterización y Toma de Pedidos > debe r
               </div>
             </nav>
             <div
-              class="space-y-6 pb-4"
+              class="space-y-6 pt-1 pb-24 lg:pb-4"
             >
               <div
                 class="scroll-mt-16"
@@ -315,75 +332,66 @@ exports[`PedidoMesaPage - Pruebas de Caracterización y Toma de Pedidos > debe r
                   />
                 </h3>
                 <div
-                  class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-3"
+                  class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3.5"
                 >
                   <div
-                    class="p-3.5 rounded-xl border transition-colors flex flex-col justify-between relative bg-surface border-neutral-200 hover:border-neutral-300"
+                    class="p-3.5 rounded-xl border transition-colors flex items-start gap-3 relative bg-surface border-neutral-200 hover:border-neutral-300"
                   >
                     <div
-                      class="flex items-start gap-2.5"
+                      aria-hidden="true"
+                      class="w-20 h-20 rounded-xl bg-surface-warm border border-neutral-200/80 text-accent flex items-center justify-center shrink-0"
                     >
-                      <div
+                      <svg
                         aria-hidden="true"
-                        class="w-9 h-9 rounded-lg bg-amber-50/70 border border-amber-200/60 text-accent flex items-center justify-center shrink-0 mt-0.5"
+                        class="lucide lucide-utensils-crossed lucide-fork-knife-crossed w-7 h-7"
+                        fill="none"
+                        height="24"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                        width="24"
+                        xmlns="http://www.w3.org/2000/svg"
                       >
-                        <svg
-                          aria-hidden="true"
-                          class="lucide lucide-utensils-crossed lucide-fork-knife-crossed w-4 h-4"
-                          fill="none"
-                          height="24"
-                          stroke="currentColor"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          viewBox="0 0 24 24"
-                          width="24"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8"
-                          />
-                          <path
-                            d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7"
-                          />
-                          <path
-                            d="m2.1 21.8 6.4-6.3"
-                          />
-                          <path
-                            d="m19 5-7 7"
-                          />
-                        </svg>
-                      </div>
-                      <div
-                        class="min-w-0 flex-1"
-                      >
-                        <div
-                          class="flex items-start justify-between gap-2 pr-7"
-                        >
-                          <h4
-                            class="font-sans text-base font-semibold text-ink leading-snug line-clamp-2 break-words min-w-0 flex-1"
-                          >
-                            Ceviche Clásico
-                          </h4>
-                        </div>
-                      </div>
+                        <path
+                          d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8"
+                        />
+                        <path
+                          d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7"
+                        />
+                        <path
+                          d="m2.1 21.8 6.4-6.3"
+                        />
+                        <path
+                          d="m19 5-7 7"
+                        />
+                      </svg>
                     </div>
                     <div
-                      class="mt-auto pt-3 border-t border-neutral-100 flex items-center justify-between gap-2"
+                      class="min-w-0 flex-1 flex flex-col justify-center"
+                    >
+                      <h4
+                        class="font-sans text-base font-semibold text-ink leading-snug line-clamp-2 break-words min-w-0"
+                      >
+                        Ceviche Clásico
+                      </h4>
+                    </div>
+                    <div
+                      class="flex flex-col items-end justify-between gap-2.5 shrink-0 self-stretch"
                     >
                       <span
-                        class="font-sans text-base font-bold text-accent tabular-nums whitespace-nowrap shrink-0"
+                        class="font-sans text-base font-semibold tabular-nums whitespace-nowrap leading-snug text-accent"
                       >
                         S/ 
                         32.00
                       </span>
                       <div
-                        class="flex items-center gap-1.5 shrink-0 h-9"
+                        class="flex items-center gap-1.5 shrink-0"
                       >
                         <button
-                          aria-disabled="false"
                           aria-label="Agregar Ceviche Clásico"
-                          class="w-9 h-9 rounded-lg flex items-center justify-center transition-colors bg-primary hover:bg-primary-hover text-white cursor-pointer"
+                          class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center transition-colors bg-primary hover:bg-primary-hover text-white cursor-pointer"
                           title="Agregar plato al pedido"
                           type="button"
                         >

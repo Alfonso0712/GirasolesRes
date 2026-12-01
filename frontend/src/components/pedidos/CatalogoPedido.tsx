@@ -12,7 +12,7 @@ import type { MenuCompletoDia } from '../../types/menuDia';
 import type { ProductoMenuPedido, LineaBorrador } from '../../types/pedido';
 
 const CATALOGO_GRID_CLASS =
-  'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-3';
+  'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3.5';
 
 const ROLES_COMPONENTE_SET = new Set<string>(
   ROLES_COMPONENTE.map((r) => r.valor.toLowerCase())
@@ -219,9 +219,9 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
   return (
     <div className="flex-1 flex flex-col min-h-0 lg:overflow-hidden bg-surface rounded-2xl border border-neutral-200/80 p-4 sm:p-5 shadow-2xs">
       {/* Barra de Búsqueda + Campo Contextual */}
-      <div className="shrink-0 flex flex-col sm:flex-row gap-3 mb-3">
+      <div className="shrink-0 flex flex-col sm:flex-row gap-3 mb-4">
         <div className="relative flex-1 min-w-0">
-          <Search className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
           <input
             ref={searchInputRef}
             type="text"
@@ -229,7 +229,7 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
             onChange={(e) => onBusquedaChange(e.target.value)}
             placeholder="Buscar plato o bebida..."
             aria-label="Buscar plato o bebida"
-            className="w-full min-h-[42px] pl-9 pr-8 py-2 text-xs sm:text-sm rounded-xl border border-neutral-200 bg-surface text-ink placeholder:text-neutral-500 focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+            className="w-full min-h-[44px] pl-10 pr-11 py-2 text-xs sm:text-sm rounded-xl border border-neutral-200 bg-surface text-ink placeholder:text-neutral-500 focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
           />
           {!busqueda && (
             <kbd
@@ -245,7 +245,7 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
               onClick={() => onBusquedaChange('')}
               aria-label="Limpiar búsqueda"
               title="Limpiar búsqueda"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-neutral-700 text-sm cursor-pointer"
+              className="absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-neutral-500 hover:text-neutral-700 text-base cursor-pointer rounded-lg"
             >
               ×
             </button>
@@ -273,7 +273,7 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div
                 key={`catalogo-skeleton-${i}`}
-                className="p-4 rounded-xl border border-neutral-200 bg-neutral-50/50 animate-pulse h-28 flex flex-col justify-between"
+                className="p-4 rounded-xl border border-neutral-200 bg-neutral-50/50 animate-pulse motion-reduce:animate-none h-28 flex flex-col justify-between"
               >
                 <div className="h-4 bg-neutral-200 rounded-md w-3/4" />
                 <div className="h-3 bg-neutral-200 rounded-md w-1/2" />
@@ -339,7 +339,7 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
             />
           )
         ) : (
-          <div className="space-y-6 pb-4">
+          <div className="space-y-6 pt-1 pb-24 lg:pb-4">
             {/* P26: Bloque de Platos Más Pedidos */}
             {masPedidosFiltrados.length > 0 && (
               <div
