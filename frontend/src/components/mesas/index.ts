@@ -1,4 +1,5 @@
 export * from './MesaCard';
+export * from './MesaEstadoLeyenda';
 export * from './MesaFormModal';
 export * from './MesaConfirmModal';
 export * from './SelectorPedidoModal';

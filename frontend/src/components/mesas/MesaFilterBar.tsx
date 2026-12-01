@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Filter, Eye, EyeOff, Search, UserCheck, X } from 'lucide-react';
+import { Check, Filter, Eye, EyeOff, Search, UserCheck, X } from 'lucide-react';
 import type { FiltroEstadoMesa, ResumenMesas } from '../../types/mesa';
 import { esElementoEditable } from '../../utils/keyboardShortcuts';
 
@@ -85,13 +85,14 @@ export const MesaFilterBar: React.FC<MesaFilterBarProps> = ({
               type="button"
               aria-pressed={activo}
               onClick={() => onFiltroEstadoChange(estado)}
-              className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer min-h-[38px] tabular-nums ${
+              className={`px-3.5 py-2 rounded-full text-xs transition-colors cursor-pointer min-h-[44px] inline-flex items-center gap-1.5 tabular-nums ${
                 activo
-                  ? 'bg-ink-fill text-white font-semibold shadow-2xs'
-                  : 'text-ink-muted hover:bg-neutral-100 hover:text-ink'
+                  ? 'bg-ink-fill text-white font-bold border-2 border-ink-fill shadow-2xs'
+                  : 'bg-surface text-ink-muted font-medium border border-neutral-200 hover:bg-neutral-100 hover:text-ink'
               }`}
             >
-              {conteo !== undefined ? `${labels[estado]} ${conteo}` : labels[estado]}
+              {activo && <Check className="w-3.5 h-3.5 shrink-0 stroke-[2.5]" aria-hidden="true" />}
+              <span>{conteo !== undefined ? `${labels[estado]} ${conteo}` : labels[estado]}</span>
             </button>
           );
         })}
@@ -102,14 +103,15 @@ export const MesaFilterBar: React.FC<MesaFilterBarProps> = ({
             type="button"
             aria-pressed={soloMisMesas}
             onClick={() => onSoloMisMesasChange(!soloMisMesas)}
-            className={`ml-1 px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer min-h-[38px] inline-flex items-center gap-1.5 tabular-nums border ${
+            className={`ml-1 px-3.5 py-2 rounded-full text-xs transition-colors cursor-pointer min-h-[44px] inline-flex items-center gap-1.5 tabular-nums ${
               soloMisMesas
-                ? 'bg-primary text-white border-primary font-semibold shadow-2xs'
-                : 'bg-surface text-ink-muted border-neutral-200 hover:bg-neutral-100 hover:text-ink'
+                ? 'bg-primary text-white border-2 border-primary font-bold shadow-2xs'
+                : 'bg-surface text-ink-muted border border-neutral-200 font-medium hover:bg-neutral-100 hover:text-ink'
             }`}
           >
             <UserCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>Mis mesas {cantidadMisMesas}</span>
+            {soloMisMesas && <Check className="w-3.5 h-3.5 shrink-0 stroke-[2.5]" aria-hidden="true" />}
           </button>
         )}
       </div>
@@ -138,7 +140,7 @@ export const MesaFilterBar: React.FC<MesaFilterBarProps> = ({
                 }
               }}
               placeholder="Buscar mesa…"
-              className="w-full pl-9 pr-8 py-1.5 min-h-[38px] rounded-xl border border-neutral-200 bg-canvas text-xs text-ink placeholder:text-ink-muted focus:outline-hidden focus:border-accent focus:ring-2 focus:ring-accent/20 transition-colors"
+              className="w-full pl-9 pr-11 py-2 min-h-[44px] rounded-xl border border-neutral-200 bg-canvas text-xs text-ink placeholder:text-ink-muted focus:outline-hidden focus:border-accent focus:ring-2 focus:ring-accent/20 transition-colors"
             />
             {!busqueda && (
               <kbd
@@ -154,7 +156,7 @@ export const MesaFilterBar: React.FC<MesaFilterBarProps> = ({
                 onClick={() => onBusquedaChange('')}
                 aria-label="Limpiar búsqueda de mesa"
                 title="Limpiar búsqueda (Esc)"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-ink-muted hover:text-ink hover:bg-neutral-200/70 transition-colors cursor-pointer"
+                className="absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-ink-muted hover:text-ink hover:bg-neutral-200/70 transition-colors cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
@@ -172,7 +174,7 @@ export const MesaFilterBar: React.FC<MesaFilterBarProps> = ({
               id="filtro-zona-mesas"
               value={filtroZona}
               onChange={(e) => onFiltroZonaChange(e.target.value)}
-              className="px-2.5 py-1.5 min-h-[38px] rounded-xl border border-neutral-200 bg-canvas text-xs text-ink font-medium focus:outline-hidden focus:border-accent focus:ring-2 focus:ring-accent/20 cursor-pointer"
+              className="px-3 py-2 min-h-[44px] rounded-xl border border-neutral-200 bg-canvas text-xs text-ink font-medium focus:outline-hidden focus:border-accent focus:ring-2 focus:ring-accent/20 cursor-pointer"
             >
               <option value="todas">Todas las zonas</option>
               {zonasDisponibles.map((z) => (
@@ -186,7 +188,7 @@ export const MesaFilterBar: React.FC<MesaFilterBarProps> = ({
 
         {/* Interruptor "Mostrar inactivas" (Solo Administrador, RF-18) */}
         {esAdmin && (
-          <label className="flex items-center gap-2 cursor-pointer select-none text-xs text-ink font-medium shrink-0">
+          <label className="flex items-center gap-2 min-h-[44px] cursor-pointer select-none text-xs text-ink font-medium shrink-0">
             <input
               type="checkbox"
               checked={mostrarInactivas}

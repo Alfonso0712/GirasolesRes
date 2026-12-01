@@ -7,12 +7,60 @@ import {
   PowerOff,
   Edit2,
   PlusCircle,
-  ShoppingBag
+  ShoppingBag,
+  User
 } from 'lucide-react';
 import { SolesIcon } from '../ui/SolesIcon';
 import { UMBRAL_MESA_DEMORA_MIN } from '../../config/mesasConfig';
 import { formatDecimal } from '../../utils/formatters';
 import type { MesaItem } from '../../types/mesa';
+
+export type EstadoVisualMesaKey = 'libre' | 'ocupada' | 'inactiva';
+
+export interface EstadoVisualMesaConfig {
+  key: EstadoVisualMesaKey;
+  label: string;
+  cardClass: string;
+  badgeClass: string;
+  indicadorClass: string;
+  Icono: typeof CheckCircle2;
+}
+
+export const MESA_ESTADOS_VISUALES: readonly EstadoVisualMesaConfig[] = [
+  {
+    key: 'libre',
+    label: 'Libre',
+    cardClass:
+      'bg-emerald-50/40 border-emerald-200/90 border-l-4 border-l-emerald-500 text-emerald-950 shadow-2xs hover:border-emerald-400 hover:shadow-md',
+    badgeClass: 'bg-emerald-100/80 text-emerald-800 border-emerald-200',
+    indicadorClass: 'bg-emerald-500',
+    Icono: CheckCircle2,
+  },
+  {
+    key: 'ocupada',
+    label: 'Ocupada',
+    cardClass:
+      'bg-amber-50/40 border-amber-200/90 border-l-4 border-l-amber-500 text-amber-950 shadow-2xs hover:border-amber-400 hover:shadow-md',
+    badgeClass: 'bg-amber-100/80 text-accent border-amber-200',
+    indicadorClass: 'bg-amber-500',
+    Icono: Clock,
+  },
+  {
+    key: 'inactiva',
+    label: 'Inactiva',
+    cardClass:
+      'bg-neutral-100/70 border-neutral-200/80 border-l-4 border-l-neutral-400 text-neutral-500 opacity-80',
+    badgeClass: 'bg-neutral-200/60 text-neutral-500 border-neutral-300',
+    indicadorClass: 'bg-neutral-400',
+    Icono: PowerOff,
+  },
+] as const;
+
+const MESA_ESTADOS_MAP: Record<EstadoVisualMesaKey, EstadoVisualMesaConfig> = {
+  libre: MESA_ESTADOS_VISUALES[0],
+  ocupada: MESA_ESTADOS_VISUALES[1],
+  inactiva: MESA_ESTADOS_VISUALES[2],
+};
 
 interface MesaCardProps {
   mesa: MesaItem;
@@ -67,27 +115,24 @@ export const MesaCard: React.FC<MesaCardProps> = ({
   const esInactiva = !mesa.activa;
 
   // RV-58: Colorimetría semántica e icono diferenciado según Design System
-  let estiloCard = 'bg-surface border-neutral-200/90 text-neutral-800 shadow-2xs hover:shadow-md';
-  let badgeColor = 'bg-neutral-100 text-neutral-600 border-neutral-200';
-  let IconoEstado = CheckCircle2;
+  const estadoVisual = esInactiva
+    ? MESA_ESTADOS_MAP.inactiva
+    : esLibre
+    ? MESA_ESTADOS_MAP.libre
+    : esOcupada
+    ? MESA_ESTADOS_MAP.ocupada
+    : null;
 
-  if (esInactiva) {
-    estiloCard = 'bg-neutral-100/70 border-neutral-200/80 text-neutral-500 opacity-80';
-    badgeColor = 'bg-neutral-200/60 text-neutral-500 border-neutral-300';
-    IconoEstado = PowerOff;
-  } else if (esLibre) {
-    estiloCard = 'bg-emerald-50/40 border-emerald-200/90 text-emerald-950 shadow-2xs hover:border-emerald-400 hover:shadow-md';
-    badgeColor = 'bg-emerald-100/80 text-emerald-800 border-emerald-200';
-    IconoEstado = CheckCircle2;
-  } else if (esOcupada) {
-    estiloCard = 'bg-amber-50/40 border-amber-200/90 text-amber-950 shadow-2xs hover:border-amber-400 hover:shadow-md';
-    badgeColor = 'bg-amber-100/80 text-accent border-amber-200';
-    IconoEstado = Clock;
-  }
+  const estiloCard =
+    estadoVisual?.cardClass ??
+    'bg-surface border-neutral-200/90 border-l-4 border-l-neutral-400 text-neutral-800 shadow-2xs hover:shadow-md';
+  const badgeColor =
+    estadoVisual?.badgeClass ?? 'bg-neutral-100 text-neutral-600 border-neutral-200';
+  const IconoEstado = estadoVisual?.Icono ?? CheckCircle2;
 
   // Resaltado temporal post-mutación (Shneiderman 3)
   const claseResaltado = isHighlighted
-    ? 'ring-2 ring-accent ring-offset-2 scale-[1.02] transition-transform duration-300'
+    ? 'ring-2 ring-accent ring-offset-2 scale-[1.02] motion-reduce:scale-100 transition-transform duration-300 motion-reduce:transition-none'
     : 'transition-all duration-200';
 
   const handleClickCard = () => {
@@ -139,19 +184,19 @@ export const MesaCard: React.FC<MesaCardProps> = ({
       }`}
     >
       {/* Encabezado de la Tarjeta con Flexbox Limpio (Título + Badge a la izquierda, Acciones Admin a la derecha) */}
-      <div className="flex justify-between items-start gap-2 mb-1.5">
-        <div className="flex flex-col gap-1 min-w-0">
+      <div className="flex justify-between items-start gap-2 mb-2">
+        <div className="flex flex-col gap-1.5 min-w-0">
           <h3
-            className="font-sans font-semibold text-sm sm:text-base lg:text-lg text-ink tabular-nums break-words leading-snug line-clamp-2"
+            className="font-sans font-bold text-lg sm:text-xl text-ink tabular-nums break-words leading-tight line-clamp-2"
             title={mesa.nombre}
           >
             {mesa.nombre}
           </h3>
           <div className="flex flex-wrap items-center gap-1.5">
             <span
-              className={`px-2 py-0.5 text-xs font-semibold rounded-full border shadow-2xs inline-flex items-center gap-1 w-fit ${badgeColor}`}
+              className={`px-2.5 py-0.5 text-xs font-semibold rounded-full border shadow-2xs inline-flex items-center gap-1 w-fit ${badgeColor}`}
             >
-              <IconoEstado className="w-3 h-3 shrink-0" />
+              <IconoEstado className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{esInactiva ? 'Inactiva' : mesa.ocupacion}</span>
             </span>
           </div>
@@ -211,31 +256,32 @@ export const MesaCard: React.FC<MesaCardProps> = ({
 
       {/* Descripción o detalle de ocupación */}
       {tieneDatosOcupacion ? (
-        <div className="text-xs text-ink-muted font-sans space-y-1 mb-2 w-full">
+        <div className="text-xs text-ink-muted font-sans space-y-1.5 mb-2.5 w-full">
           {tiempoOcupacionVisible && (
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 font-medium text-ink tabular-nums">
-                <Clock className="w-3.5 h-3.5 text-accent shrink-0" aria-hidden="true" />
-                <span>{tiempoOcupacionVisible}</span>
-              </span>
-              {superaDemora && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-warning-bg text-warning-text border border-warning-border w-fit">
-                  <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Más de {UMBRAL_MESA_DEMORA_MIN} min</span>
-                </span>
-              )}
+            <div className="flex items-center gap-1.5 font-medium text-ink tabular-nums">
+              <Clock className="w-3.5 h-3.5 text-accent shrink-0" aria-hidden="true" />
+              <span>{tiempoOcupacionVisible}</span>
+            </div>
+          )}
+          {superaDemora && (
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-warning-bg text-warning-text border border-warning-border w-fit">
+              <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Más de {UMBRAL_MESA_DEMORA_MIN} min</span>
             </div>
           )}
           {tieneMozoNombre && (
-            <p className="truncate" title={`Atiende: ${mesa.mozoNombre}`}>
-              Atiende: <span className="font-medium text-ink">{mesa.mozoNombre}</span>
-            </p>
+            <div className="flex items-center gap-1.5 min-w-0" title={`Atiende: ${mesa.mozoNombre}`}>
+              <User className="w-3.5 h-3.5 text-ink-muted shrink-0" aria-hidden="true" />
+              <p className="truncate">
+                Atiende: <span className="font-medium text-ink">{mesa.mozoNombre}</span>
+              </p>
+            </div>
           )}
           {tieneTotalConsumo && (
-            <p className="inline-flex items-center gap-1 font-semibold text-ink tabular-nums">
+            <div className="flex items-center gap-1.5 font-semibold text-ink tabular-nums">
               <SolesIcon className="w-3.5 h-3.5 text-accent shrink-0" aria-hidden="true" />
               <span>{formatDecimal(mesa.totalConsumo)}</span>
-            </p>
+            </div>
           )}
         </div>
       ) : (

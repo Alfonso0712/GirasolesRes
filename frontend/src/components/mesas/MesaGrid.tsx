@@ -2,6 +2,7 @@ import React from 'react';
 import { RotateCcw, Utensils, AlertCircle, Filter, Plus } from 'lucide-react';
 import type { MesaItem } from '../../types/mesa';
 import { MesaCard } from './MesaCard';
+import { MesaEstadoLeyenda } from './MesaEstadoLeyenda';
 
 interface MesaGridProps {
   cargando: boolean;
@@ -49,7 +50,7 @@ export const MesaGrid: React.FC<MesaGridProps> = ({
             {Array.from({ length: 12 }).map((_, i) => (
               <div
                 key={`mesa-skeleton-${i}`}
-                className="rounded-2xl border border-neutral-200/60 p-4 min-h-[140px] flex flex-col justify-between animate-pulse bg-neutral-50/70"
+                className="rounded-2xl border border-neutral-200/60 p-4 min-h-[140px] flex flex-col justify-between animate-pulse motion-reduce:animate-none bg-neutral-50/70"
               >
                 <div className="flex justify-between items-start gap-2">
                   <div className="w-16 h-5 bg-neutral-200 rounded-md" />
@@ -74,7 +75,7 @@ export const MesaGrid: React.FC<MesaGridProps> = ({
             <button
               type="button"
               onClick={onReintentar}
-              className="px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold shadow-2xs hover:bg-primary-hover transition-colors cursor-pointer flex items-center gap-2"
+              className="px-4 py-2 min-h-[44px] rounded-xl bg-primary text-white text-xs font-semibold shadow-2xs hover:bg-primary-hover transition-colors cursor-pointer flex items-center gap-2"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Reintentar</span>
@@ -98,7 +99,7 @@ export const MesaGrid: React.FC<MesaGridProps> = ({
               <button
                 type="button"
                 onClick={onAbrirCrear}
-                className="px-4 py-2.5 rounded-xl bg-primary text-white text-xs font-semibold shadow-2xs hover:bg-primary-hover transition-colors cursor-pointer flex items-center gap-1.5"
+                className="px-4 py-2.5 min-h-[44px] rounded-xl bg-primary text-white text-xs font-semibold shadow-2xs hover:bg-primary-hover transition-colors cursor-pointer flex items-center gap-1.5"
               >
                 <Plus className="w-4 h-4" />
                 <span>Nueva mesa</span>
@@ -120,76 +121,82 @@ export const MesaGrid: React.FC<MesaGridProps> = ({
             <button
               type="button"
               onClick={onLimpiarFiltro}
-              className="px-4 py-2 rounded-xl border border-neutral-200 text-neutral-700 text-xs font-semibold hover:bg-neutral-50 transition-colors cursor-pointer"
+              className="px-4 py-2 min-h-[44px] rounded-xl border border-neutral-200 text-neutral-700 text-xs font-semibold hover:bg-neutral-50 transition-colors cursor-pointer"
             >
               Ver todas las mesas
             </button>
           </div>
         ) : todasLasMesas.some((m) => Boolean(m.zona?.trim())) ? (
           /* P32: Cuadrícula agrupada con encabezados por zona (solo si existen zonas) */
-          <div className="space-y-6">
-            {Array.from(
-              mesas.reduce((acc, mesa) => {
-                const key = mesa.zona?.trim() || 'Sin zona';
-                const lista = acc.get(key) || [];
-                lista.push(mesa);
-                acc.set(key, lista);
-                return acc;
-              }, new Map<string, MesaItem[]>())
-            )
-              .sort(([a], [b]) => {
-                if (a === 'Sin zona') return 1;
-                if (b === 'Sin zona') return -1;
-                return a.localeCompare(b, 'es');
-              })
-              .map(([nombreZona, mesasZona]) => (
-                <section key={nombreZona} aria-label={`Zona ${nombreZona}`}>
-                  <div className="flex items-center justify-between mb-3 pb-2 border-b border-neutral-200/80">
-                    <h3 className="font-sans text-sm sm:text-base font-bold text-ink">
-                      {nombreZona}
-                    </h3>
-                    <span className="text-xs font-semibold text-ink-muted tabular-nums">
-                      {mesasZona.length} {mesasZona.length === 1 ? 'mesa' : 'mesas'}
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3.5 sm:gap-4">
-                    {mesasZona.map((mesa) => (
-                      <MesaCard
-                        key={mesa.id}
-                        mesa={mesa}
-                        esAdmin={esAdmin}
-                        esMozo={esMozo}
-                        esCajero={esCajero}
-                        segundosTranscurridos={segundosTranscurridos}
-                        isHighlighted={mesaResaltadaId === mesa.id}
-                        atenuadaPorOtroMozo={esMesaDeOtroMozo ? esMesaDeOtroMozo(mesa) : false}
-                        onEditar={onEditar}
-                        onCambiarEstado={onCambiarEstado}
-                        onAccionRol={onAccionRol}
-                      />
-                    ))}
-                  </div>
-                </section>
-              ))}
+          <div>
+            <MesaEstadoLeyenda />
+            <div className="space-y-6">
+              {Array.from(
+                mesas.reduce((acc, mesa) => {
+                  const key = mesa.zona?.trim() || 'Sin zona';
+                  const lista = acc.get(key) || [];
+                  lista.push(mesa);
+                  acc.set(key, lista);
+                  return acc;
+                }, new Map<string, MesaItem[]>())
+              )
+                .sort(([a], [b]) => {
+                  if (a === 'Sin zona') return 1;
+                  if (b === 'Sin zona') return -1;
+                  return a.localeCompare(b, 'es');
+                })
+                .map(([nombreZona, mesasZona]) => (
+                  <section key={nombreZona} aria-label={`Zona ${nombreZona}`}>
+                    <div className="flex items-center justify-between gap-2 mb-3.5 pb-2 border-b border-neutral-200/80">
+                      <h3 className="font-sans text-base sm:text-lg font-bold text-ink tracking-tight">
+                        {nombreZona}
+                      </h3>
+                      <span className="px-2.5 py-0.5 rounded-full bg-neutral-100 border border-neutral-200 text-xs font-semibold text-ink-muted tabular-nums shrink-0">
+                        {mesasZona.length} {mesasZona.length === 1 ? 'mesa' : 'mesas'}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3.5 sm:gap-4">
+                      {mesasZona.map((mesa) => (
+                        <MesaCard
+                          key={mesa.id}
+                          mesa={mesa}
+                          esAdmin={esAdmin}
+                          esMozo={esMozo}
+                          esCajero={esCajero}
+                          segundosTranscurridos={segundosTranscurridos}
+                          isHighlighted={mesaResaltadaId === mesa.id}
+                          atenuadaPorOtroMozo={esMesaDeOtroMozo ? esMesaDeOtroMozo(mesa) : false}
+                          onEditar={onEditar}
+                          onCambiarEstado={onCambiarEstado}
+                          onAccionRol={onAccionRol}
+                        />
+                      ))}
+                    </div>
+                  </section>
+                ))}
+            </div>
           </div>
         ) : (
           /* Cuadrícula de Tarjetas de Mesas en orden natural (RNF-18 / CUS06.2) */
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3.5 sm:gap-4">
-            {mesas.map((mesa) => (
-              <MesaCard
-                key={mesa.id}
-                mesa={mesa}
-                esAdmin={esAdmin}
-                esMozo={esMozo}
-                esCajero={esCajero}
-                segundosTranscurridos={segundosTranscurridos}
-                isHighlighted={mesaResaltadaId === mesa.id}
-                atenuadaPorOtroMozo={esMesaDeOtroMozo ? esMesaDeOtroMozo(mesa) : false}
-                onEditar={onEditar}
-                onCambiarEstado={onCambiarEstado}
-                onAccionRol={onAccionRol}
-              />
-            ))}
+          <div>
+            <MesaEstadoLeyenda />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3.5 sm:gap-4">
+              {mesas.map((mesa) => (
+                <MesaCard
+                  key={mesa.id}
+                  mesa={mesa}
+                  esAdmin={esAdmin}
+                  esMozo={esMozo}
+                  esCajero={esCajero}
+                  segundosTranscurridos={segundosTranscurridos}
+                  isHighlighted={mesaResaltadaId === mesa.id}
+                  atenuadaPorOtroMozo={esMesaDeOtroMozo ? esMesaDeOtroMozo(mesa) : false}
+                  onEditar={onEditar}
+                  onCambiarEstado={onCambiarEstado}
+                  onAccionRol={onAccionRol}
+                />
+              ))}
+            </div>
           </div>
         )}
       </div>
