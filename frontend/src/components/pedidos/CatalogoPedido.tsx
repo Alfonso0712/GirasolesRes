@@ -145,6 +145,8 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
     const nodos = Array.from(sectionRefs.current.values());
     if (nodos.length === 0) return;
 
+    const usaScrollInterno = root.scrollHeight > root.clientHeight + 2;
+
     const observer = new IntersectionObserver(
       (entries) => {
         const visibles = entries
@@ -156,7 +158,7 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
         }
       },
       {
-        root,
+        root: usaScrollInterno ? root : null,
         rootMargin: '-12% 0px -65% 0px',
         threshold: 0,
       }
@@ -201,7 +203,7 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
     Object.keys(productosPorCategoria).length === 0;
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 overflow-hidden bg-surface rounded-2xl border border-neutral-200/80 p-4 sm:p-5 shadow-2xs">
+    <div className="flex-1 flex flex-col min-h-0 lg:overflow-hidden bg-surface rounded-2xl border border-neutral-200/80 p-4 sm:p-5 shadow-2xs">
       {/* Barra de Búsqueda + Campo Contextual */}
       <div className="shrink-0 flex flex-col sm:flex-row gap-3 mb-3">
         <div className="relative flex-1 min-w-0">
@@ -230,10 +232,10 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
         <div className="w-full sm:w-48 xl:w-64 shrink-0">{campoContextual}</div>
       </div>
 
-      {/* Grilla con Scroll Interno Confinado y Barra de Categorías Fija (Sticky) */}
+      {/* Grilla con Scroll Interno Confinado en escritorio y sticky compatible en tablet/móvil */}
       <div
         ref={scrollContainerRef}
-        className="flex-1 overflow-x-hidden overflow-y-auto min-h-0 pr-1 scroll-thin"
+        className="flex-1 lg:overflow-x-hidden lg:overflow-y-auto min-h-0 pr-1 scroll-thin"
       >
         <CategoriaChips
           categorias={categoriasCarta}
