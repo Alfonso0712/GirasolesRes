@@ -46,6 +46,7 @@ export const HistorialCierresTable: React.FC<HistorialCierresTableProps> = ({
 }) => {
   return (
     <DataTable
+      caption="Historial de turnos y cierres de caja"
       loading={cargando}
       error={errorCarga}
       onRetry={onRetry}

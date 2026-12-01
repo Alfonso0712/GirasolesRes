@@ -204,6 +204,7 @@ export const ReportePlatosTab: React.FC<ReportePlatosTabProps> = ({
 
       {/* Tabla de Platos Vendidos con DataTable */}
       <DataTable
+        caption="Reporte de platos vendidos"
         isEmpty={platosOrdenados.length === 0}
         emptyTitle="No hay datos de platos vendidos"
         emptyMessage="No se registraron ventas de platos para el período seleccionado."
@@ -211,11 +212,29 @@ export const ReportePlatosTab: React.FC<ReportePlatosTabProps> = ({
       >
         <TableHead>
           <tr>
-            <th scope="col" className="py-3 px-4">Producto</th>
+            <th
+              scope="col"
+              aria-sort={ordenPlatos === 'nombre' ? 'ascending' : 'none'}
+              className="py-3 px-4"
+            >
+              Producto
+            </th>
             <th scope="col" className="py-3 px-4">Categoría</th>
             <th scope="col" className="py-3 px-4 text-center">Estado</th>
-            <th scope="col" className="py-3 px-4 text-right">Cantidad Vendida</th>
-            <th scope="col" className="py-3 px-4 text-right">Monto Total</th>
+            <th
+              scope="col"
+              aria-sort={ordenPlatos === 'cantidad' ? 'descending' : 'none'}
+              className="py-3 px-4 text-right"
+            >
+              Cantidad Vendida
+            </th>
+            <th
+              scope="col"
+              aria-sort={ordenPlatos === 'monto' ? 'descending' : 'none'}
+              className="py-3 px-4 text-right"
+            >
+              Monto Total
+            </th>
           </tr>
         </TableHead>
         <TableBody>

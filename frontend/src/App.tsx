@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { LandingPage } from './pages/LandingPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { PageLoader } from './components/ui/PageLoader';
 import { setTheme } from './hooks/useTheme';
 import { setHandedness, applyUserHandedness } from './hooks/useHandedness';
@@ -23,12 +24,26 @@ type BannerState = {
   message: string;
 } | null;
 
+type AppPage = 'landing' | 'login' | 'forgot-password' | 'home' | 'not-found';
+
+function resolverRutaPublica(pathname: string): Exclude<AppPage, 'home'> {
+  if (pathname === '/' || pathname === '' || pathname === '/index.html') {
+    return 'landing';
+  }
+  if (pathname === '/login') {
+    return 'login';
+  }
+  if (pathname === '/forgot-password') {
+    return 'forgot-password';
+  }
+  return 'not-found';
+}
+
 export function App() {
   const [verificandoSesion, setVerificandoSesion] = useState<boolean>(true);
-  const [currentPage, setCurrentPage] = useState<'landing' | 'login' | 'forgot-password' | 'home'>(() => {
+  const [currentPage, setCurrentPage] = useState<AppPage>(() => {
     if (typeof window !== 'undefined') {
-      if (window.location.pathname === '/login') return 'login';
-      if (window.location.pathname === '/forgot-password') return 'forgot-password';
+      return resolverRutaPublica(window.location.pathname);
     }
     return 'landing';
   });
@@ -70,18 +85,24 @@ export function App() {
     }
   }, []);
 
+  const navigateToInicioDesdeNotFound = useCallback(() => {
+    if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+      window.history.pushState(null, '', '/');
+    }
+    setCurrentPage(session ? 'home' : 'landing');
+  }, [session]);
+
   // Escuchar retroceso/avance del navegador (back/forward)
   useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname;
-      if (session) {
+      const rutaPublica = resolverRutaPublica(path);
+      if (rutaPublica === 'not-found') {
+        setCurrentPage('not-found');
+      } else if (session) {
         setCurrentPage('home');
-      } else if (path === '/login') {
-        setCurrentPage('login');
-      } else if (path === '/forgot-password') {
-        setCurrentPage('forgot-password');
       } else {
-        setCurrentPage('landing');
+        setCurrentPage(rutaPublica);
       }
     };
 
@@ -109,19 +130,15 @@ export function App() {
   }, [currentPage]);
 
   useEffect(() => {
-    const isLoginPath = typeof window !== 'undefined' && window.location.pathname === '/login';
-    const isForgotPath = typeof window !== 'undefined' && window.location.pathname === '/forgot-password';
+    const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
+    const rutaPublica = resolverRutaPublica(pathname);
+    const isLoginPath = rutaPublica === 'login';
+    const isForgotPath = rutaPublica === 'forgot-password';
     const saved = localStorage.getItem(SESSION_STORAGE_KEY);
 
     if (!saved) {
       setSession(null);
-      if (isLoginPath) {
-        setCurrentPage('login');
-      } else if (isForgotPath) {
-        setCurrentPage('forgot-password');
-      } else {
-        setCurrentPage('landing');
-      }
+      setCurrentPage(rutaPublica);
       setVerificandoSesion(false);
       return;
     }
@@ -141,11 +158,8 @@ export function App() {
             message: SESSION_EXPIRED_MESSAGE,
           });
           setCurrentPage('login');
-        } else if (isForgotPath) {
-          setCurrentPage('forgot-password');
         } else {
-          // Si estaba en la landing (/), no forzar al login; se mantiene en la landing
-          setCurrentPage('landing');
+          setCurrentPage(rutaPublica);
         }
         setVerificandoSesion(false);
         return;
@@ -154,9 +168,13 @@ export function App() {
       resetUnauthorizedGuard();
       setSession(parsed);
       applyUserHandedness(parsed.usuario);
-      setCurrentPage('home');
-      if (typeof window !== 'undefined' && (window.location.pathname === '/login' || window.location.pathname === '/forgot-password')) {
-        window.history.replaceState(null, '', `/${window.location.hash || ''}`);
+      if (rutaPublica === 'not-found') {
+        setCurrentPage('not-found');
+      } else {
+        setCurrentPage('home');
+        if (typeof window !== 'undefined' && (isLoginPath || isForgotPath)) {
+          window.history.replaceState(null, '', `/${window.location.hash || ''}`);
+        }
       }
       setVerificandoSesion(false);
 
@@ -190,7 +208,7 @@ export function App() {
         });
         setCurrentPage('login');
       } else {
-        setCurrentPage('landing');
+        setCurrentPage(rutaPublica);
       }
       setVerificandoSesion(false);
     }
@@ -236,6 +254,16 @@ export function App() {
           onUpdateSession={handleUpdateSession}
         />
       </Suspense>
+    );
+  }
+
+  if (currentPage === 'not-found') {
+    const rutaActual = typeof window !== 'undefined' ? window.location.pathname : undefined;
+    return (
+      <NotFoundPage
+        ruta={rutaActual}
+        onVolverAlInicio={navigateToInicioDesdeNotFound}
+      />
     );
   }
 

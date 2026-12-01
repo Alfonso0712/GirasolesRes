@@ -28,11 +28,12 @@ export const CierreProductosConsolidadoSection: React.FC<CierreProductosConsolid
         {detalle.platosVendidos && detalle.platosVendidos.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
+              <caption className="sr-only">Productos de carta vendidos en el turno</caption>
               <thead className="bg-canvas border-b border-line text-xs uppercase font-semibold text-ink-muted tracking-wider">
                 <tr>
-                  <th className="px-4 py-2.5">Plato / Producto</th>
-                  <th className="px-4 py-2.5 text-center w-24">Cantidad</th>
-                  <th className="px-4 py-2.5 text-right w-28 tabular-nums whitespace-nowrap">Subtotal (S/)</th>
+                  <th scope="col" className="px-4 py-2.5">Plato / Producto</th>
+                  <th scope="col" className="px-4 py-2.5 text-center w-24">Cantidad</th>
+                  <th scope="col" className="px-4 py-2.5 text-right w-28 tabular-nums whitespace-nowrap">Subtotal (S/)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line-soft text-sm">
@@ -85,11 +86,12 @@ export const CierreProductosConsolidadoSection: React.FC<CierreProductosConsolid
         {detalle.menusCompletos && detalle.menusCompletos.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
+              <caption className="sr-only">Menús completos vendidos en el turno</caption>
               <thead className="bg-canvas border-b border-line text-xs uppercase font-semibold text-ink-muted tracking-wider">
                 <tr>
-                  <th className="px-4 py-2.5">Menú Completo</th>
-                  <th className="px-4 py-2.5 text-center w-24">Cantidad</th>
-                  <th className="px-4 py-2.5 text-right w-28 tabular-nums whitespace-nowrap">Subtotal (S/)</th>
+                  <th scope="col" className="px-4 py-2.5">Menú Completo</th>
+                  <th scope="col" className="px-4 py-2.5 text-center w-24">Cantidad</th>
+                  <th scope="col" className="px-4 py-2.5 text-right w-28 tabular-nums whitespace-nowrap">Subtotal (S/)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line-soft text-sm">
@@ -142,12 +144,13 @@ export const CierreProductosConsolidadoSection: React.FC<CierreProductosConsolid
         {detalle.componentes && detalle.componentes.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
+              <caption className="sr-only">Componentes elegidos en menús durante el turno</caption>
               <thead className="bg-canvas border-b border-line text-xs uppercase font-semibold text-ink-muted tracking-wider">
                 <tr>
-                  <th className="px-4 py-2.5">Componente / Insumo</th>
-                  <th className="px-4 py-2.5 text-center w-28">Rol / Parte</th>
-                  <th className="px-4 py-2.5 text-center w-24">Veces Elegida</th>
-                  <th className="px-4 py-2.5 text-right w-28 tabular-nums whitespace-nowrap">Monto</th>
+                  <th scope="col" className="px-4 py-2.5">Componente / Insumo</th>
+                  <th scope="col" className="px-4 py-2.5 text-center w-28">Rol / Parte</th>
+                  <th scope="col" className="px-4 py-2.5 text-center w-24">Veces Elegida</th>
+                  <th scope="col" className="px-4 py-2.5 text-right w-28 tabular-nums whitespace-nowrap">Monto</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line-soft text-sm">

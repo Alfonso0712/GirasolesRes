@@ -562,6 +562,11 @@ exports[`CobrosPage - Pruebas de Caracterización y Módulo de Cobros > debe ren
             <table
               class="w-full text-left border-collapse min-w-[850px]"
             >
+              <caption
+                class="sr-only"
+              >
+                Listado de pedidos pendientes de cobro
+              </caption>
               <thead
                 class="sticky top-0 z-10 bg-canvas text-ink-muted text-xs uppercase font-semibold tracking-wider border-b border-line select-none "
               >

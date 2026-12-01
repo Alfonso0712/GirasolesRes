@@ -362,6 +362,11 @@ exports[`PedidosPage - Pruebas de Caracterización y Lista de Pedidos > debe ren
             <table
               class="w-full text-left border-collapse min-w-[850px]"
             >
+              <caption
+                class="sr-only"
+              >
+                Listado de pedidos registrados
+              </caption>
               <thead
                 class="sticky top-0 z-10 bg-canvas text-ink-muted text-xs uppercase font-semibold tracking-wider border-b border-line select-none "
               >

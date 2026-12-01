@@ -56,6 +56,7 @@ export const ProductTable: React.FC<ProductTableProps> = ({
 }) => {
   return (
     <DataTable
+      caption="Catálogo de productos y componentes"
       loading={cargando}
       error={errorCarga}
       onRetry={onRetry}

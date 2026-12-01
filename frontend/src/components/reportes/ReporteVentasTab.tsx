@@ -118,6 +118,7 @@ export const ReporteVentasTab: React.FC<ReporteVentasTabProps> = ({
 
       {/* Tabla Detalle de Ventas por Día con DataTable */}
       <DataTable
+        caption="Detalle diario de ventas por método de pago"
         isEmpty={!reporteVentas || reporteVentas.porDia.length === 0}
         emptyTitle="No hay datos de ventas por día"
         emptyMessage="No se registraron ventas para las fechas seleccionadas."

@@ -264,6 +264,11 @@ exports[`HistorialCierresPage - Pruebas de Caracterización de Cierres > debe re
           <table
             class="w-full text-left border-collapse min-w-[900px]"
           >
+            <caption
+              class="sr-only"
+            >
+              Historial de turnos y cierres de caja
+            </caption>
             <thead
               class="sticky top-0 z-10 bg-canvas text-ink-muted text-xs uppercase font-semibold tracking-wider border-b border-line select-none "
             >

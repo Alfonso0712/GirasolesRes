@@ -4,6 +4,7 @@ import { EmptyState } from './EmptyState';
 
 export interface DataTableProps {
   children: React.ReactNode;
+  caption?: string;
   loading?: boolean;
   error?: string | null;
   onRetry?: () => void;
@@ -18,6 +19,7 @@ export interface DataTableProps {
 
 export const DataTable: React.FC<DataTableProps> = ({
   children,
+  caption,
   loading = false,
   error = null,
   onRetry,
@@ -75,6 +77,7 @@ export const DataTable: React.FC<DataTableProps> = ({
           </div>
         ) : (
           <table className={`w-full text-left border-collapse ${minWidth}`}>
+            {caption && <caption className="sr-only">{caption}</caption>}
             {children}
           </table>
         )}

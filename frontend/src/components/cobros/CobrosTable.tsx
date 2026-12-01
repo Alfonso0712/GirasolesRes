@@ -26,6 +26,7 @@ export const CobrosTable: React.FC<CobrosTableProps> = ({
 }) => {
   return (
     <DataTable
+      caption="Listado de pedidos pendientes de cobro"
       loading={cargando}
       error={errorCarga}
       onRetry={onRetry}

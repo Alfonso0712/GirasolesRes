@@ -679,11 +679,17 @@ exports[`ReportesPage - Pruebas de Caracterización y Reportes Gerenciales > deb
             <table
               class="w-full text-left border-collapse min-w-[650px]"
             >
+              <caption
+                class="sr-only"
+              >
+                Reporte de platos vendidos
+              </caption>
               <thead
                 class="sticky top-0 z-10 bg-canvas text-ink-muted text-xs uppercase font-semibold tracking-wider border-b border-line select-none "
               >
                 <tr>
                   <th
+                    aria-sort="none"
                     class="py-3 px-4"
                     scope="col"
                   >
@@ -702,12 +708,14 @@ exports[`ReportesPage - Pruebas de Caracterización y Reportes Gerenciales > deb
                     Estado
                   </th>
                   <th
+                    aria-sort="descending"
                     class="py-3 px-4 text-right"
                     scope="col"
                   >
                     Cantidad Vendida
                   </th>
                   <th
+                    aria-sort="none"
                     class="py-3 px-4 text-right"
                     scope="col"
                   >

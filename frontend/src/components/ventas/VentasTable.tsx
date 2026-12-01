@@ -26,6 +26,7 @@ export const VentasTable: React.FC<VentasTableProps> = ({
 }) => {
   return (
     <DataTable
+      caption="Historial de ventas y comprobantes emitidos"
       loading={cargando}
       error={errorCarga}
       onRetry={onRetry}

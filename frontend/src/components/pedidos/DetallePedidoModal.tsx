@@ -133,12 +133,13 @@ export const DetallePedidoModal: React.FC<DetallePedidoModalProps> = ({
             </h4>
             <div className="border border-neutral-200 rounded-xl overflow-hidden text-sm shadow-2xs">
               <table className="w-full text-left border-collapse">
+                <caption className="sr-only">Líneas del pedido</caption>
                 <thead className="bg-canvas text-ink-muted font-semibold text-xs uppercase tracking-wider border-b border-line">
                   <tr>
-                    <th className="py-2.5 px-3 w-14 text-center">Cant.</th>
-                    <th className="py-2.5 px-3">Plato / Bebida</th>
-                    <th className="py-2.5 px-3 text-right w-24">P. Unit.</th>
-                    <th className="py-2.5 px-3 text-right w-24">Subtotal</th>
+                    <th scope="col" className="py-2.5 px-3 w-14 text-center">Cant.</th>
+                    <th scope="col" className="py-2.5 px-3">Plato / Bebida</th>
+                    <th scope="col" className="py-2.5 px-3 text-right w-24">P. Unit.</th>
+                    <th scope="col" className="py-2.5 px-3 text-right w-24">Subtotal</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line-soft">

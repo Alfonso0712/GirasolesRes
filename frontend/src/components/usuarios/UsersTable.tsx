@@ -52,6 +52,7 @@ export const UsersTable: React.FC<UsersTableProps> = ({
 }) => {
   return (
     <DataTable
+      caption="Listado de usuarios del sistema"
       loading={cargando}
       error={errorCarga}
       onRetry={onRetry}

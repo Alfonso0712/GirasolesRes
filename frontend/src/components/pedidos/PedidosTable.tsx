@@ -32,6 +32,7 @@ export const PedidosTable: React.FC<PedidosTableProps> = ({
 }) => {
   return (
     <DataTable
+      caption="Listado de pedidos registrados"
       loading={cargando}
       error={errorCarga}
       onRetry={onRecargar}

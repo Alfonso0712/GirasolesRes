@@ -16,12 +16,13 @@ export const VentaLineasTable: React.FC<VentaLineasTableProps> = ({ lineas }) =>
       </h3>
       <div className="border border-neutral-200 rounded-xl overflow-hidden shadow-2xs">
         <table className="w-full text-left border-collapse">
+          <caption className="sr-only">Platos y bebidas consumidos en la venta</caption>
           <thead className="bg-canvas text-ink-muted font-semibold text-xs uppercase tracking-wider border-b border-line">
             <tr>
-              <th className="py-2.5 px-3 text-left w-14">Cant.</th>
-              <th className="py-2.5 px-3 text-left">Descripción</th>
-              <th className="py-2.5 px-3 text-right w-24">P. Unit.</th>
-              <th className="py-2.5 px-3 text-right w-24">Importe</th>
+              <th scope="col" className="py-2.5 px-3 text-left w-14">Cant.</th>
+              <th scope="col" className="py-2.5 px-3 text-left">Descripción</th>
+              <th scope="col" className="py-2.5 px-3 text-right w-24">P. Unit.</th>
+              <th scope="col" className="py-2.5 px-3 text-right w-24">Importe</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line-soft bg-surface text-sm">
