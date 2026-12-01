@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AlertCircle } from 'lucide-react';
 import { usePedidoMesaManagement } from '../hooks/usePedidoMesaManagement';
+import { usePlatosMasPedidos } from '../hooks/usePlatosMasPedidos';
 import {
   CatalogoPedido,
   ResumenPedidoPanel,
@@ -126,7 +127,15 @@ export const PedidoMesaPage: React.FC<PedidoMesaPageProps> = ({
     setModalDescartarOpen,
   ]);
 
+  const { platosMasPedidos } = usePlatosMasPedidos({
+    token: session.token,
+    rol: session.rol,
+    catalogo,
+    enabled: !cargando && catalogo.length > 0,
+  });
+
   const categorias = [
+    ...(platosMasPedidos.length > 0 ? ['Más pedidos'] : []),
     'Todas',
     ...(menusCompletos.length > 0 ? ['Menús Completos'] : []),
     ...Array.from(new Set(catalogo.map((p) => p.categoria).filter(Boolean))),
@@ -252,6 +261,7 @@ export const PedidoMesaPage: React.FC<PedidoMesaPageProps> = ({
               setModalArmarOpen(true);
             }}
             catalogoFiltrado={catalogoFiltrado}
+            platosMasPedidos={platosMasPedidos}
             lineasBorrador={lineasBorrador}
             onAgregarProducto={agregarProducto}
             onDisminuirProducto={disminuirProducto}

@@ -362,6 +362,7 @@ export function usePedidoLlevarManagement({
     errorGeneral,
     setErrorGeneral,
     erroresLineas,
+    catalogo,
     catalogoFiltrado,
     menusCompletos,
     categorias,

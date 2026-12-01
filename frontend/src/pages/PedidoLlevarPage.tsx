@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { RotateCcw, ArrowLeft, AlertCircle, User } from 'lucide-react';
 import { usePedidoLlevarManagement } from '../hooks/usePedidoLlevarManagement';
+import { usePlatosMasPedidos } from '../hooks/usePlatosMasPedidos';
 import {
   NotaObservacionModal,
   PedidoDescartarModal,
@@ -36,6 +37,7 @@ export const PedidoLlevarPage: React.FC<PedidoLlevarPageProps> = ({
     registrando,
     errorGeneral,
     erroresLineas,
+    catalogo,
     catalogoFiltrado,
     menusCompletos,
     categorias,
@@ -76,6 +78,17 @@ export const PedidoLlevarPage: React.FC<PedidoLlevarPageProps> = ({
     token: session.token,
     onLogout,
   });
+
+  const catalogoBase = catalogo ?? catalogoFiltrado;
+  const { platosMasPedidos } = usePlatosMasPedidos({
+    token: session.token,
+    rol: session.rol,
+    catalogo: catalogoBase,
+    enabled: !cargando && catalogoBase.length > 0,
+  });
+
+  const categoriasConMasPedidos =
+    platosMasPedidos.length > 0 ? ['Más pedidos', ...categorias] : categorias;
 
   const [menuParaArmar, setMenuParaArmar] = useState<MenuCompletoDia | null>(null);
   const [modalArmarOpen, setModalArmarOpen] = useState(false);
@@ -199,7 +212,7 @@ export const PedidoLlevarPage: React.FC<PedidoLlevarPageProps> = ({
             textoMenuNoDefinidoAdmin="Para habilitar la toma de pedidos para llevar, primero debe configurar y publicar el menú del día de hoy."
             textoMenuNoDefinidoOperador="No es posible registrar comandas para llevar hasta que el menú diario esté activo."
             onNavigateToMenuDia={onNavigateToMenuDia}
-            categorias={categorias}
+            categorias={categoriasConMasPedidos}
             categoriaActiva={categoriaActiva}
             onCategoriaActivaChange={setCategoriaActiva}
             menusCompletos={menusCompletos}
@@ -208,6 +221,7 @@ export const PedidoLlevarPage: React.FC<PedidoLlevarPageProps> = ({
               setModalArmarOpen(true);
             }}
             catalogoFiltrado={catalogoFiltrado}
+            platosMasPedidos={platosMasPedidos}
             lineasBorrador={lineasBorrador}
             onAgregarProducto={agregarProducto}
             onDisminuirProducto={disminuirProducto}
