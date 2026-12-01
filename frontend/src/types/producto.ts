@@ -130,6 +130,7 @@ export interface ProductoItem {
   categoria?: CategoriaProducto | null;
   precio?: number | null;
   activo: boolean;
+  imagenUrl?: string | null;
 }
 
 export interface PaginacionProductos {

@@ -67,7 +67,8 @@ public class PedidoConsultaService : IPedidoConsultaService
                         prod.Pro_Categoria?.ToString() ?? string.Empty,
                         prod.Pro_Precio.GetValueOrDefault(),
                         Agotado: plato.Mdp_Agotado,
-                        Disponible: !plato.Mdp_Agotado
+                        Disponible: !plato.Mdp_Agotado,
+                        ImagenUrl: prod.Pro_ImagenUrl
                     ));
                 }
             }
@@ -84,7 +85,8 @@ public class PedidoConsultaService : IPedidoConsultaService
             p.Pro_Precio.GetValueOrDefault(),
             Agotado: false,
             Disponible: true,
-            Rol: p.Pro_Rol?.ToString()
+            Rol: p.Pro_Rol?.ToString(),
+            ImagenUrl: p.Pro_ImagenUrl
         )).ToList();
     }
 

@@ -14,6 +14,7 @@ public class Producto
     public CategoriaProducto? Pro_Categoria { get; private set; }
     public decimal? Pro_Precio { get; private set; }
     public bool Pro_Activo { get; private set; }
+    public string? Pro_ImagenUrl { get; private set; }
     public DateTime Pro_FechaCreacionUtc { get; private set; }
     public DateTime? Pro_FechaActualizacionUtc { get; private set; }
 
@@ -132,6 +133,12 @@ public class Producto
     public void CambiarEstado(bool proActivo)
     {
         Pro_Activo = proActivo;
+        Pro_FechaActualizacionUtc = DateTime.UtcNow;
+    }
+
+    public void ActualizarImagen(string? imagenUrl)
+    {
+        Pro_ImagenUrl = string.IsNullOrWhiteSpace(imagenUrl) ? null : imagenUrl.Trim();
         Pro_FechaActualizacionUtc = DateTime.UtcNow;
     }
 

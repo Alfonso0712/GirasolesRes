@@ -1,5 +1,5 @@
 import React from 'react';
-import { ProductFormModal } from './ProductFormModal';
+import { ProductFormModal, type ProductFormImagenOpciones } from './ProductFormModal';
 import { ProductConfirmModal } from './ProductConfirmModal';
 import { MenuPrecioModal } from './MenuPrecioModal';
 import { MenuEstadoModal } from './MenuEstadoModal';
@@ -9,7 +9,10 @@ import type { MenuCompletoItem } from '../../types/menuCompleto';
 interface ProductsModalsProps {
   formModalOpen: boolean;
   onCloseForm: () => void;
-  onSubmitForm: (data: CrearProductoData | ActualizarProductoData) => Promise<void>;
+  onSubmitForm: (
+    data: CrearProductoData | ActualizarProductoData,
+    opcionesImagen?: ProductFormImagenOpciones
+  ) => Promise<void>;
   productoAEditar: ProductoItem | null;
 
   confirmModalOpen: boolean;

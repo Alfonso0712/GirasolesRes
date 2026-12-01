@@ -160,8 +160,10 @@ function triggerGlobalUnauthorized(): void {
 async function request<T>(endpoint: string, options: RequestOptions = {}): Promise<T> {
   const { token, body, headers: customHeaders, responseType = 'json', ...restOptions } = options;
 
+  const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
+
   const headers: Record<string, string> = {
-    ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+    ...(body !== undefined && !isFormData ? { 'Content-Type': 'application/json' } : {}),
     ...(customHeaders as Record<string, string>),
   };
 
@@ -174,7 +176,12 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
     response = await fetch(resolveApiUrl(endpoint), {
       ...restOptions,
       headers,
-      body: body !== undefined ? (typeof body === 'string' ? body : JSON.stringify(body)) : undefined,
+      body:
+        body !== undefined
+          ? isFormData || typeof body === 'string'
+            ? body
+            : JSON.stringify(body)
+          : undefined,
     });
   } catch {
     const netErr: ApiClientError = new Error(CONNECTION_ERROR_MESSAGE);

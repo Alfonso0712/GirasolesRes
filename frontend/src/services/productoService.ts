@@ -82,3 +82,20 @@ export async function getProductosDisponiblesService(
     token
   );
 }
+
+export async function subirImagenProductoService(
+  id: string,
+  archivo: File,
+  token?: string
+): Promise<ProductoItem> {
+  const formData = new FormData();
+  formData.append('archivo', archivo);
+  return apiClient.post<ProductoItem>(`${BASE_URL}/${id}/imagen`, formData, token);
+}
+
+export async function eliminarImagenProductoService(
+  id: string,
+  token?: string
+): Promise<ProductoItem> {
+  return apiClient.delete<ProductoItem>(`${BASE_URL}/${id}/imagen`, token);
+}

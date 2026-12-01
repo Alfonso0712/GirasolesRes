@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { Plus, Minus } from 'lucide-react';
 import { Tooltip } from '../ui';
 import { formatCategoriaLabel } from '../../utils/formatCategory';
+import { resolveApiUrl } from '../../services/apiClient';
 
 export interface ProductoCardProps {
   id: string;
@@ -11,6 +12,7 @@ export interface ProductoCardProps {
   precio: number;
   cantEnBorrador: number;
   esAgotado?: boolean;
+  imagenUrl?: string | null;
   onAgregar: () => void;
   onDisminuir?: () => void;
 }
@@ -22,6 +24,7 @@ export const ProductoCard: React.FC<ProductoCardProps> = ({
   precio,
   cantEnBorrador,
   esAgotado = false,
+  imagenUrl,
   onAgregar,
   onDisminuir,
 }) => {
@@ -66,30 +69,66 @@ export const ProductoCard: React.FC<ProductoCardProps> = ({
         </span>
       )}
 
-      <div>
-        <div className={`flex items-start justify-between gap-2 ${!esAgotado ? 'pr-7' : ''}`}>
-          <Tooltip content={esTruncado ? nombre : null}>
-            <h4
-              ref={titleRef}
-              tabIndex={esTruncado ? 0 : undefined}
-              className="font-sans text-base font-semibold text-ink leading-snug line-clamp-2 break-words min-w-0 flex-1"
-            >
-              {nombre}
-            </h4>
-          </Tooltip>
-          {esAgotado && (
-            <span className="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 shadow-2xs">
-              Agotado
+      {imagenUrl ? (
+        <div className="flex items-start gap-3">
+          <img
+            src={resolveApiUrl(imagenUrl)}
+            alt={nombre}
+            loading="lazy"
+            decoding="async"
+            className="w-16 h-16 rounded-lg object-cover border border-neutral-200 shrink-0"
+          />
+          <div className="min-w-0 flex-1">
+            <div className={`flex items-start justify-between gap-2 ${!esAgotado ? 'pr-7' : ''}`}>
+              <Tooltip content={esTruncado ? nombre : null}>
+                <h4
+                  ref={titleRef}
+                  tabIndex={esTruncado ? 0 : undefined}
+                  className="font-sans text-base font-semibold text-ink leading-snug line-clamp-2 break-words min-w-0 flex-1"
+                >
+                  {nombre}
+                </h4>
+              </Tooltip>
+              {esAgotado && (
+                <span className="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 shadow-2xs">
+                  Agotado
+                </span>
+              )}
+            </div>
+
+            {mostrarCategoria && categoria && (
+              <span className="block text-xs text-ink-muted mt-0.5">
+                {formatCategoriaLabel(categoria)}
+              </span>
+            )}
+          </div>
+        </div>
+      ) : (
+        <div>
+          <div className={`flex items-start justify-between gap-2 ${!esAgotado ? 'pr-7' : ''}`}>
+            <Tooltip content={esTruncado ? nombre : null}>
+              <h4
+                ref={titleRef}
+                tabIndex={esTruncado ? 0 : undefined}
+                className="font-sans text-base font-semibold text-ink leading-snug line-clamp-2 break-words min-w-0 flex-1"
+              >
+                {nombre}
+              </h4>
+            </Tooltip>
+            {esAgotado && (
+              <span className="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 shadow-2xs">
+                Agotado
+              </span>
+            )}
+          </div>
+
+          {mostrarCategoria && categoria && (
+            <span className="block text-xs text-ink-muted mt-0.5">
+              {formatCategoriaLabel(categoria)}
             </span>
           )}
         </div>
-
-        {mostrarCategoria && categoria && (
-          <span className="block text-xs text-ink-muted mt-0.5">
-            {formatCategoriaLabel(categoria)}
-          </span>
-        )}
-      </div>
+      )}
 
       <div className="mt-auto pt-3 border-t border-neutral-100 flex items-center justify-between gap-2">
         <span className="font-sans text-base font-bold text-accent tabular-nums whitespace-nowrap shrink-0">

@@ -8,6 +8,7 @@ import {
   WifiOff,
 } from 'lucide-react';
 import type { ProductoCartaPublica } from '../../services/landingService';
+import { resolveApiUrl } from '../../services/apiClient';
 import type { MenuDiaResponse } from '../../types/menuDia';
 import { formatCategoriaLabel } from '../../utils/formatCategory';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -186,6 +187,15 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
         className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group"
       >
         <div>
+          {item.imagenUrl && (
+            <img
+              src={resolveApiUrl(item.imagenUrl)}
+              alt={item.nombre}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-36 rounded-xl object-cover border border-stone-200 mb-3"
+            />
+          )}
           <div className="flex items-center justify-between gap-2 mb-2">
             <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-stone-100 text-stone-700">
               {categoriaLabel}

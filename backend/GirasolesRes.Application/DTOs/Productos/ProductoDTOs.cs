@@ -162,6 +162,7 @@ public class ProductoResponseDto
     public string? Categoria { get; set; }
     public decimal? Precio { get; set; }
     public bool Activo { get; set; }
+    public string? ImagenUrl { get; set; }
 }
 
 public class PaginacionProductosResponse

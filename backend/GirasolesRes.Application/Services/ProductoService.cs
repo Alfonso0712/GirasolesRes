@@ -13,6 +13,7 @@ public class ProductoService : IProductoService
     private readonly IProductoRepository _productoRepository;
     private readonly IAuditoriaUsuarioRepository _auditoriaRepository;
     private readonly IMenuDiaRepository _menuDiaRepository;
+    private readonly IProductoImagenStorage? _imagenStorage;
 
     // RV-33: letras, números, espacios, tildes y . , - ( )
     private static readonly Regex RegexNombreValido = new(
@@ -22,11 +23,13 @@ public class ProductoService : IProductoService
     public ProductoService(
         IProductoRepository productoRepository,
         IAuditoriaUsuarioRepository auditoriaRepository,
-        IMenuDiaRepository menuDiaRepository)
+        IMenuDiaRepository menuDiaRepository,
+        IProductoImagenStorage? imagenStorage = null)
     {
         _productoRepository = productoRepository;
         _auditoriaRepository = auditoriaRepository;
         _menuDiaRepository = menuDiaRepository;
+        _imagenStorage = imagenStorage;
     }
 
     public async Task<Result<PaginacionProductosResponse>> ListarProductosAsync(
@@ -445,6 +448,102 @@ public class ProductoService : IProductoService
         return (esValido, mensajeGeneral, errores);
     }
 
+    public async Task<Result<ProductoResponseDto>> SubirImagenAsync(
+        Guid id,
+        byte[] contenido,
+        string adminUsername,
+        string? ipAddress = null,
+        CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            if (_imagenStorage is null)
+            {
+                return Result<ProductoResponseDto>.Fallido("El almacenamiento de imágenes no está configurado.");
+            }
+
+            var producto = await _productoRepository.ObtenerPorIdAsync(id, cancellationToken);
+            if (producto == null)
+            {
+                return Result<ProductoResponseDto>.Fallido("El producto no existe.");
+            }
+
+            var (esValido, extension, mensajeError) = ProductoImagenValidator.ValidarContenido(contenido);
+            if (!esValido || string.IsNullOrWhiteSpace(extension))
+            {
+                return Result<ProductoResponseDto>.Fallido(mensajeError ?? "Imagen inválida.");
+            }
+
+            var imagenAnterior = producto.Pro_ImagenUrl;
+            var nuevaUrl = await _imagenStorage.GuardarImagenAsync(contenido, extension, cancellationToken);
+
+            producto.ActualizarImagen(nuevaUrl);
+            await _productoRepository.ActualizarAsync(producto, cancellationToken);
+
+            var auditoria = new AuditoriaUsuario(
+                nombreAdmin: adminUsername,
+                accion: "ACTUALIZAR_IMAGEN_PRODUCTO",
+                nombreUsuarioAfectado: producto.Pro_Nombre,
+                detalle: $"Imagen de producto actualizada ({nuevaUrl})",
+                direccionIp: ipAddress);
+
+            await _auditoriaRepository.RegistrarAsync(auditoria, cancellationToken);
+            await _productoRepository.GuardarCambiosAsync(cancellationToken);
+
+            if (!string.IsNullOrWhiteSpace(imagenAnterior))
+            {
+                await _imagenStorage.EliminarImagenAsync(imagenAnterior, cancellationToken);
+            }
+
+            return Result<ProductoResponseDto>.Exitoso(MapearADto(producto), "Imagen actualizada correctamente.");
+        }
+        catch (Exception ex)
+        {
+            return Result<ProductoResponseDto>.Fallido(MensajesCatalogo.MSG_38, detalle: ex.Message);
+        }
+    }
+
+    public async Task<Result<ProductoResponseDto>> EliminarImagenAsync(
+        Guid id,
+        string adminUsername,
+        string? ipAddress = null,
+        CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var producto = await _productoRepository.ObtenerPorIdAsync(id, cancellationToken);
+            if (producto == null)
+            {
+                return Result<ProductoResponseDto>.Fallido("El producto no existe.");
+            }
+
+            var imagenAnterior = producto.Pro_ImagenUrl;
+            producto.ActualizarImagen(null);
+            await _productoRepository.ActualizarAsync(producto, cancellationToken);
+
+            var auditoria = new AuditoriaUsuario(
+                nombreAdmin: adminUsername,
+                accion: "ELIMINAR_IMAGEN_PRODUCTO",
+                nombreUsuarioAfectado: producto.Pro_Nombre,
+                detalle: "Imagen de producto eliminada",
+                direccionIp: ipAddress);
+
+            await _auditoriaRepository.RegistrarAsync(auditoria, cancellationToken);
+            await _productoRepository.GuardarCambiosAsync(cancellationToken);
+
+            if (_imagenStorage is not null && !string.IsNullOrWhiteSpace(imagenAnterior))
+            {
+                await _imagenStorage.EliminarImagenAsync(imagenAnterior, cancellationToken);
+            }
+
+            return Result<ProductoResponseDto>.Exitoso(MapearADto(producto), "Imagen eliminada correctamente.");
+        }
+        catch (Exception ex)
+        {
+            return Result<ProductoResponseDto>.Fallido(MensajesCatalogo.MSG_38, detalle: ex.Message);
+        }
+    }
+
     private static ProductoResponseDto MapearADto(Producto p)
     {
         return new ProductoResponseDto
@@ -455,7 +554,8 @@ public class ProductoService : IProductoService
             Rol = p.Pro_Rol?.ToString(),
             Categoria = p.Pro_Categoria?.ToString(),
             Precio = p.Pro_Precio,
-            Activo = p.Pro_Activo
+            Activo = p.Pro_Activo,
+            ImagenUrl = p.Pro_ImagenUrl
         };
     }
 }

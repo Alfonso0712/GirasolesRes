@@ -100,6 +100,7 @@ export interface ProductoMenuPedido {
   agotado: boolean;
   disponible: boolean;
   rol?: string | null;
+  imagenUrl?: string | null;
 }
 
 export interface LineaBorrador {

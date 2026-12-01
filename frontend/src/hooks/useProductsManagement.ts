@@ -9,7 +9,9 @@ import {
   getProductosService,
   crearProductoService,
   actualizarProductoService,
-  cambiarEstadoProductoService
+  cambiarEstadoProductoService,
+  subirImagenProductoService,
+  eliminarImagenProductoService,
 } from '../services/productoService';
 import type { ApiClientError } from '../services/apiClient';
 
@@ -166,11 +168,19 @@ export function useProductsManagement({ session, onLogout }: UseProductsManageme
     setFormModalOpen(true);
   };
 
-  const handleGuardarProducto = async (data: CrearProductoData | ActualizarProductoData) => {
+  const handleGuardarProducto = async (
+    data: CrearProductoData | ActualizarProductoData,
+    opcionesImagen?: { archivo?: File | null; quitarImagen?: boolean }
+  ) => {
     try {
       if (productoAEditar) {
         // CUS04.3: Editar producto
         const actualizado = await actualizarProductoService(productoAEditar.id, data, session.token);
+        if (opcionesImagen?.archivo) {
+          await subirImagenProductoService(actualizado.id, opcionesImagen.archivo, session.token);
+        } else if (opcionesImagen?.quitarImagen) {
+          await eliminarImagenProductoService(actualizado.id, session.token);
+        }
         setFormModalOpen(false);
         setAvisoExito('Producto actualizado correctamente.'); // MSG-58
         setProductoResaltadoId(actualizado.id);
@@ -178,6 +188,9 @@ export function useProductsManagement({ session, onLogout }: UseProductsManageme
       } else {
         // CUS04.1: Registrar producto
         const nuevo = await crearProductoService(data as CrearProductoData, session.token);
+        if (opcionesImagen?.archivo) {
+          await subirImagenProductoService(nuevo.id, opcionesImagen.archivo, session.token);
+        }
         setFormModalOpen(false);
         setAvisoExito('Producto registrado correctamente.'); // MSG-57
         setProductoResaltadoId(nuevo.id);

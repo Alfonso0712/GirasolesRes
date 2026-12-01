@@ -42,4 +42,17 @@ public interface IProductoService
         string? tipo = null,
         string? rol = null,
         CancellationToken cancellationToken = default);
+
+    Task<Result<ProductoResponseDto>> SubirImagenAsync(
+        Guid id,
+        byte[] contenido,
+        string adminUsername,
+        string? ipAddress = null,
+        CancellationToken cancellationToken = default);
+
+    Task<Result<ProductoResponseDto>> EliminarImagenAsync(
+        Guid id,
+        string adminUsername,
+        string? ipAddress = null,
+        CancellationToken cancellationToken = default);
 }

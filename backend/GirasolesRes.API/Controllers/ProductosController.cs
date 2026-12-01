@@ -274,6 +274,88 @@ public class ProductosController : ControllerBase
         return Ok(resultado.Data);
     }
 
+    /// <summary>
+    /// Sube o reemplaza la imagen opcional de un producto (solo Administrador, JPEG/PNG/WebP, máx. 2 MB).
+    /// </summary>
+    [HttpPost("{id:guid}/imagen")]
+    [Authorize(Roles = "Administrador")]
+    [RequestSizeLimit(3 * 1024 * 1024)]
+    public async Task<IActionResult> SubirImagen(
+        Guid id,
+        IFormFile? archivo,
+        CancellationToken cancellationToken = default)
+    {
+        var file = archivo ?? (Request?.HasFormContentType == true ? Request.Form.Files.FirstOrDefault() : null);
+        if (file == null || file.Length == 0)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Seleccione una imagen válida en formato JPEG, PNG o WebP."
+            });
+        }
+
+        if (file.Length > ProductoImagenValidator.MaxTamanoBytes)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "La imagen no puede superar los 2 MB."
+            });
+        }
+
+        using var ms = new MemoryStream();
+        await file.CopyToAsync(ms, cancellationToken);
+
+        var adminUsername = ObtenerNombreAdmin();
+        var ipAddress = HttpContext?.Connection?.RemoteIpAddress?.ToString();
+
+        var resultado = await _productoService.SubirImagenAsync(
+            id,
+            ms.ToArray(),
+            adminUsername,
+            ipAddress,
+            cancellationToken);
+
+        if (!resultado.IsSuccess)
+        {
+            if (resultado.Message == "El producto no existe.")
+            {
+                return NotFound(new { success = false, message = resultado.Message });
+            }
+
+            return BadRequest(new { success = false, message = resultado.Message });
+        }
+
+        return Ok(resultado.Data);
+    }
+
+    /// <summary>
+    /// Elimina la imagen opcional de un producto (solo Administrador).
+    /// </summary>
+    [HttpDelete("{id:guid}/imagen")]
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> EliminarImagen(
+        Guid id,
+        CancellationToken cancellationToken = default)
+    {
+        var adminUsername = ObtenerNombreAdmin();
+        var ipAddress = HttpContext?.Connection?.RemoteIpAddress?.ToString();
+
+        var resultado = await _productoService.EliminarImagenAsync(id, adminUsername, ipAddress, cancellationToken);
+        if (!resultado.IsSuccess)
+        {
+            if (resultado.Message == "El producto no existe.")
+            {
+                return NotFound(new { success = false, message = resultado.Message });
+            }
+
+            return BadRequest(new { success = false, message = resultado.Message });
+        }
+
+        return Ok(resultado.Data);
+    }
+
     private string ObtenerNombreAdmin()
     {
         return User.FindFirst(ClaimTypes.Name)?.Value 

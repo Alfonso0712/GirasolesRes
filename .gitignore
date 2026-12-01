@@ -104,3 +104,9 @@ respaldo_*.sql
 backend/sql/
 *.dump
 *.backup
+
+# ==============================
+# Archivos subidos de productos
+# ==============================
+uploads/
+backend/GirasolesRes.API/uploads/

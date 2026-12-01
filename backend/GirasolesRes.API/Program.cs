@@ -10,10 +10,12 @@ using GirasolesRes.Application.Interfaces.Security;
 using GirasolesRes.Infrastructure;
 using GirasolesRes.Infrastructure.Configuration;
 using GirasolesRes.Infrastructure.Data;
+using GirasolesRes.Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Microsoft.Extensions.FileProviders;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 
@@ -252,6 +254,15 @@ if (swaggerHabilitado)
 }
 
 app.UseCors("CorsPolicy");
+
+// Archivos estáticos para imágenes subidas de productos (carpeta configurable en Uploads:Path)
+var uploadsBasePath = LocalProductoImagenStorage.ResolverRutaBase(builder.Configuration);
+Directory.CreateDirectory(uploadsBasePath);
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(uploadsBasePath),
+    RequestPath = "/api/uploads"
+});
 
 app.UseAuthentication();
 app.UseAuthorization();

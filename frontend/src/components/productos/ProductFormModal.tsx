@@ -10,21 +10,30 @@ import type {
   ActualizarProductoData,
 } from '../../types/producto';
 import { normalizeText } from '../../utils/normalizeText';
-import type { ApiClientError } from '../../services/apiClient';
+import { resolveApiUrl, type ApiClientError } from '../../services/apiClient';
 import {
   ProductFormHeader,
   ProductTipoSelector,
   ProductNombreField,
   ProductCartaFields,
   ProductComponenteFields,
+  ProductImagenField,
   ProductFormFooter,
   validarProductoForm,
 } from './product-form';
 
+export interface ProductFormImagenOpciones {
+  archivo?: File | null;
+  quitarImagen?: boolean;
+}
+
 interface ProductFormModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (data: CrearProductoData | ActualizarProductoData) => Promise<void>;
+  onSubmit: (
+    data: CrearProductoData | ActualizarProductoData,
+    opcionesImagen?: ProductFormImagenOpciones
+  ) => Promise<void>;
   producto?: ProductoItem | null;
 }
 
@@ -40,6 +49,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   const [rol, setRol] = useState<RolComponente>('Segundo');
   const [categoria, setCategoria] = useState<CategoriaProducto>('Almuerzo');
   const [precioStr, setPrecioStr] = useState('');
+  const [archivoImagen, setArchivoImagen] = useState<File | null>(null);
+  const [previewImagenUrl, setPreviewImagenUrl] = useState<string | null>(null);
+  const [quitarImagen, setQuitarImagen] = useState(false);
+  const [errorImagen, setErrorImagen] = useState<string | null>(null);
   const [errores, setErrores] = useState<Record<string, string>>({});
   const [guardando, setGuardando] = useState(false);
   const [errorServidor, setErrorServidor] = useState<string | null>(null);
@@ -52,13 +65,16 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
         tipo !== (producto.tipo || 'Carta') ||
         rol !== (producto.rol || 'Segundo') ||
         categoria !== (producto.categoria || 'Almuerzo') ||
-        precioStr !== (producto.precio != null ? producto.precio.toFixed(2) : '')
+        precioStr !== (producto.precio != null ? producto.precio.toFixed(2) : '') ||
+        archivoImagen !== null ||
+        quitarImagen
       : false
     : nombre.trim() !== '' ||
       precioStr.trim() !== '' ||
       tipo !== 'Carta' ||
       rol !== 'Segundo' ||
-      categoria !== 'Almuerzo';
+      categoria !== 'Almuerzo' ||
+      archivoImagen !== null;
 
   const handleAttemptClose = () => {
     if (isDirty) {
@@ -84,13 +100,18 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
         setRol(producto.rol || 'Segundo');
         setCategoria(producto.categoria || 'Almuerzo');
         setPrecioStr(producto.precio != null ? producto.precio.toFixed(2) : '');
+        setPreviewImagenUrl(producto.imagenUrl ? resolveApiUrl(producto.imagenUrl) : null);
       } else {
         setNombre('');
         setTipo('Carta');
         setRol('Segundo');
         setCategoria('Almuerzo');
         setPrecioStr('');
+        setPreviewImagenUrl(null);
       }
+      setArchivoImagen(null);
+      setQuitarImagen(false);
+      setErrorImagen(null);
       setErrores({});
       setErrorServidor(null);
       setGuardando(false);
@@ -200,7 +221,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
     };
 
     try {
-      await onSubmit(payload);
+      await onSubmit(payload, {
+        archivo: archivoImagen,
+        quitarImagen: quitarImagen && !archivoImagen,
+      });
     } catch (err: unknown) {
       const apiErr = err as ApiClientError;
       if (apiErr?.errors && typeof apiErr.errors === 'object') {
@@ -315,6 +339,27 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                 guardando={guardando}
               />
             )}
+
+            {/* Foto opcional del producto */}
+            <ProductImagenField
+              previewUrl={previewImagenUrl}
+              nombreProducto={nombre}
+              errorImagen={errorImagen}
+              guardando={guardando}
+              onSeleccionarArchivo={(archivo) => {
+                setArchivoImagen(archivo);
+                setQuitarImagen(false);
+                if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+                  setPreviewImagenUrl(URL.createObjectURL(archivo));
+                }
+              }}
+              onQuitarImagen={() => {
+                setArchivoImagen(null);
+                setPreviewImagenUrl(null);
+                setQuitarImagen(Boolean(producto?.imagenUrl));
+              }}
+              onErrorImagen={setErrorImagen}
+            />
           </div>
 
           {/* Pie de modal fijo con botones de acción */}

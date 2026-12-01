@@ -9,6 +9,7 @@ export interface ProductoCartaPublica {
   categoria?: string | null;
   precio?: number | null;
   activo: boolean;
+  imagenUrl?: string | null;
 }
 
 export const landingService = {

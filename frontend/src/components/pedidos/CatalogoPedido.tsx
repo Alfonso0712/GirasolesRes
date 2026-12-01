@@ -332,6 +332,7 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
                         precio={prod.precio}
                         cantEnBorrador={cantEnBorrador}
                         esAgotado={Boolean(prod.agotado)}
+                        imagenUrl={prod.imagenUrl}
                         onAgregar={() => onAgregarProducto(prod)}
                         onDisminuir={() => onDisminuirProducto(prod.id)}
                       />
@@ -400,6 +401,7 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
                         precio={prod.precio}
                         cantEnBorrador={cantEnBorrador}
                         esAgotado={Boolean(prod.agotado)}
+                        imagenUrl={prod.imagenUrl}
                         onAgregar={() => onAgregarProducto(prod)}
                         onDisminuir={() => onDisminuirProducto(prod.id)}
                       />
