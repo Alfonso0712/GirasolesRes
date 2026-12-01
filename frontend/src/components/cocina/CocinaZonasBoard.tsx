@@ -44,7 +44,7 @@ export const CocinaZonasBoard: React.FC<CocinaZonasBoardProps> = ({
           <button
             type="button"
             onClick={onReintentar}
-            className="mt-4 px-6 py-2.5 rounded-xl bg-primary text-white font-semibold text-sm hover:bg-primary-hover transition-colors cursor-pointer"
+            className="mt-4 px-6 py-2.5 min-h-[44px] rounded-xl bg-primary text-white font-semibold text-sm hover:bg-primary-hover transition-colors cursor-pointer"
           >
             Reintentar
           </button>
@@ -76,14 +76,14 @@ export const CocinaZonasBoard: React.FC<CocinaZonasBoardProps> = ({
               tocandoTarjetaRef.current = false;
             }}
           >
-            <div className="flex items-center justify-between px-2">
+            <div className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-surface/80 border border-neutral-200/80">
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-amber-500 animate-ping" />
+                <span className="w-3 h-3 rounded-full bg-amber-500 animate-ping motion-reduce:animate-none" aria-hidden="true" />
                 <h2 className="text-lg font-bold font-sans text-neutral-800 uppercase tracking-wide">
                   Pendientes
                 </h2>
               </div>
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-200 text-amber-900 border border-amber-300">
+              <span className="px-3 py-1 rounded-full text-xs font-bold tabular-nums bg-amber-200 text-amber-900 border border-amber-300">
                 {comandasPendientes.length} comanda
                 {comandasPendientes.length === 1 ? '' : 's'}
               </span>
@@ -119,14 +119,14 @@ export const CocinaZonasBoard: React.FC<CocinaZonasBoardProps> = ({
               tocandoTarjetaRef.current = false;
             }}
           >
-            <div className="flex items-center justify-between px-2">
+            <div className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-surface/80 border border-neutral-200/80">
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-blue-600 animate-pulse" />
+                <span className="w-3 h-3 rounded-full bg-blue-600 animate-pulse motion-reduce:animate-none" aria-hidden="true" />
                 <h2 className="text-lg font-bold font-sans text-neutral-800 uppercase tracking-wide">
                   En Preparación
                 </h2>
               </div>
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-900 border border-blue-200">
+              <span className="px-3 py-1 rounded-full text-xs font-bold tabular-nums bg-blue-100 text-blue-900 border border-blue-200">
                 {comandasEnPreparacion.length} comanda
                 {comandasEnPreparacion.length === 1 ? '' : 's'}
               </span>

@@ -24,10 +24,10 @@ export const CocinaHeaderActions: React.FC<CocinaHeaderActionsProps> = ({
       <button
         type="button"
         onClick={onAbrirPlatosAgotados}
-        className="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-accent text-xs font-semibold flex items-center gap-2 border border-amber-200 shadow-2xs transition-all cursor-pointer min-h-[40px]"
+        className="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-accent text-xs font-semibold flex items-center gap-2 border border-amber-200 shadow-2xs transition-all cursor-pointer min-h-[44px]"
         title="Abrir disponibilidad de platos del menú"
       >
-        <UtensilsCrossed className="w-4 h-4 text-accent" />
+        <UtensilsCrossed className="w-4 h-4 text-accent" aria-hidden="true" />
         <span>Platos agotados</span>
       </button>
 
@@ -35,7 +35,7 @@ export const CocinaHeaderActions: React.FC<CocinaHeaderActionsProps> = ({
       <button
         type="button"
         onClick={onToggleSonido}
-        className={`px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer min-h-[40px] shadow-2xs ${
+        className={`px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer min-h-[44px] shadow-2xs ${
           sonidoActivado
             ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'
             : 'bg-surface text-neutral-600 border border-neutral-200 hover:bg-neutral-50'
@@ -44,12 +44,12 @@ export const CocinaHeaderActions: React.FC<CocinaHeaderActionsProps> = ({
       >
         {sonidoActivado ? (
           <>
-            <Volume2 className="w-4 h-4 text-success" />
+            <Volume2 className="w-4 h-4 text-success" aria-hidden="true" />
             <span>Sonido: ON</span>
           </>
         ) : (
           <>
-            <VolumeX className="w-4 h-4 text-neutral-500" />
+            <VolumeX className="w-4 h-4 text-neutral-500" aria-hidden="true" />
             <span>Sonido: OFF</span>
           </>
         )}
@@ -64,10 +64,10 @@ export const CocinaHeaderActions: React.FC<CocinaHeaderActionsProps> = ({
           type="button"
           onClick={onActualizar}
           disabled={cargando}
-          className="px-3.5 py-2 text-xs font-semibold rounded-xl border border-neutral-200 bg-surface hover:bg-neutral-50 text-neutral-700 shadow-2xs flex items-center gap-2 transition-colors cursor-pointer min-h-[40px] disabled:opacity-60"
+          className="px-3.5 py-2 text-xs font-semibold rounded-xl border border-neutral-200 bg-surface hover:bg-neutral-50 text-neutral-700 shadow-2xs flex items-center gap-2 transition-colors cursor-pointer min-h-[44px] disabled:opacity-60"
           title="Actualizar comandas manualmente"
         >
-          <RotateCcw className={`w-3.5 h-3.5 text-accent ${cargando ? 'animate-spin' : ''}`} />
+          <RotateCcw className={`w-3.5 h-3.5 text-accent ${cargando ? 'animate-spin' : ''}`} aria-hidden="true" />
           <span>Actualizar</span>
         </button>
       </div>
