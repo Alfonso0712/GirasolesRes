@@ -95,11 +95,11 @@ export const CerrarCajaDesgloseSection: React.FC<CerrarCajaDesgloseSectionProps>
                   <span className="text-neutral-700 font-medium">
                     {c.cantidad}x {c.producto}
                   </span>
-                  <span className="text-[10px] bg-neutral-100 text-neutral-600 px-1.5 py-0.5 rounded font-mono">
+                  <span className="text-xs bg-neutral-100 text-neutral-600 px-1.5 py-0.5 rounded font-mono">
                     {c.rol}
                   </span>
                 </div>
-                <span className="text-neutral-400 text-[11px] italic">
+                <span className="text-neutral-400 text-xs italic">
                   Incluido
                 </span>
               </div>

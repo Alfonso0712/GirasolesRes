@@ -62,7 +62,7 @@ export const SeccionPosicionMenu: React.FC<SeccionPosicionMenuProps> = ({
           </div>
 
           <div className="my-1 p-1 rounded-lg bg-neutral-100 dark:bg-neutral-800/60 border border-line/60">
-            <div className="flex gap-1 h-9 w-full text-[11px] font-bold">
+            <div className="flex gap-1 h-9 w-full text-xs font-bold">
               <div className="w-1/3 rounded bg-stone-300 dark:bg-stone-700 text-stone-700 dark:text-stone-300 flex items-center justify-center text-center px-1">
                 Menú
               </div>
@@ -72,7 +72,7 @@ export const SeccionPosicionMenu: React.FC<SeccionPosicionMenuProps> = ({
             </div>
           </div>
 
-          <p className="text-[11px] text-ink-muted mt-1 leading-snug">
+          <p className="text-xs text-ink-muted mt-1 leading-snug">
             Menú de navegación a la <strong>izquierda</strong>.
           </p>
         </button>
@@ -94,7 +94,7 @@ export const SeccionPosicionMenu: React.FC<SeccionPosicionMenuProps> = ({
             <div className="flex items-center gap-1.5">
               <PanelRight className="w-4 h-4 text-accent" />
               <span className="text-xs sm:text-sm font-bold text-ink">Modo Zurdo</span>
-              <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-md bg-accent/15 text-accent">
+              <span className="text-xs uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-md bg-accent/15 text-accent">
                 Ergonómico
               </span>
             </div>
@@ -106,7 +106,7 @@ export const SeccionPosicionMenu: React.FC<SeccionPosicionMenuProps> = ({
           </div>
 
           <div className="my-1 p-1 rounded-lg bg-neutral-100 dark:bg-neutral-800/60 border border-line/60">
-            <div className="flex gap-1 h-9 w-full text-[11px] font-bold">
+            <div className="flex gap-1 h-9 w-full text-xs font-bold">
               <div className="flex-1 rounded bg-white dark:bg-neutral-900 border border-line/40 flex items-center justify-center text-ink-muted text-center px-1 font-medium">
                 Pantalla
               </div>
@@ -116,7 +116,7 @@ export const SeccionPosicionMenu: React.FC<SeccionPosicionMenuProps> = ({
             </div>
           </div>
 
-          <p className="text-[11px] text-ink-muted mt-1 leading-snug">
+          <p className="text-xs text-ink-muted mt-1 leading-snug">
             Menú de navegación a la <strong>derecha</strong> para alcance zurdo.
           </p>
         </button>

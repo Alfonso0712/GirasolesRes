@@ -74,7 +74,7 @@ export const TextSizeSelector: React.FC<TextSizeSelectorProps> = ({
               }`}
             >
               <div className="flex items-center justify-between w-full mb-1">
-                <span className="text-[11px] text-ink-muted font-medium">{opt.porcentaje}</span>
+                <span className="text-xs text-ink-muted font-medium">{opt.porcentaje}</span>
                 {isSelected ? (
                   <CheckCircle2 className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
                 ) : (

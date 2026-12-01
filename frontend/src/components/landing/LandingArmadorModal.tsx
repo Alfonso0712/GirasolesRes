@@ -169,7 +169,7 @@ export const LandingArmadorModal: React.FC<LandingArmadorModalProps> = ({
 
         <div className="flex items-center justify-between pt-3 border-t border-stone-200">
           <div>
-            <span className="text-[11px] uppercase font-bold text-stone-400">Total</span>
+            <span className="text-xs uppercase font-bold text-stone-400">Total</span>
             <p className="text-xl font-extrabold text-[#D35400] tabular-nums">
               S/ {modalArmador.precio.toFixed(2)}
             </p>

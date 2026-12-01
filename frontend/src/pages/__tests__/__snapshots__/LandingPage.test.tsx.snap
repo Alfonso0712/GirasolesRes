@@ -35,7 +35,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
               width="573"
             />
             <span
-              class="text-[10px] sm:text-[11px] text-amber-200/80 tracking-wide font-medium -mt-1 hidden sm:block"
+              class="text-xs sm:text-xs text-amber-200/80 tracking-wide font-medium -mt-1 hidden sm:block"
             >
               Sabor Tradicional & Calidad
             </span>
@@ -338,7 +338,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
               >
                 <div>
                   <span
-                    class="text-[11px] font-bold uppercase tracking-wider text-[#D35400] flex items-center gap-1.5"
+                    class="text-xs font-bold uppercase tracking-wider text-[#D35400] flex items-center gap-1.5"
                   >
                     <svg
                       aria-hidden="true"
@@ -415,7 +415,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                   class="min-w-0 flex-1"
                 >
                   <span
-                    class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900"
+                    class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900"
                   >
                     Horario de Atención
                   </span>
@@ -467,7 +467,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                     class="min-w-0"
                   >
                     <span
-                      class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-orange-100 text-[#D35400]"
+                      class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-orange-100 text-[#D35400]"
                     >
                       Dirección
                     </span>
@@ -523,7 +523,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                     class="min-w-0"
                   >
                     <span
-                      class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800"
+                      class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800"
                     >
                       Teléfono & Consultas
                     </span>
@@ -547,7 +547,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                 </a>
               </div>
               <p
-                class="text-[11px] text-stone-500 text-center pt-1 font-medium"
+                class="text-xs text-stone-500 text-center pt-1 font-medium"
               >
                 Aceptamos efectivo, Yape y Plin • Porciones generosas y atención rápida
               </p>
@@ -868,7 +868,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
             class="bg-white rounded-2xl border-2 border-[#D35400] shadow-lg hover:shadow-xl transition-all p-6 flex flex-col justify-between relative"
           >
             <div
-              class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#D35400] text-white text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md"
+              class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#D35400] text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md"
             >
               El Favorito del Salón
             </div>
@@ -1348,12 +1348,12 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                 class="flex items-center justify-between gap-2 mb-2"
               >
                 <span
-                  class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-stone-100 text-stone-700"
+                  class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-stone-100 text-stone-700"
                 >
                   Platos extras
                 </span>
                 <span
-                  class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full"
+                  class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full"
                 >
                   <span
                     class="w-1.5 h-1.5 rounded-full bg-emerald-500"
@@ -1390,12 +1390,12 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                 class="flex items-center justify-between gap-2 mb-2"
               >
                 <span
-                  class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-stone-100 text-stone-700"
+                  class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-stone-100 text-stone-700"
                 >
                   Desayuno
                 </span>
                 <span
-                  class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full"
+                  class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full"
                 >
                   <span
                     class="w-1.5 h-1.5 rounded-full bg-emerald-500"
@@ -1891,7 +1891,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
               Restaurante Girasoles © 2026 • RUC 20481234567
             </p>
             <p
-              class="text-stone-400 text-[11px]"
+              class="text-stone-400 text-xs"
             >
               Comida criolla preparada con cariño y servida con calidad.
             </p>

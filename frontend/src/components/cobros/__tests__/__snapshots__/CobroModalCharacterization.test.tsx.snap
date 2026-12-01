@@ -199,7 +199,7 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
                 Efectivo
               </span>
               <kbd
-                class="hidden sm:inline-block ml-1 px-1.5 py-0.5 text-[10px] font-mono rounded border bg-white/20 text-white border-white/30"
+                class="hidden sm:inline-block ml-1 px-1.5 py-0.5 text-xs font-mono rounded border bg-white/20 text-white border-white/30"
               >
                 F2
               </kbd>
@@ -238,7 +238,7 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
                 Yape / QR
               </span>
               <kbd
-                class="hidden sm:inline-block ml-1 px-1.5 py-0.5 text-[10px] font-mono rounded border bg-neutral-100 text-neutral-600 border-neutral-300"
+                class="hidden sm:inline-block ml-1 px-1.5 py-0.5 text-xs font-mono rounded border bg-neutral-100 text-neutral-600 border-neutral-300"
               >
                 F4
               </kbd>
@@ -389,7 +389,7 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
               Ticket
             </span>
             <kbd
-              class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-white/25 text-white border border-white/30"
+              class="hidden sm:inline-block px-1.5 py-0.5 text-xs font-mono rounded bg-white/25 text-white border border-white/30"
             >
               ↵ Enter
             </kbd>

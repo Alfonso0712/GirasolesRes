@@ -43,7 +43,7 @@ export const SeccionAvisos: React.FC<SeccionAvisosProps> = ({
       {/* Tarjeta descriptiva del aviso del rol */}
       <div className="p-3 rounded-xl bg-surface-raised/60 border border-line">
         <span className="text-xs font-bold text-ink block">{tituloAvisoRol}</span>
-        <p className="text-[11px] text-ink-muted mt-0.5 leading-relaxed">
+        <p className="text-xs text-ink-muted mt-0.5 leading-relaxed">
           {descripcionAvisoRol}
         </p>
       </div>
@@ -142,7 +142,7 @@ export const SeccionAvisos: React.FC<SeccionAvisosProps> = ({
                     <span className="w-4 h-4 rounded-full border border-line shrink-0" aria-hidden="true" />
                   )}
                 </div>
-                <p className="text-[11px] text-ink-muted leading-snug">
+                <p className="text-xs text-ink-muted leading-snug">
                   {opt.description}
                 </p>
               </button>

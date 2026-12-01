@@ -67,7 +67,7 @@ export const SelectorPedidoModal: React.FC<SelectorPedidoModalProps> = ({
                   <span className="font-bold text-sm text-ink group-hover:text-accent transition-colors tabular-nums">
                     Pedido N.º {p.numero}
                   </span>
-                  <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-neutral-100 text-neutral-700 border border-neutral-200">
+                  <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-neutral-100 text-neutral-700 border border-neutral-200">
                     {p.estado}
                   </span>
                 </div>

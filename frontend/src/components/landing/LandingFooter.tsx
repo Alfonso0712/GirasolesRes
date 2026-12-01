@@ -32,7 +32,7 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({ onGoToLogin }) => 
             <p className="font-semibold text-stone-200">
               Restaurante Girasoles © 2026 • RUC 20481234567
             </p>
-            <p className="text-stone-400 text-[11px]">
+            <p className="text-stone-400 text-xs">
               Comida criolla preparada con cariño y servida con calidad.
             </p>
           </div>

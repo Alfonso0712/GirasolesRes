@@ -101,7 +101,7 @@ export const LandingHeroSection: React.FC<LandingHeroSectionProps> = ({
             <div className="bg-white text-[#26150A] rounded-3xl shadow-2xl border border-stone-200 overflow-hidden p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between border-b border-stone-200 pb-3">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#D35400] flex items-center gap-1.5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#D35400] flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                     Atención en Salón y Para Llevar
                   </span>
@@ -118,7 +118,7 @@ export const LandingHeroSection: React.FC<LandingHeroSectionProps> = ({
                   <Clock className="w-5 h-5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
+                  <span className="text-xs font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">
                     Horario de Atención
                   </span>
                   <h3 className="font-bold text-[#3A2211] text-sm sm:text-base mt-0.5">
@@ -135,7 +135,7 @@ export const LandingHeroSection: React.FC<LandingHeroSectionProps> = ({
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-orange-100 text-[#D35400]">
+                    <span className="text-xs font-bold uppercase px-2 py-0.5 rounded bg-orange-100 text-[#D35400]">
                       Dirección
                     </span>
                     <h3 className="font-bold text-[#3A2211] text-sm sm:text-base mt-0.5 truncate">
@@ -161,7 +161,7 @@ export const LandingHeroSection: React.FC<LandingHeroSectionProps> = ({
                     <Phone className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                    <span className="text-xs font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
                       Teléfono & Consultas
                     </span>
                     <h3 className="font-bold text-[#3A2211] text-sm sm:text-base mt-0.5 tabular-nums">
@@ -178,7 +178,7 @@ export const LandingHeroSection: React.FC<LandingHeroSectionProps> = ({
                 </a>
               </div>
 
-              <p className="text-[11px] text-stone-500 text-center pt-1 font-medium">
+              <p className="text-xs text-stone-500 text-center pt-1 font-medium">
                 Aceptamos efectivo, Yape y Plin • Porciones generosas y atención rápida
               </p>
             </div>

@@ -46,7 +46,7 @@ export const Switch: React.FC<SwitchProps> = ({
           {label}
         </label>
         {description && (
-          <p className="text-[11px] sm:text-xs text-ink-muted leading-relaxed select-none">
+          <p className="text-xs text-ink-muted leading-relaxed select-none">
             {description}
           </p>
         )}

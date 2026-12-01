@@ -61,7 +61,7 @@ export const PedidoLineaCard: React.FC<PedidoLineaCardProps> = ({
             {linea.cantidad} × S/ {linea.precioUnitario.toFixed(2)}
           </span>
         </div>
-        <span className="font-bold text-xs sm:text-sm text-ink tabular-nums whitespace-nowrap">
+        <span className="font-bold text-sm text-ink tabular-nums whitespace-nowrap">
           S/ {linea.subtotal.toFixed(2)}
         </span>
       </div>

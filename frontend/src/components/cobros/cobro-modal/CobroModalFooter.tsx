@@ -46,7 +46,7 @@ export const CobroModalFooter: React.FC<CobroModalFooterProps> = ({
             <span>
               Emitir {tipoComprobante === 'Ticket' ? 'Ticket' : tipoComprobante === 'Boleta' ? 'Boleta' : 'Factura'}
             </span>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-white/25 text-white border border-white/30">
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-xs font-mono rounded bg-white/25 text-white border border-white/30">
               ↵ Enter
             </kbd>
             <ArrowRight className="w-4 h-4" />

@@ -133,7 +133,7 @@ export const LandingMenuDiaSection: React.FC<LandingMenuDiaSectionProps> = ({
 
           {/* 2. Almuerzo Completo Criollo */}
           <div className="bg-white rounded-2xl border-2 border-[#D35400] shadow-lg hover:shadow-xl transition-all p-6 flex flex-col justify-between relative">
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#D35400] text-white text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md">
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#D35400] text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md">
               El Favorito del Salón
             </div>
             <div>

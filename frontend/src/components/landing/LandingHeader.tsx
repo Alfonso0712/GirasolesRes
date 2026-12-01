@@ -36,7 +36,7 @@ export const LandingHeader: React.FC<LandingHeaderProps> = ({
               decoding="async"
               className="h-8 sm:h-9 md:h-10 w-auto object-contain drop-shadow-md"
             />
-            <span className="text-[10px] sm:text-[11px] text-amber-200/80 tracking-wide font-medium -mt-1 hidden sm:block">
+            <span className="text-xs sm:text-xs text-amber-200/80 tracking-wide font-medium -mt-1 hidden sm:block">
               Sabor Tradicional & Calidad
             </span>
           </div>

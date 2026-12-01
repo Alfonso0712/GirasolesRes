@@ -104,7 +104,7 @@ export const SeccionApariencia: React.FC<SeccionAparienciaProps> = ({
                     <span className="w-4 h-4 rounded-full border border-line shrink-0" aria-hidden="true" />
                   )}
                 </div>
-                <p className="text-[11px] text-ink-muted leading-snug">
+                <p className="text-xs text-ink-muted leading-snug">
                   {opt.description}
                 </p>
               </button>

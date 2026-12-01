@@ -471,7 +471,7 @@ exports[`HomePage - Pruebas de Caracterización y Layout Principal > debe render
                   Carlos Admin
                 </span>
                 <span
-                  class="text-[11px] sm:text-xs text-ink-muted leading-tight"
+                  class="text-xs text-ink-muted leading-tight"
                 >
                   Administrador
                 </span>

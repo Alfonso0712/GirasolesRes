@@ -152,7 +152,7 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="text-xs sm:text-sm font-bold text-ink leading-tight truncate">
                 {session?.nombre}
               </span>
-              <span className="text-[11px] sm:text-xs text-ink-muted leading-tight">
+              <span className="text-xs text-ink-muted leading-tight">
                 {session?.rol}
               </span>
             </div>

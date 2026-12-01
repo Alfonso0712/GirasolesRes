@@ -61,7 +61,7 @@ export const SeccionAyuda: React.FC<SeccionAyudaProps> = ({
                     <h4 className="text-xs sm:text-sm font-bold text-ink leading-snug">
                       {tarea.titulo}
                     </h4>
-                    <p className="text-[11px] sm:text-xs text-ink-muted mt-0.5 leading-snug">
+                    <p className="text-xs text-ink-muted mt-0.5 leading-snug">
                       {tarea.descripcionBreve}
                     </p>
                   </div>
@@ -86,7 +86,7 @@ export const SeccionAyuda: React.FC<SeccionAyudaProps> = ({
                     <ol className="space-y-2 mt-2">
                       {tarea.pasos.map((paso: string, index: number) => (
                         <li key={index} className="flex items-start gap-2.5 text-xs text-ink leading-relaxed">
-                          <span className="w-5 h-5 rounded-full bg-brand-tint text-accent text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 border border-amber-200/60 shadow-2xs">
+                          <span className="w-5 h-5 rounded-full bg-brand-tint text-accent text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 border border-amber-200/60 shadow-2xs">
                             {index + 1}
                           </span>
                           <span className="flex-1 min-w-0 pt-0.5">{paso}</span>

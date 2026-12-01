@@ -30,7 +30,7 @@ export const CobroMetodoPagoSelector: React.FC<CobroMetodoPagoSelectorProps> = (
           <SolesIcon className="w-5 h-5 shrink-0" />
           <span>Efectivo</span>
           <kbd
-            className={`hidden sm:inline-block ml-1 px-1.5 py-0.5 text-[10px] font-mono rounded border ${
+            className={`hidden sm:inline-block ml-1 px-1.5 py-0.5 text-xs font-mono rounded border ${
               metodo === 'efectivo'
                 ? 'bg-white/20 text-white border-white/30'
                 : 'bg-neutral-100 text-neutral-600 border-neutral-300'
@@ -53,7 +53,7 @@ export const CobroMetodoPagoSelector: React.FC<CobroMetodoPagoSelectorProps> = (
           <Smartphone className="w-5 h-5 shrink-0" />
           <span>Yape / QR</span>
           <kbd
-            className={`hidden sm:inline-block ml-1 px-1.5 py-0.5 text-[10px] font-mono rounded border ${
+            className={`hidden sm:inline-block ml-1 px-1.5 py-0.5 text-xs font-mono rounded border ${
               metodo === 'yape'
                 ? 'bg-white/20 text-white border-white/30'
                 : 'bg-neutral-100 text-neutral-600 border-neutral-300'
