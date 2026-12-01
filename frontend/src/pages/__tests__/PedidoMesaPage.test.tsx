@@ -146,4 +146,102 @@ describe('PedidoMesaPage - Pruebas de Caracterización y Toma de Pedidos', () =>
     ).not.toThrow();
     setItemSpy.mockRestore();
   });
+
+  it('P28: Repetir última ronda carga disponibles en el borrador sin enviar a cocina y avisa los omitidos', async () => {
+    vi.spyOn(mesaService, 'getMesasService').mockResolvedValue([
+      {
+        id: 'm-2',
+        nombre: 'Mesa 2',
+        activa: true,
+        ocupacion: 'Ocupada',
+      } as any,
+    ]);
+
+    vi.spyOn(pedidoService, 'obtenerCatalogoPedido').mockResolvedValue([
+      {
+        id: 'prod-1',
+        nombre: 'Ceviche Clásico',
+        precio: 32.0,
+        categoria: 'PlatosExtras',
+        agotado: false,
+        disponible: true,
+      },
+      {
+        id: 'prod-agotado',
+        nombre: 'Chicha Morada',
+        precio: 8.0,
+        categoria: 'Bebidas',
+        agotado: true,
+        disponible: false,
+      },
+    ]);
+
+    vi.spyOn(pedidoService, 'obtenerPedidoPorId').mockResolvedValue({
+      id: 'ped-prev-1',
+      numero: 77,
+      fechaOperativa: '2026-11-30',
+      fechaHora: '2026-11-30T12:30:00Z',
+      estado: 'Listo',
+      tipo: 'Mesa',
+      total: 80.0,
+      mesaId: 'm-2',
+      mesaNombre: 'Mesa 2',
+      mozoId: 'u-1',
+      mozoNombre: 'Mario Mozo',
+      lineas: [
+        {
+          id: 'l-1',
+          productoId: 'prod-1',
+          productoNombre: 'Ceviche Clásico',
+          precioUnitario: 32.0,
+          cantidad: 2,
+          subtotal: 64.0,
+        },
+        {
+          id: 'l-2',
+          productoId: 'prod-agotado',
+          productoNombre: 'Chicha Morada',
+          precioUnitario: 8.0,
+          cantidad: 2,
+          subtotal: 16.0,
+        },
+        {
+          id: 'l-3',
+          productoId: 'prod-inactivo',
+          productoNombre: 'Jugo Especial',
+          precioUnitario: 10.0,
+          cantidad: 1,
+          subtotal: 10.0,
+        },
+      ],
+    });
+
+    const spyAgregarLineas = vi.spyOn(pedidoService, 'agregarLineas');
+    const spyRegistrarMesa = vi.spyOn(pedidoService, 'registrarPedidoMesa');
+
+    render(
+      <PedidoMesaPage
+        session={mockSession}
+        mesaIdInicial="m-2"
+        modoInicial="ampliacion"
+        pedidoIdInicial="ped-prev-1"
+        onLogout={vi.fn()}
+        onVolverAMesas={vi.fn()}
+      />
+    );
+
+    const btnRepetir = await screen.findByRole('button', { name: /Repetir última ronda/i });
+    fireEvent.click(btnRepetir);
+
+    await waitFor(() => {
+      const alerta = screen.getByRole('alert');
+      expect(alerta).toHaveTextContent(/Chicha Morada \(agotado\)/i);
+      expect(alerta).toHaveTextContent(/Jugo Especial \(inactivo o fuera de carta\)/i);
+    });
+
+    // Verifica que cargó 1 línea con cantidad 2 y NUNCA envió a cocina sin confirmar
+    expect(screen.getByText(/1 items · 2 platos/i)).toBeInTheDocument();
+    expect(spyAgregarLineas).not.toHaveBeenCalled();
+    expect(spyRegistrarMesa).not.toHaveBeenCalled();
+  });
 });

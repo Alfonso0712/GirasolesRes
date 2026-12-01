@@ -81,6 +81,10 @@ export const PedidoMesaPage: React.FC<PedidoMesaPageProps> = ({
     borradorRecuperadoPendiente,
     continuarBorradorRecuperado,
     descartarBorradorRecuperado,
+    ultimaRondaPedido,
+    repetirUltimaRonda,
+    avisoRepetirRonda,
+    setAvisoRepetirRonda,
   } = usePedidoMesaManagement({
     token: session.token,
     usuario: session.usuario,
@@ -286,6 +290,10 @@ export const PedidoMesaPage: React.FC<PedidoMesaPageProps> = ({
             onDisminuirLinea={disminuirLinea}
             onQuitarLinea={quitarLineaByIndex}
             onRegistrarPedido={() => registrarPedido(onVolverAMesas)}
+            puedeRepetirUltimaRonda={Boolean(ultimaRondaPedido && ultimaRondaPedido.lineas.length > 0)}
+            onRepetirUltimaRonda={repetirUltimaRonda}
+            avisoRepetirRonda={avisoRepetirRonda}
+            onCerrarAvisoRepetirRonda={() => setAvisoRepetirRonda(null)}
           />
         </div>
 

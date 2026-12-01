@@ -54,6 +54,11 @@ export function usePedidoMesaManagement({
   // Modo de operación: nuevo pedido (CUS07.1) o ampliación (CUS07.2)
   const [modo, setModo] = useState<'nuevo' | 'ampliacion'>('nuevo');
   const [pedidoExistente, setPedidoExistente] = useState<PedidoResponseDto | null>(null);
+  const [ultimaRondaPedido, setUltimaRondaPedido] = useState<PedidoResponseDto | null>(null);
+  const [avisoRepetirRonda, setAvisoRepetirRonda] = useState<{
+    tipo: 'info' | 'warning';
+    mensaje: string;
+  } | null>(null);
 
   // Filtros de UI
   const [categoriaActiva, setCategoriaActiva] = useState('Todas');
@@ -158,9 +163,126 @@ export function usePedidoMesaManagement({
       eliminarBorradorMesa(usuario, mesaIdActivo);
     }
     setBorradorRecuperadoPendiente(false);
+    setAvisoRepetirRonda(null);
     setErrorGeneral(null);
     setErroresLineas({});
   };
+
+  // P28: Cargar en el borrador los ítems y cantidades de la última ronda (nunca envía a cocina)
+  const repetirUltimaRonda = useCallback(() => {
+    const origen = ultimaRondaPedido ?? pedidoExistente;
+    if (!origen || !origen.lineas || origen.lineas.length === 0) return;
+
+    const mapaCatalogo = new Map<string, ProductoMenuPedido>();
+    catalogo.forEach((p) => mapaCatalogo.set(p.id, p));
+
+    const mapaMenus = new Map<number, MenuCompletoDia>();
+    menusCompletos.forEach((m) => mapaMenus.set(m.id, m));
+
+    const nuevasLineas: import('../types/pedido').LineaBorrador[] = [];
+    const omitidos: string[] = [];
+
+    origen.lineas.forEach((linea) => {
+      if (linea.productoId) {
+        const prod = mapaCatalogo.get(linea.productoId);
+        if (!prod) {
+          omitidos.push(`${linea.productoNombre} (inactivo o fuera de carta)`);
+          return;
+        }
+        if (prod.agotado || prod.disponible === false) {
+          omitidos.push(`${linea.productoNombre} (agotado)`);
+          return;
+        }
+        const cantidad = Math.max(1, linea.cantidad || 1);
+        nuevasLineas.push({
+          productoId: prod.id,
+          nombre: prod.nombre,
+          precioUnitario: prod.precio,
+          cantidad,
+          observacion: linea.observacion || '',
+          subtotal: prod.precio * cantidad,
+          agotado: false,
+        });
+        return;
+      }
+
+      if (linea.menuCompletoId) {
+        const menu = mapaMenus.get(linea.menuCompletoId);
+        if (!menu || !menu.disponible) {
+          omitidos.push(`${linea.productoNombre} (no disponible)`);
+          return;
+        }
+        const eleccionAgotada = (linea.elecciones ?? []).some((el) => {
+          const prodEl = mapaCatalogo.get(el.productoId);
+          return prodEl ? prodEl.agotado || prodEl.disponible === false : false;
+        });
+        if (eleccionAgotada) {
+          omitidos.push(`${linea.productoNombre} (con opción agotada)`);
+          return;
+        }
+        const cantidad = Math.max(1, linea.cantidad || 1);
+        nuevasLineas.push({
+          menuCompletoId: menu.id,
+          nombre: menu.nombre,
+          incluye: menu.incluye ?? linea.incluye ?? null,
+          precioUnitario: menu.precio,
+          cantidad,
+          observacion: linea.observacion || '',
+          subtotal: menu.precio * cantidad,
+          agotado: false,
+          elecciones: linea.elecciones?.map((e) => ({
+            parte: e.parte,
+            productoId: e.productoId,
+            productoNombre: e.productoNombre,
+          })),
+        });
+      }
+    });
+
+    if (nuevasLineas.length > 0) {
+      setLineasBorrador((prev) => {
+        const copia = [...prev];
+        nuevasLineas.forEach((nueva) => {
+          const idx = copia.findIndex(
+            (existente) =>
+              !nueva.menuCompletoId &&
+              existente.productoId &&
+              existente.productoId === nueva.productoId &&
+              existente.observacion === nueva.observacion
+          );
+          if (idx >= 0) {
+            const cantidadTotal = copia[idx].cantidad + nueva.cantidad;
+            copia[idx] = {
+              ...copia[idx],
+              cantidad: cantidadTotal,
+              subtotal: cantidadTotal * copia[idx].precioUnitario,
+            };
+          } else {
+            copia.push(nueva);
+          }
+        });
+        return copia;
+      });
+    }
+
+    if (nuevasLineas.length === 0 && omitidos.length > 0) {
+      setAvisoRepetirRonda({
+        tipo: 'warning',
+        mensaje: `No se agregaron productos porque los ítems de la última ronda están agotados o inactivos: ${omitidos.join(', ')}.`,
+      });
+    } else if (omitidos.length > 0) {
+      setAvisoRepetirRonda({
+        tipo: 'warning',
+        mensaje: `Se cargó la última ronda en el borrador. Se omitieron por estar agotados o inactivos: ${omitidos.join(', ')}. Revise el resumen antes de confirmar.`,
+      });
+    } else if (nuevasLineas.length > 0) {
+      setAvisoRepetirRonda({
+        tipo: 'info',
+        mensaje:
+          'Se cargó la última ronda en el borrador. Revise el resumen y confirme para enviar a cocina.',
+      });
+    }
+  }, [ultimaRondaPedido, pedidoExistente, catalogo, menusCompletos, setLineasBorrador]);
 
   const esErrorSesionVencida = (err: any): boolean => {
     return err?.status === 401 || err?.message?.toLowerCase().includes('sesión expiró');
@@ -237,8 +359,32 @@ export function usePedidoMesaManagement({
         setModo('nuevo');
         setMesaSeleccionada(m);
         setMesaInvalida(false);
+        setUltimaRondaPedido(null);
         if (!mesas.some((item) => String(item.id).toLowerCase() === String(m!.id).toLowerCase())) {
           setMesasLibres((prev) => [m!, ...prev]);
+        }
+        // P28: Consultar si la mesa tiene pedidos anteriores recientes para habilitar «Repetir última ronda»
+        if (
+          typeof pedidoService.listarPedidos === 'function' &&
+          typeof pedidoService.obtenerPedidoPorId === 'function'
+        ) {
+          pedidoService
+            .listarPedidos({ mesaId: m.id, pagina: 1, tamano: 5 }, token)
+            .then((res) => {
+              const ultimo = (res?.items ?? []).find(
+                (item) => !item.estado.toLowerCase().includes('anulado')
+              );
+              if (!ultimo) return null;
+              return pedidoService.obtenerPedidoPorId(ultimo.id, token);
+            })
+            .then((detallePrevio) => {
+              if (detallePrevio && Array.isArray(detallePrevio.lineas) && detallePrevio.lineas.length > 0) {
+                setUltimaRondaPedido(detallePrevio);
+              }
+            })
+            .catch(() => {
+              // No bloquear la toma de pedido si no hay historial disponible
+            });
         }
       } else {
         if (m.ocupacion !== 'Ocupada') {
@@ -256,6 +402,7 @@ export function usePedidoMesaManagement({
             }
             setModo('ampliacion');
             setPedidoExistente(detalle);
+            setUltimaRondaPedido(detalle);
             setMesaSeleccionada({
               id: m.id,
               nombre: detalle.mesaNombre || m.nombre,
@@ -279,6 +426,7 @@ export function usePedidoMesaManagement({
             }
             setModo('ampliacion');
             setPedidoExistente(detalle);
+            setUltimaRondaPedido(detalle);
             setMesaSeleccionada({
               id: m.id,
               nombre: detalle.mesaNombre || m.nombre,
@@ -571,5 +719,9 @@ export function usePedidoMesaManagement({
     borradorRecuperadoPendiente,
     continuarBorradorRecuperado,
     descartarBorradorRecuperado,
+    ultimaRondaPedido,
+    repetirUltimaRonda,
+    avisoRepetirRonda,
+    setAvisoRepetirRonda,
   };
 }

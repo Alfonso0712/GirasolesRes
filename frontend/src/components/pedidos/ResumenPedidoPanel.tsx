@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import {
   ShoppingBag,
   CheckCircle2,
+  RotateCcw,
+  AlertTriangle,
+  Info,
 } from 'lucide-react';
 import { Button } from '../ui';
 import type { LineaBorrador, PedidoResponseDto } from '../../types/pedido';
@@ -32,6 +35,10 @@ export interface ResumenPedidoPanelProps {
   onDisminuirLinea: (index: number) => void;
   onQuitarLinea: (index: number) => void;
   onRegistrarPedido: () => void;
+  puedeRepetirUltimaRonda?: boolean;
+  onRepetirUltimaRonda?: () => void;
+  avisoRepetirRonda?: { tipo: 'info' | 'warning'; mensaje: string } | null;
+  onCerrarAvisoRepetirRonda?: () => void;
 }
 
 export const ResumenPedidoPanel: React.FC<ResumenPedidoPanelProps> = ({
@@ -55,6 +62,10 @@ export const ResumenPedidoPanel: React.FC<ResumenPedidoPanelProps> = ({
   onDisminuirLinea,
   onQuitarLinea,
   onRegistrarPedido,
+  puedeRepetirUltimaRonda = false,
+  onRepetirUltimaRonda,
+  avisoRepetirRonda = null,
+  onCerrarAvisoRepetirRonda,
 }) => {
   const [drawerMovilAbierto, setDrawerMovilAbierto] = useState(false);
 
@@ -136,7 +147,50 @@ export const ResumenPedidoPanel: React.FC<ResumenPedidoPanelProps> = ({
               </span>
             </div>
           )}
+
+          {puedeRepetirUltimaRonda && onRepetirUltimaRonda && (
+            <button
+              type="button"
+              onClick={onRepetirUltimaRonda}
+              className="mt-2.5 w-full min-h-[44px] px-3 py-2 rounded-xl border border-amber-300 bg-surface hover:bg-amber-50 text-ink text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-2xs"
+            >
+              <RotateCcw className="w-3.5 h-3.5 text-accent shrink-0" aria-hidden="true" />
+              <span>Repetir última ronda</span>
+            </button>
+          )}
         </div>
+
+        {avisoRepetirRonda && (
+          <div
+            role={avisoRepetirRonda.tipo === 'warning' ? 'alert' : 'status'}
+            aria-live="polite"
+            className={`mx-4 mt-3 p-3 rounded-xl border text-xs flex items-start justify-between gap-2 ${
+              avisoRepetirRonda.tipo === 'warning'
+                ? 'bg-amber-50 border-amber-300 text-amber-950'
+                : 'bg-sky-50 border-sky-200 text-sky-950'
+            }`}
+          >
+            <div className="flex items-start gap-2 min-w-0">
+              {avisoRepetirRonda.tipo === 'warning' ? (
+                <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
+              ) : (
+                <Info className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" aria-hidden="true" />
+              )}
+              <span>{avisoRepetirRonda.mensaje}</span>
+            </div>
+            {onCerrarAvisoRepetirRonda && (
+              <button
+                type="button"
+                onClick={onCerrarAvisoRepetirRonda}
+                aria-label="Cerrar aviso de última ronda"
+                title="Cerrar aviso"
+                className="min-w-[32px] min-h-[32px] -mr-1 -mt-1 inline-flex items-center justify-center rounded-lg hover:bg-black/5 text-sm cursor-pointer shrink-0"
+              >
+                ×
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Lista de Líneas con Scroll Confinado */}
         <div className="flex-1 overflow-y-auto p-4 min-h-0 space-y-3 scroll-thin bg-surface">
@@ -207,6 +261,28 @@ export const ResumenPedidoPanel: React.FC<ResumenPedidoPanelProps> = ({
         notas={notas}
         onNotasChange={onNotasChange}
       >
+        {puedeRepetirUltimaRonda && onRepetirUltimaRonda && (
+          <button
+            type="button"
+            onClick={onRepetirUltimaRonda}
+            className="mb-3 w-full min-h-[44px] px-3 py-2 rounded-xl border border-amber-300 bg-surface hover:bg-amber-50 text-ink text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-2xs"
+          >
+            <RotateCcw className="w-3.5 h-3.5 text-accent shrink-0" aria-hidden="true" />
+            <span>Repetir última ronda</span>
+          </button>
+        )}
+        {avisoRepetirRonda && (
+          <div
+            role={avisoRepetirRonda.tipo === 'warning' ? 'alert' : 'status'}
+            className={`mb-3 p-3 rounded-xl border text-xs ${
+              avisoRepetirRonda.tipo === 'warning'
+                ? 'bg-amber-50 border-amber-300 text-amber-950'
+                : 'bg-sky-50 border-sky-200 text-sky-950'
+            }`}
+          >
+            {avisoRepetirRonda.mensaje}
+          </div>
+        )}
         {lineasBorrador.length === 0 ? renderEstadoVacio() : renderLineas(true)}
       </ResumenPedidoMobileDrawer>
     </>
