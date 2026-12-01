@@ -1,5 +1,6 @@
 import React from 'react';
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Clock } from 'lucide-react';
+import { SolesIcon } from '../../ui/SolesIcon';
 import type { PedidoPendienteCobro, TipoComprobante } from '../../../types/cobro';
 
 export interface CobroBannerTotalProps {
@@ -18,29 +19,35 @@ export const CobroBannerTotal: React.FC<CobroBannerTotalProps> = ({
   return (
     <>
       {/* Total Banner */}
-      <div className="p-4 rounded-xl bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-transparent border border-amber-200/70 flex items-center justify-between">
+      <div className="p-3.5 rounded-xl bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-transparent border border-amber-200/70 flex items-center justify-between gap-3">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">
+          <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 block">
             Total a Cobrar
           </span>
-          <div className="text-2xl sm:text-3xl font-bold font-sans tabular-nums text-accent tracking-tight">
-            S/ {total.toFixed(2)}
+          <div className="flex items-center gap-2 text-4xl font-bold font-sans tabular-nums text-accent tracking-tight leading-none mt-1">
+            <SolesIcon className="w-7 h-7 shrink-0 text-accent" aria-hidden="true" />
+            <span>S/ {total.toFixed(2)}</span>
           </div>
           {tipoComprobante !== 'Ticket' && (
-            <div className="text-xs text-neutral-600 mt-0.5 font-medium">
+            <div className="text-xs text-neutral-600 mt-1 font-medium tabular-nums">
               Op. Gravada: S/ {(total / 1.18).toFixed(2)} · IGV (18%): S/ {(total - total / 1.18).toFixed(2)}
             </div>
           )}
         </div>
-        <div className="text-right">
+        <div className="text-right shrink-0">
           <span
-            className={`text-xs px-2.5 py-1 rounded-lg font-semibold inline-flex items-center gap-1 ${
+            className={`text-xs px-2.5 py-1 rounded-lg font-semibold inline-flex items-center gap-1.5 ${
               pedido.estaListo
                 ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
                 : 'bg-amber-100 text-amber-900 border border-amber-200'
             }`}
           >
-            {pedido.estaListo ? 'Listo para entrega' : 'En cocina / Salón'}
+            {pedido.estaListo ? (
+              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            ) : (
+              <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            )}
+            <span>{pedido.estaListo ? 'Listo para entrega' : 'En cocina / Salón'}</span>
           </span>
         </div>
       </div>

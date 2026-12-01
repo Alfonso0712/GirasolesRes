@@ -16,7 +16,7 @@ export const CobroModalFooter: React.FC<CobroModalFooterProps> = ({
   tipoComprobante,
 }) => {
   return (
-    <div className="pt-2 flex items-center justify-end gap-2.5">
+    <div className="sticky bottom-0 z-10 -mx-5 -mb-5 px-5 py-3.5 mt-2 bg-surface border-t border-neutral-200/80 flex items-center justify-end gap-2.5">
       <button
         type="button"
         onClick={onClose}

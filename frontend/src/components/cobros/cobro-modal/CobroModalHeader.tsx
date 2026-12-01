@@ -14,7 +14,7 @@ export const CobroModalHeader: React.FC<CobroModalHeaderProps> = ({
   onClose,
 }) => {
   return (
-    <div className="shrink-0 p-5 border-b border-neutral-100 flex items-center justify-between bg-neutral-50/50">
+    <div className="shrink-0 px-5 py-3.5 border-b border-neutral-100 flex items-center justify-between bg-neutral-50/50">
       <div>
         <div className="flex items-center gap-2 mb-0.5">
           <span className="text-xs font-bold uppercase tracking-wider text-accent bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">

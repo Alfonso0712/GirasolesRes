@@ -12,7 +12,7 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
       class="bg-surface rounded-2xl max-w-lg w-full shadow-2xl border border-neutral-200/80 overflow-hidden flex flex-col max-h-[calc(100vh-2rem)] animate-in zoom-in-95 duration-200"
     >
       <div
-        class="shrink-0 p-5 border-b border-neutral-100 flex items-center justify-between bg-neutral-50/50"
+        class="shrink-0 px-5 py-3.5 border-b border-neutral-100 flex items-center justify-between bg-neutral-50/50"
       >
         <div>
           <div
@@ -80,48 +80,114 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
         class="flex-1 overflow-y-auto p-5 space-y-4"
       >
         <div
-          class="p-4 rounded-xl bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-transparent border border-amber-200/70 flex items-center justify-between"
+          class="p-3.5 rounded-xl bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-transparent border border-amber-200/70 flex items-center justify-between gap-3"
         >
           <div>
             <span
-              class="text-xs font-bold uppercase tracking-wider text-neutral-500"
+              class="text-xs font-bold uppercase tracking-wider text-neutral-500 block"
             >
               Total a Cobrar
             </span>
             <div
-              class="text-2xl sm:text-3xl font-bold font-sans tabular-nums text-accent tracking-tight"
+              class="flex items-center gap-2 text-4xl font-bold font-sans tabular-nums text-accent tracking-tight leading-none mt-1"
             >
-              S/ 
-              65.00
+              <svg
+                aria-hidden="true"
+                class="w-7 h-7 shrink-0 text-accent"
+                fill="none"
+                height="24"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M11.5 4.5H6.75a3.75 3.75 0 0 0 0 7.5h1.5a3.75 3.75 0 0 1 0 7.5H3"
+                />
+                <path
+                  d="M20.5 4L14.5 20"
+                />
+              </svg>
+              <span>
+                S/ 
+                65.00
+              </span>
             </div>
           </div>
           <div
-            class="text-right"
+            class="text-right shrink-0"
           >
             <span
-              class="text-xs px-2.5 py-1 rounded-lg font-semibold inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 border border-emerald-200"
+              class="text-xs px-2.5 py-1 rounded-lg font-semibold inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 border border-emerald-200"
             >
-              Listo para entrega
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-circle-check lucide-check-circle-2 w-3.5 h-3.5 shrink-0"
+                fill="none"
+                height="24"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                />
+                <path
+                  d="m16 9-5.5 5.5L8 12"
+                />
+              </svg>
+              <span>
+                Listo para entrega
+              </span>
             </span>
           </div>
         </div>
         <div>
           <label
-            class="block text-xs font-bold text-ink uppercase tracking-wider mb-2"
+            class="block text-xs font-bold text-ink uppercase tracking-wider mb-1.5"
           >
             Tipo de Comprobante
           </label>
           <div
-            class="grid grid-cols-3 gap-2"
+            class="p-1 rounded-xl bg-neutral-100/80 border border-neutral-200 grid grid-cols-3 gap-1"
           >
             <button
-              class="p-2.5 rounded-xl border text-center font-semibold text-xs transition-all cursor-pointer bg-ink-fill text-white border-ink-fill shadow-2xs"
+              aria-pressed="true"
+              class="min-h-[44px] px-2 py-1.5 rounded-lg text-center text-xs transition-all cursor-pointer flex flex-col items-center justify-center bg-surface text-ink border-2 border-ink-fill font-bold shadow-2xs"
               type="button"
             >
               <div
-                class="font-bold"
+                class="inline-flex items-center gap-1"
               >
-                Ticket
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-check w-3.5 h-3.5 shrink-0 stroke-[2.5]"
+                  fill="none"
+                  height="24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M20 6 9 17l-5-5"
+                  />
+                </svg>
+                <span>
+                  Ticket
+                </span>
               </div>
               <div
                 class="text-xs opacity-75 font-normal"
@@ -130,13 +196,16 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
               </div>
             </button>
             <button
-              class="p-2.5 rounded-xl border text-center font-semibold text-xs transition-all cursor-pointer bg-surface hover:bg-neutral-50 text-neutral-700 border-neutral-200"
+              aria-pressed="false"
+              class="min-h-[44px] px-2 py-1.5 rounded-lg text-center text-xs transition-all cursor-pointer flex flex-col items-center justify-center border border-transparent hover:bg-surface/70 text-neutral-700 font-medium"
               type="button"
             >
               <div
-                class="font-bold"
+                class="inline-flex items-center gap-1"
               >
-                Boleta
+                <span>
+                  Boleta
+                </span>
               </div>
               <div
                 class="text-xs opacity-75 font-normal"
@@ -145,13 +214,16 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
               </div>
             </button>
             <button
-              class="p-2.5 rounded-xl border text-center font-semibold text-xs transition-all cursor-pointer bg-surface hover:bg-neutral-50 text-neutral-700 border-neutral-200"
+              aria-pressed="false"
+              class="min-h-[44px] px-2 py-1.5 rounded-lg text-center text-xs transition-all cursor-pointer flex flex-col items-center justify-center border border-transparent hover:bg-surface/70 text-neutral-700 font-medium"
               type="button"
             >
               <div
-                class="font-bold"
+                class="inline-flex items-center gap-1"
               >
-                Factura
+                <span>
+                  Factura
+                </span>
               </div>
               <div
                 class="text-xs opacity-75 font-normal"
@@ -163,7 +235,7 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
         </div>
         <div>
           <label
-            class="block text-xs font-bold text-ink uppercase tracking-wider mb-2"
+            class="block text-xs font-bold text-ink uppercase tracking-wider mb-1.5"
           >
             Seleccione Medio de Pago
           </label>
@@ -171,13 +243,14 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
             class="grid grid-cols-2 gap-3"
           >
             <button
-              class="p-3.5 rounded-xl border flex items-center justify-center gap-2.5 font-semibold text-sm transition-all cursor-pointer bg-ink-fill text-white border-ink-fill shadow-2xs"
+              aria-pressed="true"
+              class="min-h-[56px] px-3.5 py-3 rounded-xl flex items-center justify-center gap-2.5 text-sm transition-all cursor-pointer border-2 border-accent bg-amber-50/70 text-ink font-bold shadow-xs"
               title="Seleccionar pago en Efectivo (F2)"
               type="button"
             >
               <svg
                 aria-hidden="true"
-                class="w-5 h-5 shrink-0"
+                class="w-6 h-6 shrink-0 text-accent"
                 fill="none"
                 height="24"
                 stroke="currentColor"
@@ -198,20 +271,38 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
               <span>
                 Efectivo
               </span>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-check w-4 h-4 shrink-0 text-accent stroke-[2.5]"
+                fill="none"
+                height="24"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M20 6 9 17l-5-5"
+                />
+              </svg>
               <kbd
-                class="hidden sm:inline-block ml-1 px-1.5 py-0.5 text-xs font-mono rounded border bg-white/20 text-white border-white/30"
+                class="hidden sm:inline-block ml-0.5 px-1.5 py-0.5 text-xs font-mono rounded border bg-surface text-accent border-amber-300"
               >
                 F2
               </kbd>
             </button>
             <button
-              class="p-3.5 rounded-xl border flex items-center justify-center gap-2.5 font-semibold text-sm transition-all cursor-pointer bg-surface hover:bg-neutral-50 text-neutral-700 border-neutral-200"
+              aria-pressed="false"
+              class="min-h-[56px] px-3.5 py-3 rounded-xl flex items-center justify-center gap-2.5 text-sm transition-all cursor-pointer border border-neutral-200 bg-surface hover:bg-neutral-50 text-neutral-700 font-semibold"
               title="Seleccionar pago con Yape / QR (F4)"
               type="button"
             >
               <svg
                 aria-hidden="true"
-                class="lucide lucide-smartphone w-5 h-5 shrink-0"
+                class="lucide lucide-smartphone w-6 h-6 shrink-0"
                 fill="none"
                 height="24"
                 stroke="currentColor"
@@ -238,7 +329,7 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
                 Yape / QR
               </span>
               <kbd
-                class="hidden sm:inline-block ml-1 px-1.5 py-0.5 text-xs font-mono rounded border bg-neutral-100 text-neutral-600 border-neutral-300"
+                class="hidden sm:inline-block ml-0.5 px-1.5 py-0.5 text-xs font-mono rounded border bg-neutral-100 text-neutral-600 border-neutral-300"
               >
                 F4
               </kbd>
@@ -246,11 +337,11 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
           </div>
         </div>
         <div
-          class="space-y-4 pt-1 animate-in fade-in duration-150"
+          class="space-y-3 pt-0.5 animate-in fade-in duration-150 motion-reduce:animate-none"
         >
           <div>
             <label
-              class="block text-xs font-semibold text-ink mb-1.5"
+              class="block text-xs font-semibold text-ink mb-1"
               for="monto-recibido-input"
             >
               Monto Recibido del Cliente (S/) 
@@ -264,12 +355,13 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
               class="relative"
             >
               <span
-                class="absolute left-3.5 top-1/2 -translate-y-1/2 text-base font-bold text-neutral-500"
+                aria-hidden="true"
+                class="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg font-bold text-neutral-500 pointer-events-none"
               >
                 S/
               </span>
               <input
-                class="w-full pl-9 pr-4 py-3 rounded-xl border border-neutral-300 focus:outline-hidden focus:border-accent focus:ring-2 focus:ring-accent/20 text-ink text-xl font-bold font-sans tabular-nums"
+                class="w-full min-h-[48px] pl-10 pr-4 py-2.5 rounded-xl border border-neutral-300 focus:outline-hidden focus:border-accent focus:ring-2 focus:ring-accent/20 text-ink text-xl sm:text-2xl font-bold font-sans tabular-nums"
                 enterkeyhint="done"
                 id="monto-recibido-input"
                 inputmode="decimal"
@@ -286,7 +378,7 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
             class="space-y-1.5"
           >
             <span
-              class="text-xs font-semibold text-neutral-500 uppercase tracking-wider"
+              class="text-xs font-semibold text-neutral-500 uppercase tracking-wider block"
             >
               Acceso rápido:
             </span>
@@ -294,7 +386,7 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
               class="flex flex-wrap gap-2"
             >
               <button
-                class="px-3 py-1.5 rounded-lg border border-neutral-200 bg-surface hover:bg-neutral-50 text-xs font-semibold font-sans tabular-nums text-neutral-700 shadow-2xs transition-colors cursor-pointer"
+                class="min-h-[44px] px-3.5 py-2 rounded-xl border border-neutral-200 bg-surface hover:bg-neutral-50 text-xs font-semibold font-sans tabular-nums text-neutral-700 shadow-2xs transition-colors cursor-pointer"
                 type="button"
               >
                 Exacto (S/ 
@@ -302,7 +394,7 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
                 )
               </button>
               <button
-                class="px-3 py-1.5 rounded-lg border text-xs font-semibold font-sans tabular-nums transition-colors cursor-pointer border-neutral-100 bg-neutral-100/50 text-neutral-500 cursor-not-allowed"
+                class="min-h-[44px] px-3.5 py-2 rounded-xl border text-xs font-semibold font-sans tabular-nums transition-colors cursor-pointer border-neutral-100 bg-neutral-100/50 text-neutral-500 cursor-not-allowed"
                 disabled=""
                 type="button"
               >
@@ -310,7 +402,7 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
                 20
               </button>
               <button
-                class="px-3 py-1.5 rounded-lg border text-xs font-semibold font-sans tabular-nums transition-colors cursor-pointer border-neutral-100 bg-neutral-100/50 text-neutral-500 cursor-not-allowed"
+                class="min-h-[44px] px-3.5 py-2 rounded-xl border text-xs font-semibold font-sans tabular-nums transition-colors cursor-pointer border-neutral-100 bg-neutral-100/50 text-neutral-500 cursor-not-allowed"
                 disabled=""
                 type="button"
               >
@@ -318,7 +410,7 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
                 50
               </button>
               <button
-                class="px-3 py-1.5 rounded-lg border text-xs font-semibold font-sans tabular-nums transition-colors cursor-pointer border-neutral-200 bg-surface hover:bg-neutral-50 text-neutral-700 shadow-2xs"
+                class="min-h-[44px] px-3.5 py-2 rounded-xl border text-xs font-semibold font-sans tabular-nums transition-colors cursor-pointer border-neutral-200 bg-surface hover:bg-neutral-50 text-neutral-700 shadow-2xs"
                 type="button"
               >
                 S/ 
@@ -327,27 +419,49 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
             </div>
           </div>
           <div
-            class="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200 flex items-center justify-between"
+            class="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-3"
           >
             <div>
               <span
-                class="text-xs font-bold text-neutral-500 uppercase tracking-wider"
+                class="text-xs font-bold text-neutral-500 uppercase tracking-wider flex items-center gap-1.5"
               >
-                Vuelto a entregar
+                <svg
+                  aria-hidden="true"
+                  class="w-3.5 h-3.5 shrink-0"
+                  fill="none"
+                  height="24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M11.5 4.5H6.75a3.75 3.75 0 0 0 0 7.5h1.5a3.75 3.75 0 0 1 0 7.5H3"
+                  />
+                  <path
+                    d="M20.5 4L14.5 20"
+                  />
+                </svg>
+                <span>
+                  Vuelto a entregar
+                </span>
               </span>
               <div
-                class="text-xl font-bold font-sans tabular-nums tracking-tight text-emerald-700"
+                class="text-3xl font-bold font-sans tabular-nums tracking-tight leading-none mt-1 text-emerald-700"
               >
                 S/ 
                 0.00
               </div>
             </div>
             <span
-              class="text-xs text-emerald-700 font-semibold inline-flex items-center gap-1"
+              class="text-xs text-emerald-700 font-semibold inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 shrink-0"
             >
               <svg
                 aria-hidden="true"
-                class="lucide lucide-circle-check lucide-check-circle-2 w-4 h-4"
+                class="lucide lucide-circle-check lucide-check-circle-2 w-4 h-4 shrink-0"
                 fill="none"
                 height="24"
                 stroke="currentColor"
@@ -367,12 +481,14 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
                   d="m16 9-5.5 5.5L8 12"
                 />
               </svg>
-              Pago cubierto
+              <span>
+                Pago cubierto
+              </span>
             </span>
           </div>
         </div>
         <div
-          class="pt-2 flex items-center justify-end gap-2.5"
+          class="sticky bottom-0 z-10 -mx-5 -mb-5 px-5 py-3.5 mt-2 bg-surface border-t border-neutral-200/80 flex items-center justify-end gap-2.5"
         >
           <button
             class="px-4 py-2.5 rounded-xl border border-neutral-200 text-neutral-700 text-xs font-semibold hover:bg-neutral-50 transition-colors cursor-pointer min-h-[44px]"
