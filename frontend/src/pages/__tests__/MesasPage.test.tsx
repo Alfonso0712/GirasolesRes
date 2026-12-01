@@ -198,4 +198,45 @@ describe('MesasPage - Pruebas de Caracterización y Salón de Mesas', () => {
     expect(screen.queryByLabelText(/Capacidad/i)).not.toBeInTheDocument();
     expect(screen.getByLabelText(/Zona \(opcional\)/i)).toBeInTheDocument();
   });
+
+  it('D4: muestra tiempo, mozo, consumo (solo si no es nulo) y alerta de demora > 60 min en MesaCard', async () => {
+    const hace25Min = new Date(Date.now() - 25 * 60 * 1000).toISOString();
+    const hace75Min = new Date(Date.now() - 75 * 60 * 1000).toISOString();
+
+    vi.spyOn(mesaService, 'getMesasService').mockResolvedValue([
+      {
+        id: 'm-sin-datos',
+        nombre: 'Mesa 1',
+        activa: true,
+        ocupacion: 'Ocupada',
+      },
+      {
+        id: 'm-con-datos',
+        nombre: 'Mesa 2',
+        activa: true,
+        ocupacion: 'Ocupada',
+        ocupadaDesde: hace25Min,
+        mozoNombre: 'Mario Mozo',
+        totalConsumo: 84.5,
+      },
+      {
+        id: 'm-demora-sin-total',
+        nombre: 'Mesa 3',
+        activa: true,
+        ocupacion: 'Ocupada',
+        ocupadaDesde: hace75Min,
+        mozoNombre: 'Lucía Mozo',
+        totalConsumo: null,
+      },
+    ]);
+
+    render(<MesasPage session={mockSession} onLogout={vi.fn()} />);
+
+    expect(await screen.findByText('Con pedido en curso')).toBeInTheDocument();
+    expect(screen.getByText(/Hace 2[45] min/i)).toBeInTheDocument();
+    expect(screen.getByText('Mario Mozo')).toBeInTheDocument();
+    expect(screen.getByText('84.50')).toBeInTheDocument();
+    expect(screen.getByText('Lucía Mozo')).toBeInTheDocument();
+    expect(screen.getByText('Más de 60 min')).toBeInTheDocument();
+  });
 });

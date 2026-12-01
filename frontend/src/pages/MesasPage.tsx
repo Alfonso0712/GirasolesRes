@@ -256,6 +256,7 @@ export const MesasPage: React.FC<MesasPageProps> = ({
           esAdmin={esAdmin}
           esMozo={esMozo}
           esCajero={esCajero}
+          segundosTranscurridos={segundosTranscurridos}
           onReintentar={() => cargarMesas(false)}
           onAbrirCrear={handleAbrirCrear}
           onLimpiarFiltro={limpiarFiltros}

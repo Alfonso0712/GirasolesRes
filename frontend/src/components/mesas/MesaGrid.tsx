@@ -12,6 +12,7 @@ interface MesaGridProps {
   esAdmin: boolean;
   esMozo: boolean;
   esCajero: boolean;
+  segundosTranscurridos?: number;
   esMesaDeOtroMozo?: (mesa: MesaItem) => boolean;
   onReintentar: () => void;
   onAbrirCrear: () => void;
@@ -30,6 +31,7 @@ export const MesaGrid: React.FC<MesaGridProps> = ({
   esAdmin,
   esMozo,
   esCajero,
+  segundosTranscurridos,
   esMesaDeOtroMozo,
   onReintentar,
   onAbrirCrear,
@@ -158,6 +160,7 @@ export const MesaGrid: React.FC<MesaGridProps> = ({
                         esAdmin={esAdmin}
                         esMozo={esMozo}
                         esCajero={esCajero}
+                        segundosTranscurridos={segundosTranscurridos}
                         isHighlighted={mesaResaltadaId === mesa.id}
                         atenuadaPorOtroMozo={esMesaDeOtroMozo ? esMesaDeOtroMozo(mesa) : false}
                         onEditar={onEditar}
@@ -179,6 +182,7 @@ export const MesaGrid: React.FC<MesaGridProps> = ({
                 esAdmin={esAdmin}
                 esMozo={esMozo}
                 esCajero={esCajero}
+                segundosTranscurridos={segundosTranscurridos}
                 isHighlighted={mesaResaltadaId === mesa.id}
                 atenuadaPorOtroMozo={esMesaDeOtroMozo ? esMesaDeOtroMozo(mesa) : false}
                 onEditar={onEditar}

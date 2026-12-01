@@ -1,5 +1,6 @@
 ﻿import React from 'react';
 import {
+  AlertTriangle,
   CheckCircle2,
   Clock,
   Power,
@@ -9,6 +10,8 @@ import {
   ShoppingBag
 } from 'lucide-react';
 import { SolesIcon } from '../ui/SolesIcon';
+import { UMBRAL_MESA_DEMORA_MIN } from '../../config/mesasConfig';
+import { formatDecimal } from '../../utils/formatters';
 import type { MesaItem } from '../../types/mesa';
 
 interface MesaCardProps {
@@ -16,6 +19,7 @@ interface MesaCardProps {
   esAdmin: boolean;
   esMozo: boolean;
   esCajero: boolean;
+  segundosTranscurridos?: number;
   isHighlighted?: boolean;
   atenuadaPorOtroMozo?: boolean;
   onEditar?: (mesa: MesaItem, e?: React.MouseEvent) => void;
@@ -23,11 +27,22 @@ interface MesaCardProps {
   onAccionRol?: (mesa: MesaItem, accion: string) => void;
 }
 
-function formatearTiempoOcupacion(ocupadaDesde?: string | null): string | null {
+function calcularMinutosOcupacion(ocupadaDesde?: string | null): number | null {
   if (!ocupadaDesde) return null;
   const ts = Date.parse(ocupadaDesde);
   if (Number.isNaN(ts)) return null;
-  const mins = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+  return Math.max(0, Math.floor((Date.now() - ts) / 60000));
+}
+
+function formatearTiempoOcupacion(ocupadaDesde?: string | null, compacto = false): string | null {
+  const mins = calcularMinutosOcupacion(ocupadaDesde);
+  if (mins === null) return null;
+  if (compacto) {
+    if (mins < 60) return `Hace ${mins} min`;
+    const horas = Math.floor(mins / 60);
+    const resto = mins % 60;
+    return resto > 0 ? `Hace ${horas} h ${resto} min` : `Hace ${horas} h`;
+  }
   if (mins === 1) return 'hace 1 minuto';
   if (mins < 60) return `hace ${mins} minutos`;
   const horas = Math.floor(mins / 60);
@@ -40,6 +55,7 @@ export const MesaCard: React.FC<MesaCardProps> = ({
   esAdmin,
   esMozo,
   esCajero,
+  segundosTranscurridos: _segundosTranscurridos,
   isHighlighted = false,
   atenuadaPorOtroMozo = false,
   onEditar,
@@ -93,8 +109,21 @@ export const MesaCard: React.FC<MesaCardProps> = ({
   };
 
   const estadoLabel = esInactiva ? 'Inactiva' : mesa.ocupacion;
+  const minutosOcupacion =
+    !esInactiva && esOcupada ? calcularMinutosOcupacion(mesa.ocupadaDesde) : null;
   const tiempoOcupacionTexto =
     !esInactiva && esOcupada ? formatearTiempoOcupacion(mesa.ocupadaDesde) : null;
+  const tiempoOcupacionVisible =
+    !esInactiva && esOcupada ? formatearTiempoOcupacion(mesa.ocupadaDesde, true) : null;
+  const superaDemora =
+    minutosOcupacion !== null && minutosOcupacion > UMBRAL_MESA_DEMORA_MIN;
+  const tieneTotalConsumo =
+    mesa.totalConsumo !== null && mesa.totalConsumo !== undefined;
+  const tieneMozoNombre = Boolean(mesa.mozoNombre && mesa.mozoNombre.trim() !== '');
+  const tieneDatosOcupacion =
+    !esInactiva &&
+    esOcupada &&
+    (Boolean(tiempoOcupacionVisible) || tieneMozoNombre || tieneTotalConsumo);
   const ariaLabelTarjeta = tiempoOcupacionTexto
     ? `${mesa.nombre}, ${estadoLabel}, ${tiempoOcupacionTexto}`
     : `${mesa.nombre}, ${estadoLabel}`;
@@ -180,13 +209,43 @@ export const MesaCard: React.FC<MesaCardProps> = ({
         )}
       </div>
 
-      {/* Descripción con texto flexible */}
-      <p
-        className="text-xs sm:text-sm text-ink-muted font-sans break-words line-clamp-2 mb-2 w-full"
-        title={esInactiva ? 'No disponible en salón' : esLibre ? 'Lista para comensales' : 'Con pedido en curso'}
-      >
-        {esInactiva ? 'No disponible en salón' : esLibre ? 'Lista para comensales' : 'Con pedido en curso'}
-      </p>
+      {/* Descripción o detalle de ocupación */}
+      {tieneDatosOcupacion ? (
+        <div className="text-xs text-ink-muted font-sans space-y-1 mb-2 w-full">
+          {tiempoOcupacionVisible && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 font-medium text-ink tabular-nums">
+                <Clock className="w-3.5 h-3.5 text-accent shrink-0" aria-hidden="true" />
+                <span>{tiempoOcupacionVisible}</span>
+              </span>
+              {superaDemora && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-warning-bg text-warning-text border border-warning-border w-fit">
+                  <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Más de {UMBRAL_MESA_DEMORA_MIN} min</span>
+                </span>
+              )}
+            </div>
+          )}
+          {tieneMozoNombre && (
+            <p className="truncate" title={`Atiende: ${mesa.mozoNombre}`}>
+              Atiende: <span className="font-medium text-ink">{mesa.mozoNombre}</span>
+            </p>
+          )}
+          {tieneTotalConsumo && (
+            <p className="inline-flex items-center gap-1 font-semibold text-ink tabular-nums">
+              <SolesIcon className="w-3.5 h-3.5 text-accent shrink-0" aria-hidden="true" />
+              <span>{formatDecimal(mesa.totalConsumo)}</span>
+            </p>
+          )}
+        </div>
+      ) : (
+        <p
+          className="text-xs sm:text-sm text-ink-muted font-sans break-words line-clamp-2 mb-2 w-full"
+          title={esInactiva ? 'No disponible en salón' : esLibre ? 'Lista para comensales' : 'Con pedido en curso'}
+        >
+          {esInactiva ? 'No disponible en salón' : esLibre ? 'Lista para comensales' : 'Con pedido en curso'}
+        </p>
+      )}
 
       {/* Contenido / Botones de Acción según Rol */}
       <div className="pt-2 border-t border-neutral-200/50 flex items-center justify-between gap-2 mt-auto">
