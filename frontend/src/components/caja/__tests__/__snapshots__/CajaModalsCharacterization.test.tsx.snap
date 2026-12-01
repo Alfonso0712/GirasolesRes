@@ -1552,22 +1552,30 @@ exports[`Caja Modals - Pruebas de Caracterización y Red de Seguridad > CierreDe
               <table
                 class="w-full text-left border-collapse"
               >
+                <caption
+                  class="sr-only"
+                >
+                  Productos de carta vendidos en el turno
+                </caption>
                 <thead
                   class="bg-canvas border-b border-line text-xs uppercase font-semibold text-ink-muted tracking-wider"
                 >
                   <tr>
                     <th
                       class="px-4 py-2.5"
+                      scope="col"
                     >
                       Plato / Producto
                     </th>
                     <th
                       class="px-4 py-2.5 text-center w-24"
+                      scope="col"
                     >
                       Cantidad
                     </th>
                     <th
                       class="px-4 py-2.5 text-right w-28 tabular-nums whitespace-nowrap"
+                      scope="col"
                     >
                       Subtotal (S/)
                     </th>

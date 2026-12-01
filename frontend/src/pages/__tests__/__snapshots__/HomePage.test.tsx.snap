@@ -5,6 +5,12 @@ exports[`HomePage - Pruebas de Caracterización y Layout Principal > debe render
   <div
     class="flex h-screen overflow-hidden bg-canvas "
   >
+    <a
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:min-h-[44px] focus:inline-flex focus:items-center focus:rounded-xl focus:bg-primary focus:text-white focus:text-sm focus:font-bold focus:shadow-xl focus:outline-none focus:ring-2 focus:ring-amber-300"
+      href="#contenido-principal"
+    >
+      Saltar al contenido principal
+    </a>
     <aside
       class="fixed lg:static inset-y-0 left-0 z-50 w-60 xl:w-64 2xl:w-72 bg-sidebar text-white h-full p-3.5 sm:p-4 xl:p-5 flex flex-col justify-between shrink-0 shadow-2xl lg:shadow-xl select-none transition-transform duration-200 ease-in-out -translate-x-full lg:translate-x-0"
     >
@@ -385,7 +391,7 @@ exports[`HomePage - Pruebas de Caracterización y Layout Principal > debe render
             aria-haspopup="dialog"
             aria-label="Abrir guía del sistema"
             class="flex items-center gap-1.5 text-xs font-semibold text-ink-muted hover:text-ink transition-colors cursor-pointer min-h-[44px] sm:min-h-0"
-            title="Ver guía del sistema"
+            title="Ver guía del sistema (Alt+H)"
             type="button"
           >
             <svg
@@ -416,6 +422,69 @@ exports[`HomePage - Pruebas de Caracterización y Layout Principal > debe render
             <span>
               Guía
             </span>
+            <kbd
+              class="hidden md:inline-block px-1.5 py-0.5 rounded bg-canvas border border-line text-xs font-mono text-ink-muted"
+            >
+              Alt+H
+            </kbd>
+          </button>
+          <button
+            aria-haspopup="dialog"
+            aria-label="Abrir atajos de teclado"
+            class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted hover:text-ink transition-colors cursor-pointer min-h-[44px] sm:min-h-0"
+            title="Atajos de teclado (?)"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-keyboard w-3.5 h-3.5 text-ink-muted shrink-0"
+              fill="none"
+              height="24"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M10 8h.01"
+              />
+              <path
+                d="M12 12h.01"
+              />
+              <path
+                d="M14 8h.01"
+              />
+              <path
+                d="M16 12h.01"
+              />
+              <path
+                d="M18 8h.01"
+              />
+              <path
+                d="M6 8h.01"
+              />
+              <path
+                d="M7 16h10"
+              />
+              <path
+                d="M8 12h.01"
+              />
+              <rect
+                height="16"
+                rx="2"
+                width="20"
+                x="2"
+                y="4"
+              />
+            </svg>
+            <kbd
+              class="px-1.5 py-0.5 rounded bg-canvas border border-line text-xs font-mono text-ink-muted"
+            >
+              ?
+            </kbd>
           </button>
           <button
             aria-label="Activar modo oscuro"
@@ -498,7 +567,9 @@ exports[`HomePage - Pruebas de Caracterización y Layout Principal > debe render
         </div>
       </header>
       <main
-        class="flex-1 flex flex-col h-full overflow-hidden relative"
+        class="flex-1 flex flex-col h-full overflow-hidden relative focus:outline-none"
+        id="contenido-principal"
+        tabindex="-1"
       >
         <div
           class="flex-1 flex flex-col items-center justify-center min-h-[400px] p-6 text-center"

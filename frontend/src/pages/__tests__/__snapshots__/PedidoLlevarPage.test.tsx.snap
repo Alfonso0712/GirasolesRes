@@ -139,6 +139,12 @@ exports[`PedidoLlevarPage - Pruebas de Caracterización y Pedidos para Llevar > 
                 type="text"
                 value=""
               />
+              <kbd
+                aria-hidden="true"
+                class="hidden sm:inline-block pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-canvas border border-line text-xs font-mono text-ink-muted"
+              >
+                /
+              </kbd>
             </div>
             <div
               class="w-full sm:w-48 xl:w-64 shrink-0"
@@ -195,16 +201,85 @@ exports[`PedidoLlevarPage - Pruebas de Caracterización y Pedidos para Llevar > 
                 >
                   <button
                     aria-current="true"
-                    class="px-3.5 py-2 min-h-[44px] rounded-full text-xs font-semibold tracking-wide whitespace-nowrap transition-all cursor-pointer inline-flex items-center focus:outline-hidden focus:ring-2 focus:ring-accent/40 bg-sidebar text-white shadow-xs"
+                    class="px-3.5 py-2 min-h-[44px] rounded-full text-xs font-semibold tracking-wide whitespace-nowrap transition-all cursor-pointer inline-flex items-center gap-1.5 focus:outline-hidden focus:ring-2 focus:ring-accent/40 bg-sidebar text-white shadow-xs"
                     type="button"
                   >
-                    Todas
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-layout-grid w-3.5 h-3.5 shrink-0"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <rect
+                        height="7"
+                        rx="1"
+                        width="7"
+                        x="3"
+                        y="3"
+                      />
+                      <rect
+                        height="7"
+                        rx="1"
+                        width="7"
+                        x="14"
+                        y="3"
+                      />
+                      <rect
+                        height="7"
+                        rx="1"
+                        width="7"
+                        x="14"
+                        y="14"
+                      />
+                      <rect
+                        height="7"
+                        rx="1"
+                        width="7"
+                        x="3"
+                        y="14"
+                      />
+                    </svg>
+                    <span>
+                      Todas
+                    </span>
                   </button>
                   <button
-                    class="px-3.5 py-2 min-h-[44px] rounded-full text-xs font-semibold tracking-wide whitespace-nowrap transition-all cursor-pointer inline-flex items-center focus:outline-hidden focus:ring-2 focus:ring-accent/40 bg-neutral-100 hover:bg-neutral-200 text-ink-muted hover:text-ink"
+                    class="px-3.5 py-2 min-h-[44px] rounded-full text-xs font-semibold tracking-wide whitespace-nowrap transition-all cursor-pointer inline-flex items-center gap-1.5 focus:outline-hidden focus:ring-2 focus:ring-accent/40 bg-neutral-100 hover:bg-neutral-200 text-ink-muted hover:text-ink"
                     type="button"
                   >
-                    Segundos
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-utensils lucide-fork-knife w-3.5 h-3.5 shrink-0"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"
+                      />
+                      <path
+                        d="M7 2v20"
+                      />
+                      <path
+                        d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"
+                      />
+                    </svg>
+                    <span>
+                      Segundos
+                    </span>
                   </button>
                 </div>
               </div>
@@ -232,15 +307,49 @@ exports[`PedidoLlevarPage - Pruebas de Caracterización y Pedidos para Llevar > 
                   <div
                     class="p-3.5 rounded-xl border transition-colors flex flex-col justify-between relative bg-surface border-neutral-200 hover:border-neutral-300"
                   >
-                    <div>
+                    <div
+                      class="flex items-start gap-2.5"
+                    >
                       <div
-                        class="flex items-start justify-between gap-2 pr-7"
+                        aria-hidden="true"
+                        class="w-9 h-9 rounded-lg bg-amber-50/70 border border-amber-200/60 text-accent flex items-center justify-center shrink-0 mt-0.5"
                       >
-                        <h4
-                          class="font-sans text-base font-semibold text-ink leading-snug line-clamp-2 break-words min-w-0 flex-1"
+                        <svg
+                          aria-hidden="true"
+                          class="lucide lucide-utensils lucide-fork-knife w-4 h-4"
+                          fill="none"
+                          height="24"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          viewBox="0 0 24 24"
+                          width="24"
+                          xmlns="http://www.w3.org/2000/svg"
                         >
-                          Arroz con Pollo
-                        </h4>
+                          <path
+                            d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"
+                          />
+                          <path
+                            d="M7 2v20"
+                          />
+                          <path
+                            d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"
+                          />
+                        </svg>
+                      </div>
+                      <div
+                        class="min-w-0 flex-1"
+                      >
+                        <div
+                          class="flex items-start justify-between gap-2 pr-7"
+                        >
+                          <h4
+                            class="font-sans text-base font-semibold text-ink leading-snug line-clamp-2 break-words min-w-0 flex-1"
+                          >
+                            Arroz con Pollo
+                          </h4>
+                        </div>
                       </div>
                     </div>
                     <div

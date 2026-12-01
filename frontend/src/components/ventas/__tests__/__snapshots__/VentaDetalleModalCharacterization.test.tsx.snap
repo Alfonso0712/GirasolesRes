@@ -284,27 +284,36 @@ exports[`VentaDetalleModal - Pruebas de Caracterización y Comprobante > debe re
             <table
               class="w-full text-left border-collapse"
             >
+              <caption
+                class="sr-only"
+              >
+                Platos y bebidas consumidos en la venta
+              </caption>
               <thead
                 class="bg-canvas text-ink-muted font-semibold text-xs uppercase tracking-wider border-b border-line"
               >
                 <tr>
                   <th
                     class="py-2.5 px-3 text-left w-14"
+                    scope="col"
                   >
                     Cant.
                   </th>
                   <th
                     class="py-2.5 px-3 text-left"
+                    scope="col"
                   >
                     Descripción
                   </th>
                   <th
                     class="py-2.5 px-3 text-right w-24"
+                    scope="col"
                   >
                     P. Unit.
                   </th>
                   <th
                     class="py-2.5 px-3 text-right w-24"
+                    scope="col"
                   >
                     Importe
                   </th>

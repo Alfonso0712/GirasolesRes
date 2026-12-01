@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import indexHtml from '../../../../index.html?raw';
 import {
   LandingGaleriaSection,
   construirImagenesGaleria,
@@ -28,14 +27,11 @@ describe('LandingGaleriaSection y metadatos SEO/OG (D10)', () => {
   });
 
   it('index.html incluye meta description, theme-color y etiquetas Open Graph (es_PE)', () => {
-    const htmlPath = resolve(process.cwd(), 'index.html');
-    const html = readFileSync(htmlPath, 'utf-8');
-
-    expect(html).toContain('name="description"');
-    expect(html).toContain('name="theme-color" content="#C74E00"');
-    expect(html).toContain('property="og:title"');
-    expect(html).toContain('property="og:description"');
-    expect(html).toContain('property="og:type" content="website"');
-    expect(html).toContain('property="og:locale" content="es_PE"');
+    expect(indexHtml).toContain('name="description"');
+    expect(indexHtml).toContain('name="theme-color" content="#C74E00"');
+    expect(indexHtml).toContain('property="og:title"');
+    expect(indexHtml).toContain('property="og:description"');
+    expect(indexHtml).toContain('property="og:type" content="website"');
+    expect(indexHtml).toContain('property="og:locale" content="es_PE"');
   });
 });

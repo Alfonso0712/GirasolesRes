@@ -164,6 +164,7 @@ public class GirasolesDbContext : DbContext
             entity.Property(p => p.Pro_Etiquetas)
                 .HasColumnName("etq_producto")
                 .HasConversion(etiquetasConverter)
+                .IsRequired(false)
                 .Metadata.SetValueComparer(etiquetasComparer);
             entity.Property(p => p.Pro_FechaCreacionUtc).HasColumnName("fec_creacion_utc").IsRequired();
             entity.Property(p => p.Pro_FechaActualizacionUtc).HasColumnName("fec_actualizacion_utc");

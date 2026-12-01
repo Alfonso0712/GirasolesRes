@@ -202,7 +202,7 @@ public class ComandaService : IComandaService
                     Id = comanda.Id_Comanda,
                     Estado = "Lista",
                     DeshacerHasta = (comanda.Cmd_FecUltimoCambioEstadoUtc ?? DateTime.UtcNow).AddSeconds(RestauranteConstantes.SegundosVentanaDeshacerComanda),
-                    Mensaje = string.Format(MensajesCatalogo.MSG_127, numeroVisible, "al personal de servicio")
+                    Mensaje = string.Format(MensajesCatalogo.MSG_127, numeroVisible, "el personal de servicio").Replace(" a el ", " al ")
                 };
             }
 
@@ -223,7 +223,8 @@ public class ComandaService : IComandaService
             // Recalcular estado del pedido (RN-64)
             await RecalcularEstadoPedidoAsync(comanda.Id_Pedido);
 
-            var destinatarioAviso = comanda.Cmd_Pedido?.Ped_Tipo == TipoPedido.Mesa ? "al mozo" : "al cajero";
+            var destinatarioAviso = comanda.Cmd_Pedido?.Ped_Tipo == TipoPedido.Mesa ? "el mozo" : "el cajero";
+            var mensajeComandaLista = string.Format(MensajesCatalogo.MSG_127, numeroVisible, destinatarioAviso).Replace(" a el ", " al ");
 
             // Auditoría
             await _comandaRepository.GuardarAuditoriaAsync(new AuditoriaPedido(
@@ -231,14 +232,14 @@ public class ComandaService : IComandaService
                 "MARCAR_COMANDA_LISTA",
                 comanda.Cmd_NombreMesa,
                 numeroVisible,
-                string.Format(MensajesCatalogo.MSG_127, numeroVisible, destinatarioAviso)));
+                mensajeComandaLista));
 
             return new ActualizarEstadoComandaResponse
             {
                 Id = comanda.Id_Comanda,
                 Estado = "Lista",
                 DeshacerHasta = comanda.Cmd_FecUltimoCambioEstadoUtc!.Value.AddSeconds(RestauranteConstantes.SegundosVentanaDeshacerComanda),
-                Mensaje = string.Format(MensajesCatalogo.MSG_127, numeroVisible, destinatarioAviso)
+                Mensaje = mensajeComandaLista
             };
         }
         else

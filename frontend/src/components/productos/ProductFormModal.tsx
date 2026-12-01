@@ -234,10 +234,15 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
     };
 
     try {
-      await onSubmit(payload, {
-        archivo: archivoImagen,
-        quitarImagen: quitarImagen && !archivoImagen,
-      });
+      const hayCambioImagen = Boolean(archivoImagen || quitarImagen);
+      if (hayCambioImagen) {
+        await onSubmit(payload, {
+          archivo: archivoImagen,
+          quitarImagen: quitarImagen && !archivoImagen,
+        });
+      } else {
+        await onSubmit(payload);
+      }
     } catch (err: unknown) {
       const apiErr = err as ApiClientError;
       if (apiErr?.errors && typeof apiErr.errors === 'object') {
