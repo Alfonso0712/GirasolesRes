@@ -57,7 +57,15 @@ jobs:
 
       - name: Initialize PostgreSQL Database
         run: |
-          docker run --rm --network host -v ${{ github.workspace }}/database:/db postgres:18-alpine sh -c "PGPASSWORD=Password123! psql -h localhost -p 5432 -U postgres -d girasoles_db -f /db/init_girasoles_db.sql"
+          docker run --rm --network host -v ${{ github.workspace }}/database:/db postgres:18-alpine sh -c "
+            set -e
+            PGPASSWORD=Password123! psql -h localhost -p 5432 -U postgres -d girasoles_db -f /db/init_girasoles_db.sql
+            PGPASSWORD=Password123! psql -v ON_ERROR_STOP=1 -h localhost -p 5432 -U postgres -d girasoles_db -f /db/migrate_pref_orientacion_usuario.sql
+            PGPASSWORD=Password123! psql -v ON_ERROR_STOP=1 -h localhost -p 5432 -U postgres -d girasoles_db -f /db/migrate_mesas_capacidad_zona.sql
+            PGPASSWORD=Password123! psql -v ON_ERROR_STOP=1 -h localhost -p 5432 -U postgres -d girasoles_db -f /db/migrate_quitar_capacidad_mesas.sql
+            PGPASSWORD=Password123! psql -v ON_ERROR_STOP=1 -h localhost -p 5432 -U postgres -d girasoles_db -f /db/migrate_productos_imagen.sql
+            PGPASSWORD=Password123! psql -v ON_ERROR_STOP=1 -h localhost -p 5432 -U postgres -d girasoles_db -f /db/migrate_productos_etiquetas.sql
+          "
 
       - name: Restore dependencies
         run: dotnet restore GirasolesRes.sln
