@@ -3,6 +3,7 @@ export * from './LandingHeroSection';
 export * from './LandingMenuDiaSection';
 export * from './LandingCartaSection';
 export * from './LandingNosotrosSection';
+export * from './LandingGaleriaSection';
 export * from './LandingServiciosSection';
 export * from './LandingContactoSection';
 export * from './LandingFooter';

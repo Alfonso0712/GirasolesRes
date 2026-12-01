@@ -8,6 +8,7 @@ import {
   LandingMenuDiaSection,
   LandingCartaSection,
   LandingNosotrosSection,
+  LandingGaleriaSection,
   LandingServiciosSection,
   LandingContactoSection,
   LandingFooter,
@@ -245,6 +246,9 @@ export function LandingPage({ onGoToLogin }: LandingPageProps) {
 
         {/* ==================== SECCIÓN: SOBRE NOSOTROS ==================== */}
         <LandingNosotrosSection />
+
+        {/* ==================== SECCIÓN: GALERÍA (condicional) ==================== */}
+        <LandingGaleriaSection />
 
         {/* ==================== SECCIÓN: SERVICIOS Y MEDIOS DE PAGO ==================== */}
         <LandingServiciosSection />
