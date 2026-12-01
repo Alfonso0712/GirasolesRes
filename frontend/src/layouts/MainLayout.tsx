@@ -1,6 +1,5 @@
 import React from 'react';
-import { Sidebar } from '../components/layout';
-import { Header } from '../components/layout';
+import { Sidebar, Header, SkipToContentLink } from '../components/layout';
 import type { UserSession } from '../types/auth';
 import { resolveBreadcrumbs } from '../config/navigationConfig';
 import { useHandedness } from '../hooks/useHandedness';
@@ -38,6 +37,8 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
         isLeftHanded ? 'flex-row-reverse' : ''
       }`}
     >
+      <SkipToContentLink />
+
       <Sidebar
         session={session}
         onLogout={onLogout}
@@ -59,7 +60,11 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
           breadcrumbPage={breadcrumbs.page}
           onToggleSidebar={() => setSidebarAbierto((prev) => !prev)}
         />
-        <main className="flex-1 flex flex-col h-full overflow-hidden relative">
+        <main
+          id="contenido-principal"
+          tabIndex={-1}
+          className="flex-1 flex flex-col h-full overflow-hidden relative focus:outline-none"
+        >
           {children}
         </main>
       </div>

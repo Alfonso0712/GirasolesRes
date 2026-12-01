@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { landingService, type ProductoCartaPublica } from '../services/landingService';
 import type { MenuDiaResponse } from '../types/menuDia';
+import { SkipToContentLink } from '../components/layout';
 import {
   LandingHeader,
   LandingHeroSection,
@@ -203,6 +204,8 @@ export function LandingPage({ onGoToLogin }: LandingPageProps) {
 
   return (
     <div className="min-h-screen bg-canvas text-ink font-sans selection:bg-primary selection:text-white">
+      <SkipToContentLink />
+
       {/* ==================== ENCABEZADO Y NAVEGACIÓN ==================== */}
       <LandingHeader
         onGoToLogin={onGoToLogin}
@@ -210,43 +213,45 @@ export function LandingPage({ onGoToLogin }: LandingPageProps) {
         setMobileMenuAbierto={setMobileMenuAbierto}
       />
 
-      {/* ==================== HERO SECTION ==================== */}
-      <LandingHeroSection
-        idsDefinidosCount={idsDefinidosEnMenu.size}
-        productosCount={productos.length}
-      />
+      <main id="contenido-principal" tabIndex={-1} className="focus:outline-none">
+        {/* ==================== HERO SECTION ==================== */}
+        <LandingHeroSection
+          idsDefinidosCount={idsDefinidosEnMenu.size}
+          productosCount={productos.length}
+        />
 
-      {/* ==================== SECCIÓN: MENÚS DEL DÍA ==================== */}
-      <LandingMenuDiaSection
-        menuDia={menuDia}
-        cargando={cargando}
-        onCargarDatos={cargarDatosEnVivo}
-        onAbrirArmador={abrirArmador}
-      />
+        {/* ==================== SECCIÓN: MENÚS DEL DÍA ==================== */}
+        <LandingMenuDiaSection
+          menuDia={menuDia}
+          cargando={cargando}
+          onCargarDatos={cargarDatosEnVivo}
+          onAbrirArmador={abrirArmador}
+        />
 
-      {/* ==================== SECCIÓN: NUESTRA CARTA COMPLETA EN TIEMPO REAL ==================== */}
-      <LandingCartaSection
-        productos={productos}
-        productosFiltrados={productosFiltrados}
-        productosAgotadosSet={productosAgotadosSet}
-        categoriaSeleccionada={categoriaSeleccionada}
-        setCategoriaSeleccionada={setCategoriaSeleccionada}
-        busqueda={busqueda}
-        setBusqueda={setBusqueda}
-        cargando={cargando}
-        errorBackend={errorBackend}
-        menuDia={menuDia}
-        onCargarDatos={cargarDatosEnVivo}
-      />
+        {/* ==================== SECCIÓN: NUESTRA CARTA COMPLETA EN TIEMPO REAL ==================== */}
+        <LandingCartaSection
+          productos={productos}
+          productosFiltrados={productosFiltrados}
+          productosAgotadosSet={productosAgotadosSet}
+          categoriaSeleccionada={categoriaSeleccionada}
+          setCategoriaSeleccionada={setCategoriaSeleccionada}
+          busqueda={busqueda}
+          setBusqueda={setBusqueda}
+          cargando={cargando}
+          errorBackend={errorBackend}
+          menuDia={menuDia}
+          onCargarDatos={cargarDatosEnVivo}
+        />
 
-      {/* ==================== SECCIÓN: SOBRE NOSOTROS ==================== */}
-      <LandingNosotrosSection />
+        {/* ==================== SECCIÓN: SOBRE NOSOTROS ==================== */}
+        <LandingNosotrosSection />
 
-      {/* ==================== SECCIÓN: SERVICIOS Y MEDIOS DE PAGO ==================== */}
-      <LandingServiciosSection />
+        {/* ==================== SECCIÓN: SERVICIOS Y MEDIOS DE PAGO ==================== */}
+        <LandingServiciosSection />
 
-      {/* ==================== SECCIÓN: HORARIOS Y UBICACIÓN ==================== */}
-      <LandingContactoSection />
+        {/* ==================== SECCIÓN: HORARIOS Y UBICACIÓN ==================== */}
+        <LandingContactoSection />
+      </main>
 
       {/* ==================== FOOTER ==================== */}
       <LandingFooter onGoToLogin={onGoToLogin} />
