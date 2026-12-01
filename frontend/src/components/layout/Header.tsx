@@ -1,11 +1,13 @@
 import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
-import { KeyRound, LogOut, ChevronDown, Menu, Settings } from 'lucide-react';
+import { KeyRound, LogOut, ChevronDown, Menu, Settings, Keyboard } from 'lucide-react';
 import type { UserSession } from '../../types/auth';
 
 import { obtenerIniciales } from '../../utils/avatar';
+import { esElementoEditable } from '../../utils/keyboardShortcuts';
 import { ThemeToggle } from './ThemeToggle';
 import { GuiaButton } from './GuiaButton';
 import { GuiaModal } from './GuiaModal';
+import { AtajosTecladoModal } from './AtajosTecladoModal';
 import { guiaService } from '../../services/guiaService';
 import { useHandedness } from '../../hooks/useHandedness';
 
@@ -34,6 +36,7 @@ export const Header: React.FC<HeaderProps> = ({
   const menuRef = useRef<HTMLDivElement>(null);
   const { isLeftHanded } = useHandedness();
   const [guiaAbierta, setGuiaAbierta] = useState(false);
+  const [atajosAbiertos, setAtajosAbiertos] = useState(false);
   const rolSesion = session?.rol;
   const guia = useMemo(
     () => (rolSesion ? guiaService.obtenerGuiaPorRol(rolSesion) : null),
@@ -41,6 +44,31 @@ export const Header: React.FC<HeaderProps> = ({
   );
   const abrirGuia = useCallback(() => setGuiaAbierta(true), []);
   const cerrarGuia = useCallback(() => setGuiaAbierta(false), []);
+  const abrirAtajos = useCallback(() => setAtajosAbiertos(true), []);
+  const cerrarAtajos = useCallback(() => setAtajosAbiertos(false), []);
+
+  // Atajos globales seguros: '?' abre atajos de teclado y Alt+H abre la Guía rápida
+  useEffect(() => {
+    const handleGlobalShortcuts = (event: KeyboardEvent) => {
+      if (esElementoEditable(event.target)) return;
+
+      if (event.key === '?' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault();
+        setGuiaAbierta(false);
+        setAtajosAbiertos((prev) => !prev);
+        return;
+      }
+
+      if (event.altKey && !event.ctrlKey && !event.metaKey && event.key.toLowerCase() === 'h' && guia) {
+        event.preventDefault();
+        setAtajosAbiertos(false);
+        setGuiaAbierta((prev) => !prev);
+      }
+    };
+
+    window.addEventListener('keydown', handleGlobalShortcuts);
+    return () => window.removeEventListener('keydown', handleGlobalShortcuts);
+  }, [guia]);
 
   // Cerrar menú al hacer clic afuera
   useEffect(() => {
@@ -126,6 +154,19 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Sección Controles de Usuario y Tema */}
       <div className={`flex items-center gap-2 sm:gap-4 ${isLeftHanded ? 'flex-row-reverse' : ''}`}>
         {guia && <GuiaButton variant="desktop" onClick={abrirGuia} />}
+        <button
+          type="button"
+          onClick={abrirAtajos}
+          aria-label="Abrir atajos de teclado"
+          aria-haspopup="dialog"
+          title="Atajos de teclado (?)"
+          className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted hover:text-ink transition-colors cursor-pointer min-h-[44px] sm:min-h-0"
+        >
+          <Keyboard className="w-3.5 h-3.5 text-ink-muted shrink-0" aria-hidden="true" />
+          <kbd className="px-1.5 py-0.5 rounded bg-canvas border border-line text-xs font-mono text-ink-muted">
+            ?
+          </kbd>
+        </button>
         <ThemeToggle />
 
         <div className="h-6 w-px bg-neutral-200 dark:bg-neutral-200/80" />
@@ -229,7 +270,15 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {guia && <GuiaModal isOpen={guiaAbierta} onClose={cerrarGuia} guia={guia} />}
+      {guia && (
+        <GuiaModal
+          isOpen={guiaAbierta}
+          onClose={cerrarGuia}
+          guia={guia}
+          onAbrirAtajos={abrirAtajos}
+        />
+      )}
+      <AtajosTecladoModal isOpen={atajosAbiertos} onClose={cerrarAtajos} />
     </header>
   );
 };

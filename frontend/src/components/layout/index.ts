@@ -7,4 +7,5 @@ export * from './LogoutModal';
 export * from './AuthBrandPanel';
 export * from './AccesoRestringidoView';
 export * from './SkipToContentLink';
+export * from './AtajosTecladoModal';
 

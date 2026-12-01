@@ -144,6 +144,12 @@ exports[`PedidoMesaPage - Pruebas de Caracterización y Toma de Pedidos > debe r
                 type="text"
                 value=""
               />
+              <kbd
+                aria-hidden="true"
+                class="hidden sm:inline-block pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-canvas border border-line text-xs font-mono text-ink-muted"
+              >
+                /
+              </kbd>
             </div>
             <div
               class="w-full sm:w-48 xl:w-64 shrink-0"

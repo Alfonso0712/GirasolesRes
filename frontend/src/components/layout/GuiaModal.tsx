@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { BookOpen, Info } from 'lucide-react';
+import { BookOpen, Info, Keyboard } from 'lucide-react';
 import { ModalWrapper } from '../ui/ModalWrapper';
 import { Button } from '../ui/Button';
 import { GuiaItemCard } from './GuiaItemCard';
@@ -11,6 +11,7 @@ export interface GuiaModalProps {
   isOpen: boolean;
   onClose: () => void;
   guia: GuiaRol;
+  onAbrirAtajos?: () => void;
 }
 
 const TITULO = 'Guía del sistema';
@@ -19,7 +20,7 @@ const SIN_MODULOS = 'No hay módulos asignados a su rol.';
 const TEXTO_CERRAR = 'Entendido';
 
 /** Modal informativo con los módulos y el flujo habitual del rol en sesión. */
-export const GuiaModal: React.FC<GuiaModalProps> = ({ isOpen, onClose, guia }) => {
+export const GuiaModal: React.FC<GuiaModalProps> = ({ isOpen, onClose, guia, onAbrirAtajos }) => {
   const anclaRef = useRef<HTMLDivElement>(null);
   const entendidoRef = useRef<HTMLButtonElement>(null);
 
@@ -35,8 +36,26 @@ export const GuiaModal: React.FC<GuiaModalProps> = ({ isOpen, onClose, guia }) =
       iconClassName="bg-brand-tint text-accent"
       maxWidth="3xl"
       footer={
-        <div className="flex w-full items-center justify-between gap-3">
-          <span className="text-xs text-ink-muted">Guía según su rol · {guia.rol}</span>
+        <div className="flex flex-wrap w-full items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="text-xs text-ink-muted">Guía según su rol · {guia.rol}</span>
+            {onAbrirAtajos && (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onAbrirAtajos();
+                }}
+                className="min-h-[44px] px-3 py-1.5 rounded-xl border border-line bg-surface hover:bg-canvas text-xs font-semibold text-ink inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+              >
+                <Keyboard className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
+                <span>Atajos de teclado</span>
+                <kbd className="px-1.5 py-0.5 rounded bg-canvas border border-line text-xs font-mono text-ink-muted">
+                  ?
+                </kbd>
+              </button>
+            )}
+          </div>
           <Button ref={entendidoRef} variant="primary" fullWidth={false} onClick={onClose}>
             {TEXTO_CERRAR}
           </Button>

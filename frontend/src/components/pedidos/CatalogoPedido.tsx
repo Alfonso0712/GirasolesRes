@@ -5,6 +5,7 @@ import { CategoriaChips } from './CategoriaChips';
 import { MenuCompletoCard } from './MenuCompletoCard';
 import { ProductoCard } from './ProductoCard';
 import { formatCategoriaLabel } from '../../utils/formatCategory';
+import { esElementoEditable } from '../../utils/keyboardShortcuts';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { ROLES_COMPONENTE } from '../../types/producto';
 import type { MenuCompletoDia } from '../../types/menuDia';
@@ -72,8 +73,21 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
 }) => {
   const { reducedMotion } = useReducedMotion();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const sectionRefs = useRef<Map<string, HTMLDivElement>>(new Map());
   const [categoriaEnVista, setCategoriaEnVista] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handleSlashFocus = (event: KeyboardEvent) => {
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (esElementoEditable(event.target)) return;
+      event.preventDefault();
+      searchInputRef.current?.focus();
+    };
+
+    window.addEventListener('keydown', handleSlashFocus);
+    return () => window.removeEventListener('keydown', handleSlashFocus);
+  }, []);
 
   const categoriasCarta = useMemo(
     () => categorias.filter((cat) => esCategoriaDeCarta(cat)),
@@ -209,6 +223,7 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
         <div className="relative flex-1 min-w-0">
           <Search className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
+            ref={searchInputRef}
             type="text"
             value={busqueda}
             onChange={(e) => onBusquedaChange(e.target.value)}
@@ -216,6 +231,14 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
             aria-label="Buscar plato o bebida"
             className="w-full min-h-[42px] pl-9 pr-8 py-2 text-xs sm:text-sm rounded-xl border border-neutral-200 bg-surface text-ink placeholder:text-neutral-500 focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
           />
+          {!busqueda && (
+            <kbd
+              aria-hidden="true"
+              className="hidden sm:inline-block pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-canvas border border-line text-xs font-mono text-ink-muted"
+            >
+              /
+            </kbd>
+          )}
           {busqueda && (
             <button
               type="button"

@@ -8,7 +8,7 @@ export interface GuiaButtonProps {
 
 const ETIQUETA = 'Guía';
 const ARIA_LABEL = 'Abrir guía del sistema';
-const TITULO = 'Ver guía del sistema';
+const TITULO = 'Ver guía del sistema (Alt+H)';
 
 /**
  * Botón de presentación que abre la guía del sistema. Replica proporciones,
@@ -42,6 +42,9 @@ export const GuiaButton: React.FC<GuiaButtonProps> = ({ onClick, variant = 'desk
     >
       <CircleHelp className="w-3.5 h-3.5 text-ink-muted shrink-0" aria-hidden="true" />
       <span>{ETIQUETA}</span>
+      <kbd className="hidden md:inline-block px-1.5 py-0.5 rounded bg-canvas border border-line text-xs font-mono text-ink-muted">
+        Alt+H
+      </kbd>
     </button>
   );
 };

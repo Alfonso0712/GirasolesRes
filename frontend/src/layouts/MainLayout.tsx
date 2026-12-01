@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Sidebar, Header, SkipToContentLink } from '../components/layout';
 import type { UserSession } from '../types/auth';
-import { resolveBreadcrumbs } from '../config/navigationConfig';
+import { canRoleAccessPagina, resolveBreadcrumbs } from '../config/navigationConfig';
 import { useHandedness } from '../hooks/useHandedness';
+import { esElementoEditable } from '../utils/keyboardShortcuts';
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -30,6 +31,28 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
   const [sidebarAbierto, setSidebarAbierto] = React.useState(false);
   const breadcrumbs = resolveBreadcrumbs(paginaActiva);
   const { isLeftHanded } = useHandedness();
+
+  // Atajos de navegación seguros: Alt+M (Mesas) y Alt+P (Pedidos), solo fuera de campos editables
+  useEffect(() => {
+    if (!onSelectPagina || !session?.rol) return;
+
+    const handleNavShortcuts = (event: KeyboardEvent) => {
+      if (esElementoEditable(event.target)) return;
+      if (!event.altKey || event.ctrlKey || event.metaKey) return;
+
+      const key = event.key.toLowerCase();
+      if (key === 'm' && canRoleAccessPagina(session.rol, 'mesas').allowed) {
+        event.preventDefault();
+        onSelectPagina('mesas');
+      } else if (key === 'p' && canRoleAccessPagina(session.rol, 'pedidos').allowed) {
+        event.preventDefault();
+        onSelectPagina('pedidos');
+      }
+    };
+
+    window.addEventListener('keydown', handleNavShortcuts);
+    return () => window.removeEventListener('keydown', handleNavShortcuts);
+  }, [onSelectPagina, session?.rol]);
 
   return (
     <div

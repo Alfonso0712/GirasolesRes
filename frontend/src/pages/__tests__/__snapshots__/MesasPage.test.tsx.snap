@@ -228,6 +228,12 @@ exports[`MesasPage - Pruebas de Caracterización y Salón de Mesas > debe render
               type="search"
               value=""
             />
+            <kbd
+              aria-hidden="true"
+              class="hidden sm:inline-block pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-surface border border-line text-xs font-mono text-ink-muted"
+            >
+              /
+            </kbd>
           </div>
           <label
             class="flex items-center gap-2 cursor-pointer select-none text-xs text-ink font-medium shrink-0"

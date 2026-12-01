@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Filter, Eye, EyeOff, Search, UserCheck, X } from 'lucide-react';
 import type { FiltroEstadoMesa, ResumenMesas } from '../../types/mesa';
+import { esElementoEditable } from '../../utils/keyboardShortcuts';
 
 interface MesaFilterBarProps {
   filtroEstado: FiltroEstadoMesa;
@@ -39,6 +40,21 @@ export const MesaFilterBar: React.FC<MesaFilterBarProps> = ({
   mostrarInactivas,
   onMostrarInactivasChange
 }) => {
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!onBusquedaChange) return;
+    const handleSlashFocus = (event: KeyboardEvent) => {
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (esElementoEditable(event.target)) return;
+      event.preventDefault();
+      searchInputRef.current?.focus();
+    };
+
+    window.addEventListener('keydown', handleSlashFocus);
+    return () => window.removeEventListener('keydown', handleSlashFocus);
+  }, [onBusquedaChange]);
+
   const estados: FiltroEstadoMesa[] = ['todas', 'libre', 'ocupada'];
   const labels: Record<FiltroEstadoMesa, string> = {
     todas: 'Todas',
@@ -110,6 +126,7 @@ export const MesaFilterBar: React.FC<MesaFilterBarProps> = ({
               aria-hidden="true"
             />
             <input
+              ref={searchInputRef}
               id="buscar-mesa-nombre"
               type="search"
               value={busqueda}
@@ -123,6 +140,14 @@ export const MesaFilterBar: React.FC<MesaFilterBarProps> = ({
               placeholder="Buscar mesa…"
               className="w-full pl-9 pr-8 py-1.5 min-h-[38px] rounded-xl border border-neutral-200 bg-canvas text-xs text-ink placeholder:text-ink-muted focus:outline-hidden focus:border-accent focus:ring-2 focus:ring-accent/20 transition-colors"
             />
+            {!busqueda && (
+              <kbd
+                aria-hidden="true"
+                className="hidden sm:inline-block pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-surface border border-line text-xs font-mono text-ink-muted"
+              >
+                /
+              </kbd>
+            )}
             {busqueda && (
               <button
                 type="button"
