@@ -7,7 +7,7 @@ import type {
 } from '../../types/reporte';
 import { CATEGORIA_LABELS, CATEGORIA_BADGE_LABELS } from '../../types/producto';
 import { formatCurrency } from '../../utils/formatters';
-import { DataTable, TableHead, TableBody } from '../ui';
+import { DataTable, TableHead, TableBody, BarChart } from '../ui';
 
 export interface ReportePlatosTabProps {
   reportePlatos: ReportePlatosResponse | null;
@@ -163,6 +163,23 @@ export const ReportePlatosTab: React.FC<ReportePlatosTabProps> = ({
             ))}
           </div>
         </div>
+      )}
+
+      {/* P21: Gráfico de barras accesible de Platos más vendidos con alternativa en tabla */}
+      {platosOrdenados.length > 0 && (
+        <BarChart
+          title="Platos más vendidos"
+          subtitle="Comparativa de los platos con mayor rotación en el período consultado."
+          data={platosOrdenados.slice(0, 8).map((item) => ({
+            label: item.producto,
+            value: item.cantidad,
+            formattedValue: `${item.cantidad} un.`,
+            secondaryLabel: formatCurrency(item.monto),
+          }))}
+          categoryHeader="Plato"
+          valueHeader="Cantidad"
+          secondaryHeader="Monto total"
+        />
       )}
 
       {/* Barra de Ordenamiento de Platos (RV-138) */}

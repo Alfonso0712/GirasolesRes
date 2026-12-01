@@ -67,8 +67,33 @@ describe('ReportesPage - Pruebas de Caracterización y Reportes Gerenciales', ()
     fireEvent.click(screen.getByRole('button', { name: /CONSULTAR/i }));
 
     await waitFor(() => {
-      expect(screen.getByText('Lomo Saltado')).toBeInTheDocument();
+      expect(screen.getAllByText('Lomo Saltado').length).toBeGreaterThanOrEqual(2);
     });
     expect(container).toMatchSnapshot();
+  });
+
+  it('P21: muestra gráficos SVG accesibles con alternativa «Ver como tabla» en Platos y Ventas', async () => {
+    render(<ReportesPage session={mockSession} onLogout={vi.fn()} />);
+
+    await screen.findByRole('heading', { name: 'Reportes' });
+    fireEvent.click(screen.getByRole('button', { name: /CONSULTAR/i }));
+
+    // BarChart en pestaña Platos Vendidos
+    const barChartImg = await screen.findByRole('img', { name: /Platos más vendidos/i });
+    expect(barChartImg).toBeInTheDocument();
+
+    const btnVerTablaPlatos = screen.getByRole('button', { name: /Ver como tabla/i });
+    fireEvent.click(btnVerTablaPlatos);
+    expect(screen.queryByRole('img', { name: /Platos más vendidos/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Ver como gráfico/i })).toBeInTheDocument();
+
+    // LineChart en pestaña Reporte de Ventas
+    fireEvent.click(screen.getByRole('button', { name: /Reporte de Ventas/i }));
+    const lineChartImg = await screen.findByRole('img', { name: /Tendencia de ventas por día/i });
+    expect(lineChartImg).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Ver como tabla/i }));
+    expect(screen.queryByRole('img', { name: /Tendencia de ventas por día/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Ver como gráfico/i })).toBeInTheDocument();
   });
 });

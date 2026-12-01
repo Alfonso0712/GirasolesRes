@@ -3,7 +3,7 @@ import { TrendingUp, Smartphone, ReceiptText, AlertCircle, AlertTriangle } from 
 import { SolesIcon } from '../ui/SolesIcon';
 import type { ReporteVentasResponse } from '../../types/reporte';
 import { formatCurrency } from '../../utils/formatters';
-import { DataTable, TableHead, TableBody } from '../ui';
+import { DataTable, TableHead, TableBody, LineChart } from '../ui';
 
 export interface ReporteVentasTabProps {
   reporteVentas: ReporteVentasResponse | null;
@@ -89,6 +89,24 @@ export const ReporteVentasTab: React.FC<ReporteVentasTabProps> = ({
             totales.
           </span>
         </div>
+      )}
+
+      {/* P21: Gráfico de línea accesible de Ventas por Día con alternativa en tabla */}
+      {reporteVentas && reporteVentas.porDia.length > 0 && (
+        <LineChart
+          title="Tendencia de ventas por día"
+          subtitle="Evolución diaria de ingresos vigentes en el período consultado."
+          data={reporteVentas.porDia.map((d) => ({
+            label: d.fecha,
+            value: d.total,
+            formattedValue: formatCurrency(d.total),
+            secondaryText: `${d.nVentas} ${d.nVentas === 1 ? 'venta' : 'ventas'}`,
+          }))}
+          labelHeader="Fecha"
+          valueHeader="Total vendido"
+          secondaryHeader="Cantidad"
+          formatValue={(v) => formatCurrency(v)}
+        />
       )}
 
       {/* Tabla Detalle de Ventas por Día (RV-136, RV-137, RN-121) */}
