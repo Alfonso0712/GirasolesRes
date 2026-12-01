@@ -3,6 +3,7 @@ using GirasolesRes.Application.Common;
 using GirasolesRes.Application.DTOs.Productos;
 using GirasolesRes.Application.Interfaces.Persistence;
 using GirasolesRes.Application.Interfaces.Services;
+using GirasolesRes.Domain.Common;
 using GirasolesRes.Domain.Entities;
 using GirasolesRes.Domain.Enums;
 
@@ -121,7 +122,14 @@ public class ProductoService : IProductoService
     {
         try
         {
-            var validacion = ValidarDatosProducto(request.Nombre, request.Tipo, request.Categoria, request.Rol, request.Precio);
+            var validacion = ValidarDatosProducto(
+                request.Nombre,
+                request.Tipo,
+                request.Categoria,
+                request.Rol,
+                request.Precio,
+                request.Descripcion,
+                request.Etiquetas);
             if (!validacion.EsValido)
             {
                 return Result<ProductoResponseDto>.Fallido(
@@ -161,6 +169,8 @@ public class ProductoService : IProductoService
                     proRol: rol,
                     proActivo: true);
             }
+
+            nuevoProducto.ActualizarDescripcionYEtiquetas(request.Descripcion, request.Etiquetas);
 
             await _productoRepository.AgregarAsync(nuevoProducto, cancellationToken);
 
@@ -202,7 +212,14 @@ public class ProductoService : IProductoService
                 return Result<ProductoResponseDto>.Fallido(MensajesCatalogo.MSG_38);
             }
 
-            var validacion = ValidarDatosProducto(request.Nombre, request.Tipo, request.Categoria, request.Rol, request.Precio);
+            var validacion = ValidarDatosProducto(
+                request.Nombre,
+                request.Tipo,
+                request.Categoria,
+                request.Rol,
+                request.Precio,
+                request.Descripcion,
+                request.Etiquetas);
             if (!validacion.EsValido)
             {
                 return Result<ProductoResponseDto>.Fallido(
@@ -255,6 +272,7 @@ public class ProductoService : IProductoService
             }
 
             producto.Actualizar(request.Nombre, nuevoTipo, categoriaEnum, rolEnum, precioFinal);
+            producto.ActualizarDescripcionYEtiquetas(request.Descripcion, request.Etiquetas);
             await _productoRepository.ActualizarAsync(producto, cancellationToken);
 
             // RN-30: Auditoría
@@ -388,7 +406,9 @@ public class ProductoService : IProductoService
         string? tipo,
         string? categoria,
         string? rol,
-        decimal? precio)
+        decimal? precio,
+        string? descripcion = null,
+        IEnumerable<string>? etiquetas = null)
     {
         var errores = new Dictionary<string, string>();
         var nombreTrim = nombre?.Trim() ?? string.Empty;
@@ -401,6 +421,17 @@ public class ProductoService : IProductoService
         else if (nombreTrim.Length < 3 || nombreTrim.Length > 50 || !RegexNombreValido.IsMatch(nombreTrim))
         {
             errores["nombre"] = MensajesCatalogo.MSG_52;
+        }
+
+        if (!string.IsNullOrWhiteSpace(descripcion) && descripcion.Trim().Length > EtiquetasProducto.MaxLongitudDescripcion)
+        {
+            errores["descripcion"] = $"La descripción no puede superar los {EtiquetasProducto.MaxLongitudDescripcion} caracteres.";
+        }
+
+        var (etiquetasValidas, _, etiquetaInvalida) = EtiquetasProducto.ValidarYNormalizar(etiquetas);
+        if (!etiquetasValidas)
+        {
+            errores["etiquetas"] = $"La etiqueta '{etiquetaInvalida}' no está permitida.";
         }
 
         // RV-155: Tipo obligatorio
@@ -555,7 +586,9 @@ public class ProductoService : IProductoService
             Categoria = p.Pro_Categoria?.ToString(),
             Precio = p.Pro_Precio,
             Activo = p.Pro_Activo,
-            ImagenUrl = p.Pro_ImagenUrl
+            ImagenUrl = p.Pro_ImagenUrl,
+            Descripcion = p.Pro_Descripcion,
+            Etiquetas = p.Pro_Etiquetas.Count > 0 ? p.Pro_Etiquetas.ToList() : null
         };
     }
 }

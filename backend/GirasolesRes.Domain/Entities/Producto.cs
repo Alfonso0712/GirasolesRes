@@ -15,6 +15,8 @@ public class Producto
     public decimal? Pro_Precio { get; private set; }
     public bool Pro_Activo { get; private set; }
     public string? Pro_ImagenUrl { get; private set; }
+    public string? Pro_Descripcion { get; private set; }
+    public List<string> Pro_Etiquetas { get; private set; } = new();
     public DateTime Pro_FechaCreacionUtc { get; private set; }
     public DateTime? Pro_FechaActualizacionUtc { get; private set; }
 
@@ -139,6 +141,15 @@ public class Producto
     public void ActualizarImagen(string? imagenUrl)
     {
         Pro_ImagenUrl = string.IsNullOrWhiteSpace(imagenUrl) ? null : imagenUrl.Trim();
+        Pro_FechaActualizacionUtc = DateTime.UtcNow;
+    }
+
+    public void ActualizarDescripcionYEtiquetas(string? descripcion, IEnumerable<string>? etiquetas)
+    {
+        var descLimpia = string.IsNullOrWhiteSpace(descripcion) ? null : descripcion.Trim();
+        Pro_Descripcion = descLimpia;
+        var (_, normalizadas, _) = Common.EtiquetasProducto.ValidarYNormalizar(etiquetas);
+        Pro_Etiquetas = normalizadas;
         Pro_FechaActualizacionUtc = DateTime.UtcNow;
     }
 

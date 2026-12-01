@@ -1680,6 +1680,44 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
             </div>
           </div>
         </div>
+        <p
+          class="mt-8 text-xs text-stone-600 bg-notice-bg border border-notice-border rounded-xl px-4 py-3 flex items-center gap-2"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-circle-alert lucide-alert-circle w-4 h-4 text-notice-text shrink-0"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+            />
+            <line
+              x1="12"
+              x2="12"
+              y1="8"
+              y2="12"
+            />
+            <line
+              x1="12"
+              x2="12.01"
+              y1="16"
+              y2="16"
+            />
+          </svg>
+          <span>
+            Si tiene alergias o restricciones alimentarias, consulte al personal antes de ordenar.
+          </span>
+        </p>
       </div>
     </section>
     <section

@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using GirasolesRes.Application.Common;
+using GirasolesRes.Domain.Common;
 using GirasolesRes.Domain.Enums;
 
 namespace GirasolesRes.Application.DTOs.Productos;
@@ -29,6 +30,12 @@ public class CrearProductoRequest : IValidatableObject
     [JsonPropertyName("precio")]
     public decimal? Precio { get; set; }
 
+    [JsonPropertyName("descripcion")]
+    public string? Descripcion { get; set; }
+
+    [JsonPropertyName("etiquetas")]
+    public List<string>? Etiquetas { get; set; }
+
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         var nombreTrim = Nombre?.Trim() ?? string.Empty;
@@ -39,6 +46,21 @@ public class CrearProductoRequest : IValidatableObject
         else if (nombreTrim.Length < 3 || nombreTrim.Length > 50 || !RegexNombreValido.IsMatch(nombreTrim))
         {
             yield return new ValidationResult(MensajesCatalogo.MSG_52, new[] { nameof(Nombre) });
+        }
+
+        if (!string.IsNullOrWhiteSpace(Descripcion) && Descripcion.Trim().Length > EtiquetasProducto.MaxLongitudDescripcion)
+        {
+            yield return new ValidationResult(
+                $"La descripción no puede superar los {EtiquetasProducto.MaxLongitudDescripcion} caracteres.",
+                new[] { nameof(Descripcion) });
+        }
+
+        var (etiquetasValidas, _, etiquetaInvalida) = EtiquetasProducto.ValidarYNormalizar(Etiquetas);
+        if (!etiquetasValidas)
+        {
+            yield return new ValidationResult(
+                $"La etiqueta '{etiquetaInvalida}' no está permitida.",
+                new[] { nameof(Etiquetas) });
         }
 
         var tipoStr = string.IsNullOrWhiteSpace(Tipo) ? "Carta" : Tipo;
@@ -100,6 +122,12 @@ public class ActualizarProductoRequest : IValidatableObject
     [JsonPropertyName("precio")]
     public decimal? Precio { get; set; }
 
+    [JsonPropertyName("descripcion")]
+    public string? Descripcion { get; set; }
+
+    [JsonPropertyName("etiquetas")]
+    public List<string>? Etiquetas { get; set; }
+
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         var nombreTrim = Nombre?.Trim() ?? string.Empty;
@@ -110,6 +138,21 @@ public class ActualizarProductoRequest : IValidatableObject
         else if (nombreTrim.Length < 3 || nombreTrim.Length > 50 || !RegexNombreValido.IsMatch(nombreTrim))
         {
             yield return new ValidationResult(MensajesCatalogo.MSG_52, new[] { nameof(Nombre) });
+        }
+
+        if (!string.IsNullOrWhiteSpace(Descripcion) && Descripcion.Trim().Length > EtiquetasProducto.MaxLongitudDescripcion)
+        {
+            yield return new ValidationResult(
+                $"La descripción no puede superar los {EtiquetasProducto.MaxLongitudDescripcion} caracteres.",
+                new[] { nameof(Descripcion) });
+        }
+
+        var (etiquetasValidas, _, etiquetaInvalida) = EtiquetasProducto.ValidarYNormalizar(Etiquetas);
+        if (!etiquetasValidas)
+        {
+            yield return new ValidationResult(
+                $"La etiqueta '{etiquetaInvalida}' no está permitida.",
+                new[] { nameof(Etiquetas) });
         }
 
         var tipoStr = string.IsNullOrWhiteSpace(Tipo) ? "Carta" : Tipo;
@@ -163,6 +206,8 @@ public class ProductoResponseDto
     public decimal? Precio { get; set; }
     public bool Activo { get; set; }
     public string? ImagenUrl { get; set; }
+    public string? Descripcion { get; set; }
+    public List<string>? Etiquetas { get; set; }
 }
 
 public class PaginacionProductosResponse

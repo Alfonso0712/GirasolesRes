@@ -18,6 +18,7 @@ import {
   ProductCartaFields,
   ProductComponenteFields,
   ProductImagenField,
+  ProductDescripcionEtiquetasField,
   ProductFormFooter,
   validarProductoForm,
 } from './product-form';
@@ -49,6 +50,8 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   const [rol, setRol] = useState<RolComponente>('Segundo');
   const [categoria, setCategoria] = useState<CategoriaProducto>('Almuerzo');
   const [precioStr, setPrecioStr] = useState('');
+  const [descripcion, setDescripcion] = useState('');
+  const [etiquetas, setEtiquetas] = useState<string[]>([]);
   const [archivoImagen, setArchivoImagen] = useState<File | null>(null);
   const [previewImagenUrl, setPreviewImagenUrl] = useState<string | null>(null);
   const [quitarImagen, setQuitarImagen] = useState(false);
@@ -66,11 +69,15 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
         rol !== (producto.rol || 'Segundo') ||
         categoria !== (producto.categoria || 'Almuerzo') ||
         precioStr !== (producto.precio != null ? producto.precio.toFixed(2) : '') ||
+        descripcion !== (producto.descripcion || '') ||
+        JSON.stringify([...etiquetas].sort()) !== JSON.stringify([...(producto.etiquetas || [])].sort()) ||
         archivoImagen !== null ||
         quitarImagen
       : false
     : nombre.trim() !== '' ||
       precioStr.trim() !== '' ||
+      descripcion.trim() !== '' ||
+      etiquetas.length > 0 ||
       tipo !== 'Carta' ||
       rol !== 'Segundo' ||
       categoria !== 'Almuerzo' ||
@@ -100,6 +107,8 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
         setRol(producto.rol || 'Segundo');
         setCategoria(producto.categoria || 'Almuerzo');
         setPrecioStr(producto.precio != null ? producto.precio.toFixed(2) : '');
+        setDescripcion(producto.descripcion || '');
+        setEtiquetas(producto.etiquetas ? [...producto.etiquetas] : []);
         setPreviewImagenUrl(producto.imagenUrl ? resolveApiUrl(producto.imagenUrl) : null);
       } else {
         setNombre('');
@@ -107,6 +116,8 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
         setRol('Segundo');
         setCategoria('Almuerzo');
         setPrecioStr('');
+        setDescripcion('');
+        setEtiquetas([]);
         setPreviewImagenUrl(null);
       }
       setArchivoImagen(null);
@@ -217,7 +228,9 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
       tipo,
       categoria: tipo === 'Carta' ? categoria : null,
       rol: tipo === 'Componente' ? rol : null,
-      precio: precioFinal
+      precio: precioFinal,
+      descripcion: descripcion.trim() ? descripcion.trim() : null,
+      etiquetas: etiquetas.length > 0 ? etiquetas : null,
     };
 
     try {
@@ -339,6 +352,22 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                 guardando={guardando}
               />
             )}
+
+            {/* Descripción breve y etiquetas alimentarias opcionales */}
+            <ProductDescripcionEtiquetasField
+              descripcion={descripcion}
+              onDescripcionChange={setDescripcion}
+              etiquetas={etiquetas}
+              onToggleEtiqueta={(etiquetaId) => {
+                setEtiquetas((prev) =>
+                  prev.includes(etiquetaId)
+                    ? prev.filter((item) => item !== etiquetaId)
+                    : [...prev, etiquetaId]
+                );
+              }}
+              guardando={guardando}
+              errorDescripcion={errores.descripcion}
+            />
 
             {/* Foto opcional del producto */}
             <ProductImagenField

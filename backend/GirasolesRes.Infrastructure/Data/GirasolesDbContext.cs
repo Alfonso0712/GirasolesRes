@@ -151,6 +151,20 @@ public class GirasolesDbContext : DbContext
             entity.Property(p => p.Pro_Precio).HasColumnName("pre_producto").HasColumnType("numeric(8,2)").IsRequired(false);
             entity.Property(p => p.Pro_Activo).HasColumnName("est_producto").IsRequired().HasDefaultValue(true);
             entity.Property(p => p.Pro_ImagenUrl).HasColumnName("url_imagen").HasMaxLength(300).IsRequired(false);
+            entity.Property(p => p.Pro_Descripcion).HasColumnName("des_producto").HasMaxLength(160).IsRequired(false);
+            var etiquetasConverter = new Microsoft.EntityFrameworkCore.Storage.ValueConversion.ValueConverter<List<string>, string?>(
+                v => v == null || v.Count == 0 ? null : System.Text.Json.JsonSerializer.Serialize(v, (System.Text.Json.JsonSerializerOptions?)null),
+                v => string.IsNullOrWhiteSpace(v)
+                    ? new List<string>()
+                    : (System.Text.Json.JsonSerializer.Deserialize<List<string>>(v, (System.Text.Json.JsonSerializerOptions?)null) ?? new List<string>()));
+            var etiquetasComparer = new Microsoft.EntityFrameworkCore.ChangeTracking.ValueComparer<List<string>>(
+                (c1, c2) => (c1 ?? new List<string>()).SequenceEqual(c2 ?? new List<string>()),
+                c => (c ?? new List<string>()).Aggregate(0, (a, v) => HashCode.Combine(a, v.GetHashCode())),
+                c => (c ?? new List<string>()).ToList());
+            entity.Property(p => p.Pro_Etiquetas)
+                .HasColumnName("etq_producto")
+                .HasConversion(etiquetasConverter)
+                .Metadata.SetValueComparer(etiquetasComparer);
             entity.Property(p => p.Pro_FechaCreacionUtc).HasColumnName("fec_creacion_utc").IsRequired();
             entity.Property(p => p.Pro_FechaActualizacionUtc).HasColumnName("fec_actualizacion_utc");
         });

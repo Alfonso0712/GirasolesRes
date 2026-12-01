@@ -68,7 +68,9 @@ public class PedidoConsultaService : IPedidoConsultaService
                         prod.Pro_Precio.GetValueOrDefault(),
                         Agotado: plato.Mdp_Agotado,
                         Disponible: !plato.Mdp_Agotado,
-                        ImagenUrl: prod.Pro_ImagenUrl
+                        ImagenUrl: prod.Pro_ImagenUrl,
+                        Descripcion: prod.Pro_Descripcion,
+                        Etiquetas: prod.Pro_Etiquetas.Count > 0 ? prod.Pro_Etiquetas.ToList() : null
                     ));
                 }
             }
@@ -86,7 +88,9 @@ public class PedidoConsultaService : IPedidoConsultaService
             Agotado: false,
             Disponible: true,
             Rol: p.Pro_Rol?.ToString(),
-            ImagenUrl: p.Pro_ImagenUrl
+            ImagenUrl: p.Pro_ImagenUrl,
+            Descripcion: p.Pro_Descripcion,
+            Etiquetas: p.Pro_Etiquetas.Count > 0 ? p.Pro_Etiquetas.ToList() : null
         )).ToList();
     }
 

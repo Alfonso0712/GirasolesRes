@@ -101,6 +101,8 @@ export interface ProductoMenuPedido {
   disponible: boolean;
   rol?: string | null;
   imagenUrl?: string | null;
+  descripcion?: string | null;
+  etiquetas?: string[] | null;
 }
 
 export interface LineaBorrador {

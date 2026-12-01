@@ -131,6 +131,8 @@ export interface ProductoItem {
   precio?: number | null;
   activo: boolean;
   imagenUrl?: string | null;
+  descripcion?: string | null;
+  etiquetas?: string[] | null;
 }
 
 export interface PaginacionProductos {
@@ -144,6 +146,8 @@ export interface CrearProductoData {
   categoria?: CategoriaProducto | null;
   rol?: RolComponente | null;
   precio?: number | null;
+  descripcion?: string | null;
+  etiquetas?: string[] | null;
 }
 
 export interface ActualizarProductoData {
@@ -152,6 +156,8 @@ export interface ActualizarProductoData {
   categoria?: CategoriaProducto | null;
   rol?: RolComponente | null;
   precio?: number | null;
+  descripcion?: string | null;
+  etiquetas?: string[] | null;
 }
 
 export interface CambiarEstadoProductoResponse {

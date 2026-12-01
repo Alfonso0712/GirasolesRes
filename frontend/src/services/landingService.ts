@@ -10,6 +10,8 @@ export interface ProductoCartaPublica {
   precio?: number | null;
   activo: boolean;
   imagenUrl?: string | null;
+  descripcion?: string | null;
+  etiquetas?: string[] | null;
 }
 
 export const landingService = {

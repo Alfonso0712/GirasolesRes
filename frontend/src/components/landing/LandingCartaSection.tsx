@@ -12,6 +12,7 @@ import { resolveApiUrl } from '../../services/apiClient';
 import type { MenuDiaResponse } from '../../types/menuDia';
 import { formatCategoriaLabel } from '../../utils/formatCategory';
 import { obtenerIconoCategoria } from '../../config/categoriaIconos';
+import { obtenerConfigEtiqueta } from '../../config/productoEtiquetas';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 export const CATEGORIAS_FILTRO = [
@@ -218,6 +219,36 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
           <h4 className="font-bold text-stone-900 text-sm group-hover:text-primary transition-colors line-clamp-2">
             {item.nombre}
           </h4>
+
+          {item.descripcion && item.descripcion.trim() !== '' && (
+            <p className="text-xs text-stone-500 truncate mt-1" title={item.descripcion}>
+              {item.descripcion}
+            </p>
+          )}
+
+          {item.etiquetas && item.etiquetas.length > 0 && (
+            <div className="flex flex-wrap gap-1 mt-2">
+              {item.etiquetas
+                .map((idEtq) => obtenerConfigEtiqueta(idEtq))
+                .filter((cfg): cfg is NonNullable<typeof cfg> => Boolean(cfg))
+                .map((etq) => {
+                  const IconoEtq = etq.icon;
+                  return (
+                    <span
+                      key={etq.id}
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium border ${
+                        etq.esAdvertenciaAlergeno
+                          ? 'bg-warning-bg text-warning-text border-warning-border'
+                          : 'bg-stone-100 text-stone-700 border-stone-200'
+                      }`}
+                    >
+                      <IconoEtq className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      <span>{etq.label}</span>
+                    </span>
+                  );
+                })}
+            </div>
+          )}
         </div>
 
         <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
@@ -375,6 +406,14 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
             {productosFiltrados.map(renderTarjetaProducto)}
           </div>
         )}
+
+        {/* Nota informativa de alergias y restricciones alimentarias */}
+        <p className="mt-8 text-xs text-stone-600 bg-notice-bg border border-notice-border rounded-xl px-4 py-3 flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 text-notice-text shrink-0" aria-hidden="true" />
+          <span>
+            Si tiene alergias o restricciones alimentarias, consulte al personal antes de ordenar.
+          </span>
+        </p>
 
         {/* Aviso si el servidor no responde */}
         {errorBackend && (

@@ -3,6 +3,7 @@ import { Plus, Minus } from 'lucide-react';
 import { Tooltip } from '../ui';
 import { formatCategoriaLabel } from '../../utils/formatCategory';
 import { obtenerIconoCategoria } from '../../config/categoriaIconos';
+import { obtenerConfigEtiqueta } from '../../config/productoEtiquetas';
 import { resolveApiUrl } from '../../services/apiClient';
 
 export interface ProductoCardProps {
@@ -14,6 +15,8 @@ export interface ProductoCardProps {
   cantEnBorrador: number;
   esAgotado?: boolean;
   imagenUrl?: string | null;
+  descripcion?: string | null;
+  etiquetas?: string[] | null;
   onAgregar: () => void;
   onDisminuir?: () => void;
 }
@@ -26,6 +29,8 @@ export const ProductoCard: React.FC<ProductoCardProps> = ({
   cantEnBorrador,
   esAgotado = false,
   imagenUrl,
+  descripcion,
+  etiquetas,
   onAgregar,
   onDisminuir,
 }) => {
@@ -55,6 +60,42 @@ export const ProductoCard: React.FC<ProductoCardProps> = ({
   }, [nombre, verificarTruncado]);
 
   const IconoCategoriaRespaldo = obtenerIconoCategoria(categoria);
+  const etiquetasValidas = (etiquetas ?? [])
+    .map((idEtq) => obtenerConfigEtiqueta(idEtq))
+    .filter((cfg): cfg is NonNullable<typeof cfg> => Boolean(cfg));
+
+  const renderInfoOpcional = () => (
+    <>
+      {descripcion && descripcion.trim() !== '' && (
+        <p
+          className="text-xs text-ink-muted truncate mt-1"
+          title={descripcion}
+        >
+          {descripcion}
+        </p>
+      )}
+      {etiquetasValidas.length > 0 && (
+        <div className="flex flex-wrap gap-1 mt-1.5">
+          {etiquetasValidas.map((etq) => {
+            const IconoEtq = etq.icon;
+            return (
+              <span
+                key={etq.id}
+                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium border ${
+                  etq.esAdvertenciaAlergeno
+                    ? 'bg-warning-bg text-warning-text border-warning-border'
+                    : 'bg-neutral-100 text-ink-muted border-neutral-200'
+                }`}
+              >
+                <IconoEtq className="w-3 h-3 shrink-0" aria-hidden="true" />
+                <span>{etq.label}</span>
+              </span>
+            );
+          })}
+        </div>
+      )}
+    </>
+  );
 
   return (
     <div
@@ -104,6 +145,7 @@ export const ProductoCard: React.FC<ProductoCardProps> = ({
                 {formatCategoriaLabel(categoria)}
               </span>
             )}
+            {renderInfoOpcional()}
           </div>
         </div>
       ) : (
@@ -137,6 +179,7 @@ export const ProductoCard: React.FC<ProductoCardProps> = ({
                 {formatCategoriaLabel(categoria)}
               </span>
             )}
+            {renderInfoOpcional()}
           </div>
         </div>
       )}

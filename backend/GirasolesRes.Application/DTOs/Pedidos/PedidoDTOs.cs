@@ -137,7 +137,9 @@ public record ProductoMenuPedidoDto(
     bool Agotado,
     bool Disponible,
     string? Rol = null,
-    string? ImagenUrl = null
+    string? ImagenUrl = null,
+    string? Descripcion = null,
+    List<string>? Etiquetas = null
 );
 
 // CUS09: Gestión de Pedidos DTOs
