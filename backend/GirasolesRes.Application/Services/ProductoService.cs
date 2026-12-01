@@ -588,7 +588,7 @@ public class ProductoService : IProductoService
             Activo = p.Pro_Activo,
             ImagenUrl = p.Pro_ImagenUrl,
             Descripcion = p.Pro_Descripcion,
-            Etiquetas = p.Pro_Etiquetas.Count > 0 ? p.Pro_Etiquetas.ToList() : null
+            Etiquetas = p.Pro_Etiquetas is { Count: > 0 } ? p.Pro_Etiquetas.ToList() : null
         };
     }
 }

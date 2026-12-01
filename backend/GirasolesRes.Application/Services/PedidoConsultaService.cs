@@ -70,7 +70,7 @@ public class PedidoConsultaService : IPedidoConsultaService
                         Disponible: !plato.Mdp_Agotado,
                         ImagenUrl: prod.Pro_ImagenUrl,
                         Descripcion: prod.Pro_Descripcion,
-                        Etiquetas: prod.Pro_Etiquetas.Count > 0 ? prod.Pro_Etiquetas.ToList() : null
+                        Etiquetas: prod.Pro_Etiquetas is { Count: > 0 } ? prod.Pro_Etiquetas.ToList() : null
                     ));
                 }
             }
@@ -90,7 +90,7 @@ public class PedidoConsultaService : IPedidoConsultaService
             Rol: p.Pro_Rol?.ToString(),
             ImagenUrl: p.Pro_ImagenUrl,
             Descripcion: p.Pro_Descripcion,
-            Etiquetas: p.Pro_Etiquetas.Count > 0 ? p.Pro_Etiquetas.ToList() : null
+            Etiquetas: p.Pro_Etiquetas is { Count: > 0 } ? p.Pro_Etiquetas.ToList() : null
         )).ToList();
     }
 

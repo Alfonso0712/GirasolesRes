@@ -75,4 +75,29 @@ public class ProductoEtiquetasD7UnitTests
         Assert.False(resDesc.IsSuccess);
         Assert.Contains("160", resDesc.Message);
     }
+
+    [Fact]
+    public async Task ListarDisponiblesAsync_ToleraEtiquetasNulasDesdeBaseDeDatos_SinNullReference_D7()
+    {
+        var prodRepo = new Mock<IProductoRepository>();
+        var auditRepo = new Mock<IAuditoriaUsuarioRepository>();
+        var menuRepo = new Mock<IMenuDiaRepository>();
+
+        var producto = new GirasolesRes.Domain.Entities.Producto("Arroz con Pollo", CategoriaProducto.Almuerzo, 16.00m);
+        // Simula materialización de EF Core cuando la columna etq_producto es NULL en PostgreSQL
+        typeof(GirasolesRes.Domain.Entities.Producto)
+            .GetProperty(nameof(GirasolesRes.Domain.Entities.Producto.Pro_Etiquetas))!
+            .SetValue(producto, null);
+
+        prodRepo.Setup(r => r.ListarDisponiblesAsync(null, null, null, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new List<GirasolesRes.Domain.Entities.Producto> { producto });
+
+        var service = new ProductoService(prodRepo.Object, auditRepo.Object, menuRepo.Object);
+        var res = await service.ListarDisponiblesAsync(null);
+
+        Assert.True(res.IsSuccess);
+        var dto = Assert.Single(res.Data!);
+        Assert.Null(dto.Etiquetas);
+        Assert.Empty(producto.Pro_Etiquetas);
+    }
 }

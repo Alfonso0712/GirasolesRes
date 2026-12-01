@@ -16,7 +16,12 @@ public class Producto
     public bool Pro_Activo { get; private set; }
     public string? Pro_ImagenUrl { get; private set; }
     public string? Pro_Descripcion { get; private set; }
-    public List<string> Pro_Etiquetas { get; private set; } = new();
+    private List<string> _proEtiquetas = new();
+    public List<string> Pro_Etiquetas
+    {
+        get => _proEtiquetas;
+        private set => _proEtiquetas = value ?? new List<string>();
+    }
     public DateTime Pro_FechaCreacionUtc { get; private set; }
     public DateTime? Pro_FechaActualizacionUtc { get; private set; }
 
