@@ -83,6 +83,9 @@ export const CobroDocumentoClienteSection: React.FC<CobroDocumentoClienteSection
                 <div className="flex gap-2">
                   <input
                     type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]{8}"
+                    enterKeyHint="search"
                     maxLength={8}
                     value={numDoc}
                     onChange={(e) => setNumDoc(e.target.value.replace(/\D/g, ''))}
@@ -107,6 +110,8 @@ export const CobroDocumentoClienteSection: React.FC<CobroDocumentoClienteSection
                 </label>
                 <input
                   type="text"
+                  autoComplete="name"
+                  enterKeyHint="done"
                   value={razonSocial}
                   onChange={(e) => setRazonSocial(e.target.value)}
                   placeholder="Nombres y Apellidos"
@@ -140,6 +145,9 @@ export const CobroDocumentoClienteSection: React.FC<CobroDocumentoClienteSection
             <div className="flex gap-2">
               <input
                 type="text"
+                inputMode="numeric"
+                pattern="[0-9]{11}"
+                enterKeyHint="search"
                 maxLength={11}
                 value={numDoc}
                 onChange={(e) => setNumDoc(e.target.value.replace(/\D/g, ''))}
@@ -164,6 +172,8 @@ export const CobroDocumentoClienteSection: React.FC<CobroDocumentoClienteSection
             </label>
             <input
               type="text"
+              autoComplete="organization"
+              enterKeyHint="next"
               value={razonSocial}
               onChange={(e) => setRazonSocial(e.target.value)}
               placeholder="Razón Social de la Empresa"
@@ -177,6 +187,8 @@ export const CobroDocumentoClienteSection: React.FC<CobroDocumentoClienteSection
             </label>
             <input
               type="text"
+              autoComplete="street-address"
+              enterKeyHint="done"
               value={direccion}
               onChange={(e) => setDireccion(e.target.value)}
               placeholder="Dirección Fiscal (Opcional)"

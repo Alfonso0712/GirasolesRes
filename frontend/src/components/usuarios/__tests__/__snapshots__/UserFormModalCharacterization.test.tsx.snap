@@ -83,7 +83,9 @@ exports[`UserFormModal - Pruebas de Caracterización y Formularios de Usuario > 
               </span>
             </div>
             <input
+              autocomplete="name"
               class="w-full px-3.5 py-2.5 rounded-xl border text-sm text-neutral-800 focus:outline-none transition-colors border-neutral-300 focus:border-accent focus:ring-2 focus:ring-amber-200"
+              enterkeyhint="next"
               maxlength="60"
               placeholder="Ej. Ana Torres"
               type="text"
@@ -115,7 +117,9 @@ exports[`UserFormModal - Pruebas de Caracterización y Formularios de Usuario > 
                 </span>
               </div>
               <input
+                autocomplete="username"
                 class="w-full px-3.5 py-2.5 rounded-xl border text-sm text-neutral-800 focus:outline-none transition-colors border-neutral-300 focus:border-accent focus:ring-2 focus:ring-amber-200"
+                enterkeyhint="next"
                 maxlength="30"
                 placeholder="atorres"
                 type="text"
@@ -172,7 +176,10 @@ exports[`UserFormModal - Pruebas de Caracterización y Formularios de Usuario > 
               </span>
             </label>
             <input
+              autocomplete="email"
               class="w-full px-3.5 py-2.5 rounded-xl border text-sm text-neutral-800 focus:outline-none transition-colors border-neutral-300 focus:border-accent focus:ring-2 focus:ring-amber-200"
+              enterkeyhint="next"
+              inputmode="email"
               maxlength="100"
               placeholder="ana.torres@girasoles.com"
               type="email"
@@ -202,7 +209,9 @@ exports[`UserFormModal - Pruebas de Caracterización y Formularios de Usuario > 
                 class="relative"
               >
                 <input
+                  autocomplete="new-password"
                   class="w-full min-h-[44px] pl-3.5 pr-12 py-2.5 rounded-xl border text-sm text-ink focus:outline-none transition-colors border-neutral-300 focus:border-accent focus:ring-2 focus:ring-amber-200"
+                  enterkeyhint="next"
                   maxlength="64"
                   placeholder="Mínimo 8 caracteres"
                   type="password"
@@ -231,8 +240,10 @@ exports[`UserFormModal - Pruebas de Caracterización y Formularios de Usuario > 
                 class="relative"
               >
                 <input
+                  autocomplete="new-password"
                   class="w-full min-h-[44px] pl-3.5 pr-12 py-2.5 rounded-xl border text-sm text-ink focus:outline-none transition-colors border-neutral-300 focus:border-accent focus:ring-2 focus:ring-amber-200 bg-neutral-100 dark:bg-neutral-800/40 opacity-60 cursor-not-allowed"
                   disabled=""
+                  enterkeyhint="done"
                   maxlength="64"
                   placeholder="Repita la contraseña"
                   type="password"
@@ -354,7 +365,9 @@ exports[`UserFormModal - Pruebas de Caracterización y Formularios de Usuario > 
               </span>
             </div>
             <input
+              autocomplete="name"
               class="w-full px-3.5 py-2.5 rounded-xl border text-sm text-neutral-800 focus:outline-none transition-colors border-neutral-300 focus:border-accent focus:ring-2 focus:ring-amber-200"
+              enterkeyhint="next"
               maxlength="60"
               placeholder="Ej. Ana Torres"
               type="text"
@@ -386,7 +399,9 @@ exports[`UserFormModal - Pruebas de Caracterización y Formularios de Usuario > 
                 </span>
               </div>
               <input
+                autocomplete="username"
                 class="w-full px-3.5 py-2.5 rounded-xl border text-sm text-neutral-800 focus:outline-none transition-colors border-neutral-300 focus:border-accent focus:ring-2 focus:ring-amber-200"
+                enterkeyhint="next"
                 maxlength="30"
                 placeholder="atorres"
                 type="text"
@@ -443,7 +458,10 @@ exports[`UserFormModal - Pruebas de Caracterización y Formularios de Usuario > 
               </span>
             </label>
             <input
+              autocomplete="email"
               class="w-full px-3.5 py-2.5 rounded-xl border text-sm text-neutral-800 focus:outline-none transition-colors border-neutral-300 focus:border-accent focus:ring-2 focus:ring-amber-200"
+              enterkeyhint="next"
+              inputmode="email"
               maxlength="100"
               placeholder="ana.torres@girasoles.com"
               type="email"
@@ -473,7 +491,9 @@ exports[`UserFormModal - Pruebas de Caracterización y Formularios de Usuario > 
                 class="relative"
               >
                 <input
+                  autocomplete="new-password"
                   class="w-full min-h-[44px] pl-3.5 pr-12 py-2.5 rounded-xl border text-sm text-ink focus:outline-none transition-colors border-neutral-300 focus:border-accent focus:ring-2 focus:ring-amber-200"
+                  enterkeyhint="next"
                   maxlength="64"
                   placeholder="Mínimo 8 caracteres"
                   type="password"
@@ -507,7 +527,9 @@ exports[`UserFormModal - Pruebas de Caracterización y Formularios de Usuario > 
                 class="relative"
               >
                 <input
+                  autocomplete="new-password"
                   class="w-full min-h-[44px] pl-3.5 pr-12 py-2.5 rounded-xl border text-sm text-ink focus:outline-none transition-colors border-neutral-300 focus:border-accent focus:ring-2 focus:ring-amber-200 "
+                  enterkeyhint="done"
                   maxlength="64"
                   placeholder="Repita la contraseña"
                   type="password"

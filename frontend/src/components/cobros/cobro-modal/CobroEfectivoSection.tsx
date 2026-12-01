@@ -38,6 +38,8 @@ export const CobroEfectivoSection: React.FC<CobroEfectivoSectionProps> = ({
           <input
             id="monto-recibido-input"
             type="number"
+            inputMode="decimal"
+            enterKeyHint="done"
             step="0.10"
             min="0"
             max="9999.99"

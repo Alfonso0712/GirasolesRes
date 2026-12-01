@@ -52,6 +52,8 @@ export const CobroYapeSection: React.FC<CobroYapeSectionProps> = ({
         <input
           id="yape-ref-input"
           type="text"
+          inputMode="numeric"
+          enterKeyHint="done"
           maxLength={20}
           value={yapeReferencia}
           onChange={(e) => setYapeReferencia(e.target.value)}

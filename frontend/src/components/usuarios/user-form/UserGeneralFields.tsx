@@ -47,6 +47,8 @@ export const UserGeneralFields: React.FC<UserGeneralFieldsProps> = ({
         <input
           ref={nombreInputRef}
           type="text"
+          autoComplete="name"
+          enterKeyHint="next"
           value={nombre}
           maxLength={60}
           onChange={(e) => onNombreChange(e.target.value)}
@@ -77,6 +79,8 @@ export const UserGeneralFields: React.FC<UserGeneralFieldsProps> = ({
           <input
             ref={usuarioInputRef}
             type="text"
+            autoComplete="username"
+            enterKeyHint="next"
             value={usuario}
             maxLength={30}
             onChange={(e) => onUsuarioChange(e.target.value)}
@@ -132,6 +136,9 @@ export const UserGeneralFields: React.FC<UserGeneralFieldsProps> = ({
         <input
           ref={correoInputRef}
           type="email"
+          inputMode="email"
+          autoComplete="email"
+          enterKeyHint="next"
           value={correo}
           maxLength={100}
           onChange={(e) => onCorreoChange(e.target.value)}

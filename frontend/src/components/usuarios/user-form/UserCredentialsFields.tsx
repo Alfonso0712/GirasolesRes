@@ -46,6 +46,8 @@ export const UserCredentialsFields: React.FC<UserCredentialsFieldsProps> = ({
           <input
             ref={contrasenaInputRef}
             type={mostrarContrasena ? 'text' : 'password'}
+            autoComplete="new-password"
+            enterKeyHint="next"
             value={contrasena}
             maxLength={64}
             onChange={(e) => onContrasenaChange(e.target.value)}
@@ -80,6 +82,8 @@ export const UserCredentialsFields: React.FC<UserCredentialsFieldsProps> = ({
           <input
             ref={confirmarContrasenaInputRef}
             type={mostrarConfirmar ? 'text' : 'password'}
+            autoComplete="new-password"
+            enterKeyHint="done"
             value={confirmarContrasena}
             maxLength={64}
             onChange={(e) => onConfirmarContrasenaChange(e.target.value)}

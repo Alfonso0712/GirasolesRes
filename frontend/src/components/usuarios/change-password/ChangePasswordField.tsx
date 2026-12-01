@@ -9,6 +9,8 @@ export interface ChangePasswordFieldProps {
   error?: string;
   placeholder?: string;
   inputRef?: React.RefObject<HTMLInputElement | null>;
+  autoComplete?: string;
+  enterKeyHint?: React.InputHTMLAttributes<HTMLInputElement>['enterKeyHint'];
 }
 
 export const ChangePasswordField: React.FC<ChangePasswordFieldProps> = ({
@@ -20,6 +22,8 @@ export const ChangePasswordField: React.FC<ChangePasswordFieldProps> = ({
   error,
   placeholder,
   inputRef,
+  autoComplete,
+  enterKeyHint,
 }) => {
   return (
     <div>
@@ -30,6 +34,8 @@ export const ChangePasswordField: React.FC<ChangePasswordFieldProps> = ({
         <input
           ref={inputRef}
           type={mostrar ? 'text' : 'password'}
+          autoComplete={autoComplete}
+          enterKeyHint={enterKeyHint}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
