@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState, useEffect, useCallback } from 'react';
 import { Search, Utensils, UtensilsCrossed } from 'lucide-react';
-import { Button } from '../ui';
+import { Button, EmptyState } from '../ui';
 import { CategoriaChips } from './CategoriaChips';
 import { MenuCompletoCard } from './MenuCompletoCard';
 import { ProductoCard } from './ProductoCard';
@@ -315,17 +315,29 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
             )}
           </div>
         ) : sinResultados ? (
-          <div className="h-full flex flex-col items-center justify-center text-center p-8 text-neutral-500">
-            <Utensils className="w-12 h-12 stroke-[1.5] mb-3 text-neutral-300" />
-            <p className="text-sm font-semibold text-neutral-600">
-              No hay productos disponibles en esta sección
-            </p>
-            <p className="text-xs text-neutral-500 mt-1 max-w-sm">
-              {busqueda
-                ? 'No se encontraron platos que coincidan con la búsqueda.'
-                : 'Avise a la administración para habilitar productos en la carta o menú del día.'}
-            </p>
-          </div>
+          busqueda.trim() !== '' ? (
+            <EmptyState
+              icon={Search}
+              title="No se encontraron resultados"
+              description="No hay platos ni menús que coincidan con su búsqueda actual."
+              actionLabel="Limpiar búsqueda"
+              onAction={() => onBusquedaChange('')}
+            />
+          ) : categoriaActiva !== 'Todas' ? (
+            <EmptyState
+              icon={Utensils}
+              title="No hay productos en esta categoría"
+              description="No hay platos disponibles en la categoría seleccionada."
+              actionLabel="Ver todas las categorías"
+              onAction={() => onCategoriaActivaChange('Todas')}
+            />
+          ) : (
+            <EmptyState
+              icon={Utensils}
+              title="No hay productos disponibles"
+              description="Avise a la administración para habilitar productos en la carta o menú del día."
+            />
+          )
         ) : (
           <div className="space-y-6 pb-4">
             {/* P26: Bloque de Platos Más Pedidos */}
