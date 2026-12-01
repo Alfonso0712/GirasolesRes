@@ -51,7 +51,7 @@ export const LandingArmadorModal: React.FC<LandingArmadorModalProps> = ({
       <div className="bg-white rounded-3xl max-w-lg w-full p-4 sm:p-6 shadow-2xl border border-stone-200 overflow-hidden space-y-4">
         <div className="flex items-center justify-between border-b border-stone-200 pb-3">
           <div>
-            <h3 className="text-lg font-bold text-[#3A2211]">{modalArmador.titulo}</h3>
+            <h3 className="text-lg font-bold text-brand-dark">{modalArmador.titulo}</h3>
             <p className="text-xs text-stone-500">Simula tu combinación favorita del menú</p>
           </div>
           <button
@@ -75,7 +75,7 @@ export const LandingArmadorModal: React.FC<LandingArmadorModalProps> = ({
                 <select
                   value={seleccionDesayunoBebida}
                   onChange={(e) => setSeleccionDesayunoBebida(e.target.value)}
-                  className="w-full p-2.5 rounded-xl bg-[#FAF7F4] border border-stone-300 text-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#D35400]"
+                  className="w-full p-2.5 rounded-xl bg-canvas border border-stone-300 text-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 >
                   {bebidasDesayuno.map((p) => (
                     <option key={p.id} value={p.nombre}>
@@ -91,7 +91,7 @@ export const LandingArmadorModal: React.FC<LandingArmadorModalProps> = ({
                 <select
                   value={seleccionDesayunoPlato}
                   onChange={(e) => setSeleccionDesayunoPlato(e.target.value)}
-                  className="w-full p-2.5 rounded-xl bg-[#FAF7F4] border border-stone-300 text-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#D35400]"
+                  className="w-full p-2.5 rounded-xl bg-canvas border border-stone-300 text-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 >
                   {platosDesayuno.map((p) => (
                     <option key={p.id} value={p.nombre}>
@@ -112,7 +112,7 @@ export const LandingArmadorModal: React.FC<LandingArmadorModalProps> = ({
                 <select
                   value={seleccionAlmuerzoEntrada}
                   onChange={(e) => setSeleccionAlmuerzoEntrada(e.target.value)}
-                  className="w-full p-2.5 rounded-xl bg-[#FAF7F4] border border-stone-300 text-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#D35400]"
+                  className="w-full p-2.5 rounded-xl bg-canvas border border-stone-300 text-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 >
                   {entradasAlmuerzo.map((p) => (
                     <option key={p.id} value={p.nombre}>
@@ -128,7 +128,7 @@ export const LandingArmadorModal: React.FC<LandingArmadorModalProps> = ({
                 <select
                   value={seleccionAlmuerzoSegundo}
                   onChange={(e) => setSeleccionAlmuerzoSegundo(e.target.value)}
-                  className="w-full p-2.5 rounded-xl bg-[#FAF7F4] border border-stone-300 text-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#D35400]"
+                  className="w-full p-2.5 rounded-xl bg-canvas border border-stone-300 text-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 >
                   {segundosAlmuerzo.map((p) => (
                     <option key={p.id} value={p.nombre}>
@@ -148,7 +148,7 @@ export const LandingArmadorModal: React.FC<LandingArmadorModalProps> = ({
               <select
                 value={seleccionAlmuerzoSegundo}
                 onChange={(e) => setSeleccionAlmuerzoSegundo(e.target.value)}
-                className="w-full p-2.5 rounded-xl bg-[#FAF7F4] border border-stone-300 text-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#D35400]"
+                className="w-full p-2.5 rounded-xl bg-canvas border border-stone-300 text-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               >
                 {segundosAlmuerzo.map((p) => (
                   <option key={p.id} value={p.nombre}>
@@ -170,7 +170,7 @@ export const LandingArmadorModal: React.FC<LandingArmadorModalProps> = ({
         <div className="flex items-center justify-between pt-3 border-t border-stone-200">
           <div>
             <span className="text-xs uppercase font-bold text-stone-400">Total</span>
-            <p className="text-xl font-extrabold text-[#D35400] tabular-nums">
+            <p className="text-xl font-extrabold text-primary tabular-nums">
               S/ {modalArmador.precio.toFixed(2)}
             </p>
           </div>
@@ -183,7 +183,7 @@ export const LandingArmadorModal: React.FC<LandingArmadorModalProps> = ({
             </button>
             <button
               onClick={onConfirmar}
-              className="px-5 py-2.5 rounded-xl bg-[#D35400] hover:bg-[#B84700] text-white text-xs font-bold shadow-md cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-primary hover:bg-accent text-white text-xs font-bold shadow-md cursor-pointer"
             >
               Elegir esta opción
             </button>

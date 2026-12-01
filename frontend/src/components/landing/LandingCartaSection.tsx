@@ -56,7 +56,7 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider">
               <Utensils className="w-3.5 h-3.5 text-amber-700" /> Carta en Vivo
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#3A2211] mt-2">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2">
               Nuestra Carta del Día
             </h2>
             <p className="text-stone-600 mt-1 text-sm sm:text-base">
@@ -73,7 +73,7 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
               placeholder="Buscar por nombre (ej. Lomo, Café)..."
-              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#FAF7F4] border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#D35400]"
+              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-canvas border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             />
             {busqueda && (
               <button
@@ -97,8 +97,8 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
                   onClick={() => setCategoriaSeleccionada(cat.id)}
                   className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5 ${
                     activo
-                      ? 'bg-[#3A2211] text-white shadow-xs'
-                      : 'bg-[#FAF7F4] hover:bg-stone-200 text-stone-700 border border-stone-200'
+                      ? 'bg-brand-dark text-white shadow-xs'
+                      : 'bg-canvas hover:bg-stone-200 text-stone-700 border border-stone-200'
                   }`}
                 >
                   {cat.icon && <span>{cat.icon}</span>}
@@ -120,15 +120,15 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
         {/* Grid de Platos */}
         {cargando && productos.length === 0 ? (
           <div className="py-20 text-center">
-            <RotateCcw className="w-8 h-8 animate-spin mx-auto text-[#D35400] mb-3" />
+            <RotateCcw className="w-8 h-8 animate-spin mx-auto text-primary mb-3" />
             <p className="text-sm font-semibold text-stone-600">
               Cargando carta en tiempo real desde el restaurante...
             </p>
           </div>
         ) : productosFiltrados.length === 0 ? (
-          <div className="py-16 text-center bg-[#FAF7F4] rounded-2xl border border-stone-200 p-8">
+          <div className="py-16 text-center bg-canvas rounded-2xl border border-stone-200 p-8">
             <AlertCircle className="w-10 h-10 text-stone-400 mx-auto mb-2" />
-            <p className="font-bold text-base text-[#3A2211]">
+            <p className="font-bold text-base text-brand-dark">
               {menuDia && !menuDia.definido
                 ? 'El menú del día aún no ha sido definido para hoy'
                 : 'No se encontraron platos'}
@@ -141,7 +141,7 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
             {busqueda && (
               <button
                 onClick={() => setBusqueda('')}
-                className="mt-4 px-4 py-2 rounded-xl bg-[#D35400] text-white text-xs font-bold cursor-pointer hover:bg-[#B84700]"
+                className="mt-4 px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold cursor-pointer hover:bg-accent"
               >
                 Limpiar búsqueda
               </button>
@@ -178,14 +178,14 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
                       )}
                     </div>
 
-                    <h4 className="font-bold text-stone-900 text-sm group-hover:text-[#D35400] transition-colors line-clamp-2">
+                    <h4 className="font-bold text-stone-900 text-sm group-hover:text-primary transition-colors line-clamp-2">
                       {item.nombre}
                     </h4>
                   </div>
 
                   <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
                     <span className="text-xs text-stone-400 font-medium">Precio</span>
-                    <span className="text-base font-extrabold text-[#D35400] tabular-nums">
+                    <span className="text-base font-extrabold text-primary tabular-nums">
                       {precio > 0 ? `S/ ${precio.toFixed(2)}` : 'Incluido en menú'}
                     </span>
                   </div>

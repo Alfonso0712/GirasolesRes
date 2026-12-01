@@ -3,10 +3,10 @@
 exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con el snapshot de caracterizaci?n previa al refactor 1`] = `
 <div>
   <div
-    class="min-h-screen bg-[#FAF7F4] text-[#26150A] font-sans selection:bg-[#D35400] selection:text-white"
+    class="min-h-screen bg-canvas text-ink font-sans selection:bg-primary selection:text-white"
   >
     <header
-      class="bg-[#3A2211] text-white shadow-lg border-b border-white/10 sticky top-0 z-40 backdrop-blur-md bg-[#3A2211]/95"
+      class="bg-brand-dark text-white shadow-lg border-b border-white/10 sticky top-0 z-40 backdrop-blur-md bg-brand-dark/95"
     >
       <div
         class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3 sm:p-4"
@@ -85,7 +85,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
           class="flex items-center gap-3"
         >
           <button
-            class="min-h-[42px] sm:min-h-[44px] px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-[#D35400] to-amber-600 hover:from-[#B84700] hover:to-amber-700 text-white font-bold text-xs sm:text-sm shadow-md flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-400 shrink-0"
+            class="min-h-[42px] sm:min-h-[44px] px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-primary to-amber-600 hover:from-accent hover:to-amber-700 text-white font-bold text-xs sm:text-sm shadow-md flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-400 shrink-0"
           >
             <svg
               aria-hidden="true"
@@ -153,7 +153,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
       </div>
     </header>
     <section
-      class="relative overflow-hidden bg-gradient-to-b from-[#3A2211] via-[#2E1A0C] to-[#26150A] text-white py-16 lg:py-24"
+      class="relative overflow-hidden bg-gradient-to-b from-brand-dark via-ink to-ink text-white py-16 lg:py-24"
       id="inicio"
     >
       <div
@@ -161,7 +161,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
         style="background-image: url("https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1600&q=80");"
       />
       <div
-        class="absolute inset-0 bg-gradient-to-r from-[#26150A] via-[#3A2211]/90 to-[#3A2211]/80 pointer-events-none"
+        class="absolute inset-0 bg-gradient-to-r from-ink via-brand-dark/90 to-brand-dark/80 pointer-events-none"
       />
       <div
         class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10"
@@ -200,7 +200,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
               El auténtico sabor peruano en 
               <br />
               <span
-                class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-[#D35400] font-serif italic"
+                class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-primary font-serif italic"
               >
                 Restaurante Girasoles.
               </span>
@@ -214,7 +214,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
               class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2"
             >
               <a
-                class="w-full sm:w-auto min-h-[50px] px-6 sm:px-7 py-3.5 rounded-xl bg-[#D35400] hover:bg-[#B84700] text-white font-bold text-sm sm:text-base shadow-xl flex items-center justify-center gap-3 transition-all cursor-pointer group text-center"
+                class="w-full sm:w-auto min-h-[50px] px-6 sm:px-7 py-3.5 rounded-xl bg-primary hover:bg-accent text-white font-bold text-sm sm:text-base shadow-xl flex items-center justify-center gap-3 transition-all cursor-pointer group text-center"
                 href="#carta"
               >
                 <svg
@@ -331,14 +331,14 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
             class="lg:col-span-5"
           >
             <div
-              class="bg-white text-[#26150A] rounded-3xl shadow-2xl border border-stone-200 overflow-hidden p-5 sm:p-6 space-y-4"
+              class="bg-white text-ink rounded-3xl shadow-2xl border border-stone-200 overflow-hidden p-5 sm:p-6 space-y-4"
             >
               <div
                 class="flex items-center justify-between border-b border-stone-200 pb-3"
               >
                 <div>
                   <span
-                    class="text-xs font-bold uppercase tracking-wider text-[#D35400] flex items-center gap-1.5"
+                    class="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5"
                   >
                     <svg
                       aria-hidden="true"
@@ -371,7 +371,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                     Atención en Salón y Para Llevar
                   </span>
                   <h2
-                    class="text-lg sm:text-xl font-extrabold text-[#3A2211]"
+                    class="text-lg sm:text-xl font-extrabold text-brand-dark"
                   >
                     Visítanos o Haz tu Pedido
                   </h2>
@@ -383,7 +383,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                 </span>
               </div>
               <div
-                class="bg-[#FAF7F4] p-3.5 rounded-2xl border border-stone-200 flex items-center gap-3.5 shadow-xs hover:border-amber-300 transition-colors"
+                class="bg-canvas p-3.5 rounded-2xl border border-stone-200 flex items-center gap-3.5 shadow-xs hover:border-amber-300 transition-colors"
               >
                 <div
                   class="w-11 h-11 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center shrink-0"
@@ -420,7 +420,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                     Horario de Atención
                   </span>
                   <h3
-                    class="font-bold text-[#3A2211] text-sm sm:text-base mt-0.5"
+                    class="font-bold text-brand-dark text-sm sm:text-base mt-0.5"
                   >
                     7:00 AM – 4:00 PM
                   </h3>
@@ -432,13 +432,13 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                 </div>
               </div>
               <div
-                class="bg-[#FAF7F4] p-3.5 rounded-2xl border border-stone-200 flex items-center justify-between gap-3 shadow-xs hover:border-amber-300 transition-colors"
+                class="bg-canvas p-3.5 rounded-2xl border border-stone-200 flex items-center justify-between gap-3 shadow-xs hover:border-amber-300 transition-colors"
               >
                 <div
                   class="flex items-center gap-3.5 min-w-0"
                 >
                   <div
-                    class="w-11 h-11 rounded-xl bg-orange-100 text-[#D35400] flex items-center justify-center shrink-0"
+                    class="w-11 h-11 rounded-xl bg-orange-100 text-primary flex items-center justify-center shrink-0"
                   >
                     <svg
                       aria-hidden="true"
@@ -467,12 +467,12 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                     class="min-w-0"
                   >
                     <span
-                      class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-orange-100 text-[#D35400]"
+                      class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-orange-100 text-primary"
                     >
                       Dirección
                     </span>
                     <h3
-                      class="font-bold text-[#3A2211] text-sm sm:text-base mt-0.5 truncate"
+                      class="font-bold text-brand-dark text-sm sm:text-base mt-0.5 truncate"
                     >
                       Jr. Mariscal Castilla N° 1023
                     </h3>
@@ -484,7 +484,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                   </div>
                 </div>
                 <a
-                  class="px-3 py-1.5 rounded-xl bg-white border border-stone-300 hover:border-amber-400 text-[#3A2211] hover:text-[#D35400] text-xs font-bold shrink-0 transition-colors cursor-pointer text-center"
+                  class="px-3 py-1.5 rounded-xl bg-white border border-stone-300 hover:border-amber-400 text-brand-dark hover:text-primary text-xs font-bold shrink-0 transition-colors cursor-pointer text-center"
                   href="https://www.google.com/maps/search/?api=1&query=Jr.+Mariscal+Castilla+N%C2%B0+1023"
                   rel="noopener noreferrer"
                   target="_blank"
@@ -493,7 +493,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                 </a>
               </div>
               <div
-                class="bg-[#FAF7F4] p-3.5 rounded-2xl border border-stone-200 flex items-center justify-between gap-3 shadow-xs hover:border-amber-300 transition-colors"
+                class="bg-canvas p-3.5 rounded-2xl border border-stone-200 flex items-center justify-between gap-3 shadow-xs hover:border-amber-300 transition-colors"
               >
                 <div
                   class="flex items-center gap-3.5 min-w-0"
@@ -528,7 +528,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                       Teléfono & Consultas
                     </span>
                     <h3
-                      class="font-bold text-[#3A2211] text-sm sm:text-base mt-0.5 tabular-nums"
+                      class="font-bold text-brand-dark text-sm sm:text-base mt-0.5 tabular-nums"
                     >
                       934 127 923
                     </h3>
@@ -557,7 +557,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
       </div>
     </section>
     <section
-      class="py-16 lg:py-24 bg-[#FAF7F4]"
+      class="py-16 lg:py-24 bg-canvas"
       id="menus-del-dia"
     >
       <div
@@ -567,7 +567,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
           class="text-center max-w-3xl mx-auto mb-10"
         >
           <span
-            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-[#D35400] text-xs font-bold uppercase tracking-wider"
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-primary text-xs font-bold uppercase tracking-wider"
           >
             <svg
               aria-hidden="true"
@@ -602,7 +602,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
              Oferta del Día
           </span>
           <h2
-            class="text-3xl sm:text-4xl font-extrabold text-[#3A2211] mt-3"
+            class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-3"
           >
             Menús Completos del Día
           </h2>
@@ -649,7 +649,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                 Fecha Operativa:
               </span>
               <p
-                class="text-sm font-bold text-[#3A2211]"
+                class="text-sm font-bold text-brand-dark"
               >
                 Hoy, jueves, 29 de octubre de 2026
               </p>
@@ -737,7 +737,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                   </div>
                   <div>
                     <h3
-                      class="text-lg font-bold text-[#3A2211]"
+                      class="text-lg font-bold text-brand-dark"
                     >
                       Desayuno completo
                     </h3>
@@ -755,7 +755,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                 </span>
               </div>
               <div
-                class="mt-5 p-4 rounded-xl bg-[#FAF7F4] border border-stone-200 flex items-baseline justify-between"
+                class="mt-5 p-4 rounded-xl bg-canvas border border-stone-200 flex items-baseline justify-between"
               >
                 <span
                   class="text-xs font-bold uppercase tracking-wider text-stone-500"
@@ -763,7 +763,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                   Precio
                 </span>
                 <span
-                  class="text-3xl font-extrabold text-[#D35400] tabular-nums"
+                  class="text-3xl font-extrabold text-primary tabular-nums"
                 >
                   S/ 7.00
                 </span>
@@ -801,29 +801,29 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                 class="mt-5 space-y-2.5 text-sm"
               >
                 <div
-                  class="p-3 rounded-xl bg-[#FAF7F4] border border-[#E8E2DC]"
+                  class="p-3 rounded-xl bg-canvas border border-line"
                 >
                   <p
-                    class="font-bold text-xs uppercase text-[#D35400]"
+                    class="font-bold text-xs uppercase text-primary"
                   >
                     1. Bebida de Desayuno
                   </p>
                   <p
-                    class="text-xs text-[#5C4A3E] mt-0.5"
+                    class="text-xs text-ink-muted mt-0.5"
                   >
                     Café pasado, Jugo de papaya, Quinua carretillera o Quaker con leche.
                   </p>
                 </div>
                 <div
-                  class="p-3 rounded-xl bg-[#FAF7F4] border border-[#E8E2DC]"
+                  class="p-3 rounded-xl bg-canvas border border-line"
                 >
                   <p
-                    class="font-bold text-xs uppercase text-[#D35400]"
+                    class="font-bold text-xs uppercase text-primary"
                   >
                     2. Sánguche o Plato
                   </p>
                   <p
-                    class="text-xs text-[#5C4A3E] mt-0.5"
+                    class="text-xs text-ink-muted mt-0.5"
                   >
                     Pan con chicharrón, Pan con pollo deshilachado, Pan con palta o queso fresco.
                   </p>
@@ -831,7 +831,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
               </div>
             </div>
             <button
-              class="mt-6 w-full py-3 rounded-xl bg-[#FFF6ED] hover:bg-[#D35400] hover:text-white text-[#D35400] border border-[#D35400]/40 font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+              class="mt-6 w-full py-3 rounded-xl bg-chip-accent-bg hover:bg-primary hover:text-white text-primary border border-primary/40 font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <svg
                 aria-hidden="true"
@@ -865,10 +865,10 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
             </button>
           </div>
           <div
-            class="bg-white rounded-2xl border-2 border-[#D35400] shadow-lg hover:shadow-xl transition-all p-6 flex flex-col justify-between relative"
+            class="bg-white rounded-2xl border-2 border-primary shadow-lg hover:shadow-xl transition-all p-6 flex flex-col justify-between relative"
           >
             <div
-              class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#D35400] text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md"
+              class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md"
             >
               El Favorito del Salón
             </div>
@@ -880,7 +880,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                   class="flex items-center gap-3"
                 >
                   <div
-                    class="w-11 h-11 rounded-xl bg-orange-100 text-[#D35400] flex items-center justify-center"
+                    class="w-11 h-11 rounded-xl bg-orange-100 text-primary flex items-center justify-center"
                   >
                     <svg
                       aria-hidden="true"
@@ -908,7 +908,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                   </div>
                   <div>
                     <h3
-                      class="text-lg font-bold text-[#3A2211]"
+                      class="text-lg font-bold text-brand-dark"
                     >
                       Almuerzo completo
                     </h3>
@@ -926,7 +926,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                 </span>
               </div>
               <div
-                class="mt-5 p-4 rounded-xl bg-[#FFF6ED] border border-[#FDBA74] flex items-baseline justify-between"
+                class="mt-5 p-4 rounded-xl bg-chip-accent-bg border border-[#FDBA74] flex items-baseline justify-between"
               >
                 <span
                   class="text-xs font-bold uppercase tracking-wider text-[#6B5E55]"
@@ -934,7 +934,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                   Precio
                 </span>
                 <span
-                  class="text-3xl font-extrabold text-[#D35400] tabular-nums"
+                  class="text-3xl font-extrabold text-primary tabular-nums"
                 >
                   S/ 8.00
                 </span>
@@ -972,29 +972,29 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                 class="mt-5 space-y-2.5 text-sm"
               >
                 <div
-                  class="p-3 rounded-xl bg-[#FAF7F4] border border-[#E8E2DC]"
+                  class="p-3 rounded-xl bg-canvas border border-line"
                 >
                   <p
-                    class="font-bold text-xs uppercase text-[#D35400]"
+                    class="font-bold text-xs uppercase text-primary"
                   >
                     1. Sopa o Entrada del Día
                   </p>
                   <p
-                    class="text-xs text-[#5C4A3E] mt-0.5"
+                    class="text-xs text-ink-muted mt-0.5"
                   >
                     Sopa criolla, Sopa a la minuta, Papa a la huancaína u Ocopa arequipeña.
                   </p>
                 </div>
                 <div
-                  class="p-3 rounded-xl bg-[#FAF7F4] border border-[#E8E2DC]"
+                  class="p-3 rounded-xl bg-canvas border border-line"
                 >
                   <p
-                    class="font-bold text-xs uppercase text-[#D35400]"
+                    class="font-bold text-xs uppercase text-primary"
                   >
                     2. Plato de Fondo (Segundo)
                   </p>
                   <p
-                    class="text-xs text-[#5C4A3E] mt-0.5"
+                    class="text-xs text-ink-muted mt-0.5"
                   >
                     Bistec a lo pobre, Arroz chaufa de pollo, Seco de pollo con frejoles o Lomo saltado.
                   </p>
@@ -1002,7 +1002,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
               </div>
             </div>
             <button
-              class="mt-6 w-full py-3 rounded-xl bg-[#D35400] hover:bg-[#B84700] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+              class="mt-6 w-full py-3 rounded-xl bg-primary hover:bg-accent text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <svg
                 aria-hidden="true"
@@ -1068,7 +1068,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                   </div>
                   <div>
                     <h3
-                      class="text-lg font-bold text-[#3A2211]"
+                      class="text-lg font-bold text-brand-dark"
                     >
                       Solo segundo
                     </h3>
@@ -1086,7 +1086,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                 </span>
               </div>
               <div
-                class="mt-5 p-4 rounded-xl bg-[#FAF7F4] border border-stone-200 flex items-baseline justify-between"
+                class="mt-5 p-4 rounded-xl bg-canvas border border-stone-200 flex items-baseline justify-between"
               >
                 <span
                   class="text-xs font-bold uppercase tracking-wider text-stone-500"
@@ -1094,7 +1094,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                   Precio
                 </span>
                 <span
-                  class="text-3xl font-extrabold text-[#D35400] tabular-nums"
+                  class="text-3xl font-extrabold text-primary tabular-nums"
                 >
                   S/ 7.00
                 </span>
@@ -1132,15 +1132,15 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                 class="mt-5 space-y-2.5 text-sm"
               >
                 <div
-                  class="p-3 rounded-xl bg-[#FAF7F4] border border-[#E8E2DC]"
+                  class="p-3 rounded-xl bg-canvas border border-line"
                 >
                   <p
-                    class="font-bold text-xs uppercase text-[#D35400]"
+                    class="font-bold text-xs uppercase text-primary"
                   >
                     1. Plato de Fondo del Día
                   </p>
                   <p
-                    class="text-xs text-[#5C4A3E] mt-0.5"
+                    class="text-xs text-ink-muted mt-0.5"
                   >
                     Elige directamente cualquiera de nuestros segundos criollos preparados hoy en cocina.
                   </p>
@@ -1148,7 +1148,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
               </div>
             </div>
             <button
-              class="mt-6 w-full py-3 rounded-xl bg-[#FFF6ED] hover:bg-[#D35400] hover:text-white text-[#D35400] border border-[#D35400]/40 font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+              class="mt-6 w-full py-3 rounded-xl bg-chip-accent-bg hover:bg-primary hover:text-white text-primary border border-primary/40 font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <svg
                 aria-hidden="true"
@@ -1224,7 +1224,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                Carta en Vivo
             </span>
             <h2
-              class="text-3xl sm:text-4xl font-extrabold text-[#3A2211] mt-2"
+              class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2"
             >
               Nuestra Carta del Día
             </h2>
@@ -1260,7 +1260,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
               />
             </svg>
             <input
-              class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#FAF7F4] border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#D35400]"
+              class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-canvas border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               placeholder="Buscar por nombre (ej. Lomo, Café)..."
               type="text"
               value=""
@@ -1274,14 +1274,14 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
             class="flex flex-wrap gap-2"
           >
             <button
-              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5 bg-[#3A2211] text-white shadow-xs"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5 bg-brand-dark text-white shadow-xs"
             >
               <span>
                 Todos los platos
               </span>
             </button>
             <button
-              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5 bg-[#FAF7F4] hover:bg-stone-200 text-stone-700 border border-stone-200"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5 bg-canvas hover:bg-stone-200 text-stone-700 border border-stone-200"
             >
               <span>
                 ☕
@@ -1291,7 +1291,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
               </span>
             </button>
             <button
-              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5 bg-[#FAF7F4] hover:bg-stone-200 text-stone-700 border border-stone-200"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5 bg-canvas hover:bg-stone-200 text-stone-700 border border-stone-200"
             >
               <span>
                 🍲
@@ -1301,7 +1301,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
               </span>
             </button>
             <button
-              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5 bg-[#FAF7F4] hover:bg-stone-200 text-stone-700 border border-stone-200"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5 bg-canvas hover:bg-stone-200 text-stone-700 border border-stone-200"
             >
               <span>
                 🥩
@@ -1311,7 +1311,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
               </span>
             </button>
             <button
-              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5 bg-[#FAF7F4] hover:bg-stone-200 text-stone-700 border border-stone-200"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5 bg-canvas hover:bg-stone-200 text-stone-700 border border-stone-200"
             >
               <span>
                 🍛
@@ -1321,7 +1321,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
               </span>
             </button>
             <button
-              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5 bg-[#FAF7F4] hover:bg-stone-200 text-stone-700 border border-stone-200"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5 bg-canvas hover:bg-stone-200 text-stone-700 border border-stone-200"
             >
               <span>
                 🍹
@@ -1362,7 +1362,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                 </span>
               </div>
               <h4
-                class="font-bold text-stone-900 text-sm group-hover:text-[#D35400] transition-colors line-clamp-2"
+                class="font-bold text-stone-900 text-sm group-hover:text-primary transition-colors line-clamp-2"
               >
                 Ceviche Mixto Especial Criollo
               </h4>
@@ -1376,7 +1376,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                 Precio
               </span>
               <span
-                class="text-base font-extrabold text-[#D35400] tabular-nums"
+                class="text-base font-extrabold text-primary tabular-nums"
               >
                 S/ 30.00
               </span>
@@ -1404,7 +1404,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                 </span>
               </div>
               <h4
-                class="font-bold text-stone-900 text-sm group-hover:text-[#D35400] transition-colors line-clamp-2"
+                class="font-bold text-stone-900 text-sm group-hover:text-primary transition-colors line-clamp-2"
               >
                 Café pasado tradicional
               </h4>
@@ -1418,7 +1418,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                 Precio
               </span>
               <span
-                class="text-base font-extrabold text-[#D35400] tabular-nums"
+                class="text-base font-extrabold text-primary tabular-nums"
               >
                 S/ 4.00
               </span>
@@ -1428,7 +1428,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
       </div>
     </section>
     <section
-      class="py-16 lg:py-24 bg-[#FAF7F4] border-b border-stone-200"
+      class="py-16 lg:py-24 bg-canvas border-b border-stone-200"
       id="nosotros"
     >
       <div
@@ -1445,7 +1445,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
             >
               <svg
                 aria-hidden="true"
-                class="lucide lucide-heart w-3.5 h-3.5 text-[#D35400]"
+                class="lucide lucide-heart w-3.5 h-3.5 text-primary"
                 fill="none"
                 height="24"
                 stroke="currentColor"
@@ -1463,7 +1463,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                Nuestra Historia
             </span>
             <h2
-              class="text-3xl sm:text-4xl font-extrabold text-[#3A2211] leading-tight"
+              class="text-3xl sm:text-4xl font-extrabold text-brand-dark leading-tight"
             >
               Pasión por la comida casera y la tradición culinaria peruana.
             </h2>
@@ -1503,7 +1503,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                   />
                 </svg>
                 <h4
-                  class="font-bold text-[#3A2211] text-sm"
+                  class="font-bold text-brand-dark text-sm"
                 >
                   Higiene y Frescura
                 </h4>
@@ -1539,7 +1539,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                   />
                 </svg>
                 <h4
-                  class="font-bold text-[#3A2211] text-sm"
+                  class="font-bold text-brand-dark text-sm"
                 >
                   Atención Rápida
                 </h4>
@@ -1563,7 +1563,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
                 src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80"
               />
               <div
-                class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#26150A]/90 via-[#26150A]/40 to-transparent p-6 text-white"
+                class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent p-6 text-white"
               >
                 <p
                   class="font-bold text-lg"
@@ -1592,11 +1592,11 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
           class="text-center max-w-3xl mx-auto mb-12"
         >
           <span
-            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 text-[#3A2211] text-xs font-bold uppercase tracking-wider"
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 text-brand-dark text-xs font-bold uppercase tracking-wider"
           >
             <svg
               aria-hidden="true"
-              class="lucide lucide-credit-card w-3.5 h-3.5 text-[#D35400]"
+              class="lucide lucide-credit-card w-3.5 h-3.5 text-primary"
               fill="none"
               height="24"
               stroke="currentColor"
@@ -1627,7 +1627,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
              Facilidades para el Cliente
           </span>
           <h2
-            class="text-3xl sm:text-4xl font-extrabold text-[#3A2211] mt-3"
+            class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-3"
           >
             Comodidad, Rapidez y Pagos Simples
           </h2>
@@ -1641,7 +1641,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
           class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto"
         >
           <div
-            class="p-6 rounded-2xl bg-[#FAF7F4] border border-stone-200"
+            class="p-6 rounded-2xl bg-canvas border border-stone-200"
           >
             <div
               class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4"
@@ -1673,7 +1673,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
               </svg>
             </div>
             <h3
-              class="text-lg font-bold text-[#3A2211] mb-2"
+              class="text-lg font-bold text-brand-dark mb-2"
             >
               Yape, Plin & Efectivo
             </h3>
@@ -1684,7 +1684,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
             </p>
           </div>
           <div
-            class="p-6 rounded-2xl bg-[#FAF7F4] border border-stone-200"
+            class="p-6 rounded-2xl bg-canvas border border-stone-200"
           >
             <div
               class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4"
@@ -1714,7 +1714,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
               </svg>
             </div>
             <h3
-              class="text-lg font-bold text-[#3A2211] mb-2"
+              class="text-lg font-bold text-brand-dark mb-2"
             >
               Para Llevar y Salón
             </h3>
@@ -1728,7 +1728,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
       </div>
     </section>
     <section
-      class="py-16 lg:py-20 bg-[#3A2211] text-white"
+      class="py-16 lg:py-20 bg-brand-dark text-white"
       id="contacto"
     >
       <div
@@ -1858,7 +1858,7 @@ exports[`LandingPage - Vista de Bienvenida y Carta Pública > debe coincidir con
       </div>
     </section>
     <footer
-      class="bg-[#26150A] text-stone-400 text-xs py-8 border-t border-white/10"
+      class="bg-ink text-stone-400 text-xs py-8 border-t border-white/10"
     >
       <div
         class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4"

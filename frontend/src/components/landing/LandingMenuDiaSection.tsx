@@ -25,13 +25,13 @@ export const LandingMenuDiaSection: React.FC<LandingMenuDiaSectionProps> = ({
   onAbrirArmador,
 }) => {
   return (
-    <section id="menus-del-dia" className="py-16 lg:py-24 bg-[#FAF7F4]">
+    <section id="menus-del-dia" className="py-16 lg:py-24 bg-canvas">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-[#D35400] text-xs font-bold uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-primary text-xs font-bold uppercase tracking-wider">
             <Calendar className="w-3.5 h-3.5" /> Oferta del Día
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#3A2211] mt-3">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-3">
             Menús Completos del Día
           </h2>
           <p className="text-stone-600 mt-2 text-sm sm:text-base">
@@ -48,7 +48,7 @@ export const LandingMenuDiaSection: React.FC<LandingMenuDiaSectionProps> = ({
             </div>
             <div>
               <span className="text-xs font-bold uppercase text-stone-500">Fecha Operativa:</span>
-              <p className="text-sm font-bold text-[#3A2211]">
+              <p className="text-sm font-bold text-brand-dark">
                 {menuDia?.fecha
                   ? `Hoy, ${new Date(menuDia.fecha + 'T12:00:00').toLocaleDateString('es-PE', {
                       weekday: 'long',
@@ -86,7 +86,7 @@ export const LandingMenuDiaSection: React.FC<LandingMenuDiaSectionProps> = ({
                     <Coffee className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-[#3A2211]">Desayuno completo</h3>
+                    <h3 className="text-lg font-bold text-brand-dark">Desayuno completo</h3>
                     <p className="text-xs text-stone-500">Nutritivo y tradicional</p>
                   </div>
                 </div>
@@ -95,11 +95,11 @@ export const LandingMenuDiaSection: React.FC<LandingMenuDiaSectionProps> = ({
                 </span>
               </div>
 
-              <div className="mt-5 p-4 rounded-xl bg-[#FAF7F4] border border-stone-200 flex items-baseline justify-between">
+              <div className="mt-5 p-4 rounded-xl bg-canvas border border-stone-200 flex items-baseline justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-stone-500">
                   Precio
                 </span>
-                <span className="text-3xl font-extrabold text-[#D35400] tabular-nums">S/ 7.00</span>
+                <span className="text-3xl font-extrabold text-primary tabular-nums">S/ 7.00</span>
               </div>
 
               <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 w-full">
@@ -108,15 +108,15 @@ export const LandingMenuDiaSection: React.FC<LandingMenuDiaSectionProps> = ({
               </div>
 
               <div className="mt-5 space-y-2.5 text-sm">
-                <div className="p-3 rounded-xl bg-[#FAF7F4] border border-[#E8E2DC]">
-                  <p className="font-bold text-xs uppercase text-[#D35400]">1. Bebida de Desayuno</p>
-                  <p className="text-xs text-[#5C4A3E] mt-0.5">
+                <div className="p-3 rounded-xl bg-canvas border border-line">
+                  <p className="font-bold text-xs uppercase text-primary">1. Bebida de Desayuno</p>
+                  <p className="text-xs text-ink-muted mt-0.5">
                     Café pasado, Jugo de papaya, Quinua carretillera o Quaker con leche.
                   </p>
                 </div>
-                <div className="p-3 rounded-xl bg-[#FAF7F4] border border-[#E8E2DC]">
-                  <p className="font-bold text-xs uppercase text-[#D35400]">2. Sánguche o Plato</p>
-                  <p className="text-xs text-[#5C4A3E] mt-0.5">
+                <div className="p-3 rounded-xl bg-canvas border border-line">
+                  <p className="font-bold text-xs uppercase text-primary">2. Sánguche o Plato</p>
+                  <p className="text-xs text-ink-muted mt-0.5">
                     Pan con chicharrón, Pan con pollo deshilachado, Pan con palta o queso fresco.
                   </p>
                 </div>
@@ -125,25 +125,25 @@ export const LandingMenuDiaSection: React.FC<LandingMenuDiaSectionProps> = ({
 
             <button
               onClick={() => onAbrirArmador('desayuno')}
-              className="mt-6 w-full py-3 rounded-xl bg-[#FFF6ED] hover:bg-[#D35400] hover:text-white text-[#D35400] border border-[#D35400]/40 font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="mt-6 w-full py-3 rounded-xl bg-chip-accent-bg hover:bg-primary hover:text-white text-primary border border-primary/40 font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Sparkles className="w-4 h-4" /> Probar combinaciones
             </button>
           </div>
 
           {/* 2. Almuerzo Completo Criollo */}
-          <div className="bg-white rounded-2xl border-2 border-[#D35400] shadow-lg hover:shadow-xl transition-all p-6 flex flex-col justify-between relative">
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#D35400] text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md">
+          <div className="bg-white rounded-2xl border-2 border-primary shadow-lg hover:shadow-xl transition-all p-6 flex flex-col justify-between relative">
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md">
               El Favorito del Salón
             </div>
             <div>
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-orange-100 text-[#D35400] flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-xl bg-orange-100 text-primary flex items-center justify-center">
                     <Utensils className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-[#3A2211]">Almuerzo completo</h3>
+                    <h3 className="text-lg font-bold text-brand-dark">Almuerzo completo</h3>
                     <p className="text-xs text-stone-500">Menú criollo completo</p>
                   </div>
                 </div>
@@ -152,11 +152,11 @@ export const LandingMenuDiaSection: React.FC<LandingMenuDiaSectionProps> = ({
                 </span>
               </div>
 
-              <div className="mt-5 p-4 rounded-xl bg-[#FFF6ED] border border-[#FDBA74] flex items-baseline justify-between">
+              <div className="mt-5 p-4 rounded-xl bg-chip-accent-bg border border-[#FDBA74] flex items-baseline justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#6B5E55]">
                   Precio
                 </span>
-                <span className="text-3xl font-extrabold text-[#D35400] tabular-nums">S/ 8.00</span>
+                <span className="text-3xl font-extrabold text-primary tabular-nums">S/ 8.00</span>
               </div>
 
               <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 w-full">
@@ -165,19 +165,19 @@ export const LandingMenuDiaSection: React.FC<LandingMenuDiaSectionProps> = ({
               </div>
 
               <div className="mt-5 space-y-2.5 text-sm">
-                <div className="p-3 rounded-xl bg-[#FAF7F4] border border-[#E8E2DC]">
-                  <p className="font-bold text-xs uppercase text-[#D35400]">
+                <div className="p-3 rounded-xl bg-canvas border border-line">
+                  <p className="font-bold text-xs uppercase text-primary">
                     1. Sopa o Entrada del Día
                   </p>
-                  <p className="text-xs text-[#5C4A3E] mt-0.5">
+                  <p className="text-xs text-ink-muted mt-0.5">
                     Sopa criolla, Sopa a la minuta, Papa a la huancaína u Ocopa arequipeña.
                   </p>
                 </div>
-                <div className="p-3 rounded-xl bg-[#FAF7F4] border border-[#E8E2DC]">
-                  <p className="font-bold text-xs uppercase text-[#D35400]">
+                <div className="p-3 rounded-xl bg-canvas border border-line">
+                  <p className="font-bold text-xs uppercase text-primary">
                     2. Plato de Fondo (Segundo)
                   </p>
-                  <p className="text-xs text-[#5C4A3E] mt-0.5">
+                  <p className="text-xs text-ink-muted mt-0.5">
                     Bistec a lo pobre, Arroz chaufa de pollo, Seco de pollo con frejoles o Lomo saltado.
                   </p>
                 </div>
@@ -186,7 +186,7 @@ export const LandingMenuDiaSection: React.FC<LandingMenuDiaSectionProps> = ({
 
             <button
               onClick={() => onAbrirArmador('almuerzo')}
-              className="mt-6 w-full py-3 rounded-xl bg-[#D35400] hover:bg-[#B84700] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="mt-6 w-full py-3 rounded-xl bg-primary hover:bg-accent text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Sparkles className="w-4 h-4" /> Probar combinaciones
             </button>
@@ -201,7 +201,7 @@ export const LandingMenuDiaSection: React.FC<LandingMenuDiaSectionProps> = ({
                     <Flame className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-[#3A2211]">Solo segundo</h3>
+                    <h3 className="text-lg font-bold text-brand-dark">Solo segundo</h3>
                     <p className="text-xs text-stone-500">Práctico y contundente</p>
                   </div>
                 </div>
@@ -210,11 +210,11 @@ export const LandingMenuDiaSection: React.FC<LandingMenuDiaSectionProps> = ({
                 </span>
               </div>
 
-              <div className="mt-5 p-4 rounded-xl bg-[#FAF7F4] border border-stone-200 flex items-baseline justify-between">
+              <div className="mt-5 p-4 rounded-xl bg-canvas border border-stone-200 flex items-baseline justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-stone-500">
                   Precio
                 </span>
-                <span className="text-3xl font-extrabold text-[#D35400] tabular-nums">S/ 7.00</span>
+                <span className="text-3xl font-extrabold text-primary tabular-nums">S/ 7.00</span>
               </div>
 
               <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 w-full">
@@ -223,11 +223,11 @@ export const LandingMenuDiaSection: React.FC<LandingMenuDiaSectionProps> = ({
               </div>
 
               <div className="mt-5 space-y-2.5 text-sm">
-                <div className="p-3 rounded-xl bg-[#FAF7F4] border border-[#E8E2DC]">
-                  <p className="font-bold text-xs uppercase text-[#D35400]">
+                <div className="p-3 rounded-xl bg-canvas border border-line">
+                  <p className="font-bold text-xs uppercase text-primary">
                     1. Plato de Fondo del Día
                   </p>
-                  <p className="text-xs text-[#5C4A3E] mt-0.5">
+                  <p className="text-xs text-ink-muted mt-0.5">
                     Elige directamente cualquiera de nuestros segundos criollos preparados hoy en cocina.
                   </p>
                 </div>
@@ -236,7 +236,7 @@ export const LandingMenuDiaSection: React.FC<LandingMenuDiaSectionProps> = ({
 
             <button
               onClick={() => onAbrirArmador('segundo')}
-              className="mt-6 w-full py-3 rounded-xl bg-[#FFF6ED] hover:bg-[#D35400] hover:text-white text-[#D35400] border border-[#D35400]/40 font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="mt-6 w-full py-3 rounded-xl bg-chip-accent-bg hover:bg-primary hover:text-white text-primary border border-primary/40 font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Sparkles className="w-4 h-4" /> Probar combinaciones
             </button>

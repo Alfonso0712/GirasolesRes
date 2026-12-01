@@ -3,7 +3,7 @@ import { MapPin, Clock, Phone } from 'lucide-react';
 
 export const LandingContactoSection: React.FC = () => {
   return (
-    <section id="contacto" className="py-16 lg:py-20 bg-[#3A2211] text-white">
+    <section id="contacto" className="py-16 lg:py-20 bg-brand-dark text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
           <div className="space-y-3">

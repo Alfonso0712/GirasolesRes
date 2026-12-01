@@ -202,7 +202,7 @@ export function LandingPage({ onGoToLogin }: LandingPageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7F4] text-[#26150A] font-sans selection:bg-[#D35400] selection:text-white">
+    <div className="min-h-screen bg-canvas text-ink font-sans selection:bg-primary selection:text-white">
       {/* ==================== ENCABEZADO Y NAVEGACIÓN ==================== */}
       <LandingHeader
         onGoToLogin={onGoToLogin}

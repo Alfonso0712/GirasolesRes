@@ -15,7 +15,7 @@ export const LandingHeader: React.FC<LandingHeaderProps> = ({
   setMobileMenuAbierto,
 }) => {
   return (
-    <header className="bg-[#3A2211] text-white shadow-lg border-b border-white/10 sticky top-0 z-40 backdrop-blur-md bg-[#3A2211]/95">
+    <header className="bg-brand-dark text-white shadow-lg border-b border-white/10 sticky top-0 z-40 backdrop-blur-md bg-brand-dark/95">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3 sm:p-4">
         {/* Logo Oficial del Sistema */}
         <a href="#inicio" className="flex items-center gap-3.5 group focus:outline-none">
@@ -68,7 +68,7 @@ export const LandingHeader: React.FC<LandingHeaderProps> = ({
         <div className="flex items-center gap-3">
           <button
             onClick={onGoToLogin}
-            className="min-h-[42px] sm:min-h-[44px] px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-[#D35400] to-amber-600 hover:from-[#B84700] hover:to-amber-700 text-white font-bold text-xs sm:text-sm shadow-md flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-400 shrink-0"
+            className="min-h-[42px] sm:min-h-[44px] px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-primary to-amber-600 hover:from-accent hover:to-amber-700 text-white font-bold text-xs sm:text-sm shadow-md flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-400 shrink-0"
           >
             <LogIn className="w-4 h-4 shrink-0" />
             <span className="hidden sm:inline">Iniciar Sesión</span>
@@ -88,7 +88,7 @@ export const LandingHeader: React.FC<LandingHeaderProps> = ({
 
       {/* Menú móvil desplegable */}
       {mobileMenuAbierto && (
-        <div className="lg:hidden bg-[#2E1A0C] border-t border-white/10 px-4 pt-3 pb-5 space-y-2">
+        <div className="lg:hidden bg-ink border-t border-white/10 px-4 pt-3 pb-5 space-y-2">
           <a
             href="#inicio"
             onClick={() => setMobileMenuAbierto(false)}
@@ -138,7 +138,7 @@ export const LandingHeader: React.FC<LandingHeaderProps> = ({
                 setMobileMenuAbierto(false);
                 onGoToLogin();
               }}
-              className="w-full py-3 rounded-xl bg-[#D35400] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer"
+              className="w-full py-3 rounded-xl bg-primary text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer"
             >
               <LogIn className="w-4 h-4" /> Iniciar Sesión
             </button>
