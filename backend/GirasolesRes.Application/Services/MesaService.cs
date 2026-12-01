@@ -32,6 +32,11 @@ public class MesaService : IMesaService
             // RN-40 / RN-45: Mozo y Cajero solo ven mesas activas
             var puedeVerInactivas = rolUsuario.Equals("Administrador", StringComparison.OrdinalIgnoreCase) && incluirInactivas;
 
+            // RV-154 / RN-125: El servidor envía totalConsumo únicamente a Administrador y Cajero
+            var puedeVerTotalConsumo =
+                rolUsuario.Equals("Administrador", StringComparison.OrdinalIgnoreCase) ||
+                rolUsuario.Equals("Cajero", StringComparison.OrdinalIgnoreCase);
+
             EstadoOcupacionMesa? filtroOcupacion = null;
             if (!string.IsNullOrWhiteSpace(estado))
             {
@@ -68,7 +73,7 @@ public class MesaService : IMesaService
                             m.Mes_Ocupacion.ToString(),
                             m.Mes_Activa,
                             info.OcupadaDesde,
-                            info.TotalConsumo,
+                            puedeVerTotalConsumo ? info.TotalConsumo : null,
                             info.MozoId,
                             string.IsNullOrWhiteSpace(info.MozoNombre) ? null : info.MozoNombre,
                             m.Mes_Zona

@@ -224,7 +224,7 @@ public class MesaServiceUnitTests
             });
 
         // ACT
-        var resultado = await _service.ListarMesasAsync(null, false, "Mozo");
+        var resultado = await _service.ListarMesasAsync(null, false, "Administrador");
 
         // ASSERT
         Assert.True(resultado.IsSuccess);
@@ -257,6 +257,50 @@ public class MesaServiceUnitTests
         _mesaRepoMock.Verify(
             r => r.ObtenerResumenOcupacionActivaAsync(It.IsAny<IReadOnlyCollection<Guid>>(), It.IsAny<CancellationToken>()),
             Times.Once);
+    }
+
+    [Theory]
+    [InlineData("Administrador", true)]
+    [InlineData("Cajero", true)]
+    [InlineData("Mozo", false)]
+    [InlineData("Cocinero", false)]
+    public async Task ListarMesasAsync_RV154_TotalConsumoSoloParaAdminYCajero_D2(string rolUsuario, bool esperaTotalConsumo)
+    {
+        // ARRANGE
+        var mesaOcupada = new Mesa("Mesa 5");
+        mesaOcupada.CambiarOcupacion(EstadoOcupacionMesa.Ocupada);
+        var ocupadaDesde = new DateTime(2026, 11, 30, 18, 0, 0, DateTimeKind.Utc);
+        var mozoId = Guid.NewGuid();
+
+        _mesaRepoMock.Setup(r => r.ListarMesasAsync(null, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new List<Mesa> { mesaOcupada });
+
+        _mesaRepoMock.Setup(r => r.ObtenerResumenOcupacionActivaAsync(
+                It.IsAny<IReadOnlyCollection<Guid>>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Dictionary<Guid, MesaOcupacionResumenDto>
+            {
+                [mesaOcupada.Id_Mesa] = new MesaOcupacionResumenDto(mesaOcupada.Id_Mesa, ocupadaDesde, 92.50m, mozoId, "Mario Mozo")
+            });
+
+        // ACT
+        var resultado = await _service.ListarMesasAsync(null, false, rolUsuario);
+
+        // ASSERT
+        Assert.True(resultado.IsSuccess);
+        var dto = Assert.Single(resultado.Data!);
+        Assert.Equal(ocupadaDesde, dto.OcupadaDesde);
+        Assert.Equal(mozoId, dto.MozoId);
+        Assert.Equal("Mario Mozo", dto.MozoNombre);
+
+        if (esperaTotalConsumo)
+        {
+            Assert.Equal(92.50m, dto.TotalConsumo);
+        }
+        else
+        {
+            Assert.Null(dto.TotalConsumo);
+        }
     }
 
     [Fact]
