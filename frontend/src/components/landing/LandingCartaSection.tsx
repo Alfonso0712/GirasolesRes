@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo, useRef, useState, useEffect, useCallback } from 'react';
 import {
   Utensils,
   Search,
@@ -10,6 +10,7 @@ import {
 import type { ProductoCartaPublica } from '../../services/landingService';
 import type { MenuDiaResponse } from '../../types/menuDia';
 import { formatCategoriaLabel } from '../../utils/formatCategory';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 export const CATEGORIAS_FILTRO = [
   { id: 'Todas', label: 'Todos los platos', icon: null },
@@ -34,6 +35,17 @@ export interface LandingCartaSectionProps {
   onCargarDatos: () => void;
 }
 
+function resolverCategoriaIdItem(item: ProductoCartaPublica): string {
+  const cat = (item.categoria || '').trim().toLowerCase();
+  const rol = (item.rol || '').trim().toLowerCase();
+  if (cat === 'desayuno' || rol.includes('desayuno')) return 'Desayuno';
+  if (cat === 'almuerzo' || rol === 'entrada' || rol === 'segundo' || rol === 'sopa') return 'Almuerzo';
+  if (cat === 'platosextras' || cat === 'platos extras') return 'PlatosExtras';
+  if (cat === 'combinados') return 'Combinados';
+  if (cat === 'bebidas') return 'Bebidas';
+  return 'PlatosExtras';
+}
+
 export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
   productos,
   productosFiltrados,
@@ -47,11 +59,171 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
   menuDia,
   onCargarDatos,
 }) => {
+  const { reducedMotion } = useReducedMotion();
+  const chipRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const sectionRefs = useRef<Map<string, HTMLDivElement>>(new Map());
+  const cartaTopRef = useRef<HTMLDivElement>(null);
+  const [categoriaEnVista, setCategoriaEnVista] = useState<string | null>(null);
+
+  const categoriaResaltada =
+    categoriaSeleccionada === 'Todas'
+      ? (categoriaEnVista ?? 'Todas')
+      : categoriaSeleccionada;
+
+  const gruposPorCategoria = useMemo(() => {
+    if (categoriaSeleccionada !== 'Todas') return [];
+    const mapa = new Map<string, ProductoCartaPublica[]>();
+    productosFiltrados.forEach((item) => {
+      const catId = resolverCategoriaIdItem(item);
+      const lista = mapa.get(catId) ?? [];
+      lista.push(item);
+      mapa.set(catId, lista);
+    });
+    return CATEGORIAS_FILTRO.filter((c) => c.id !== 'Todas' && mapa.has(c.id)).map((c) => ({
+      ...c,
+      items: mapa.get(c.id) ?? [],
+    }));
+  }, [categoriaSeleccionada, productosFiltrados]);
+
+  const registrarSeccion = useCallback((catId: string, el: HTMLDivElement | null) => {
+    if (el) {
+      sectionRefs.current.set(catId, el);
+    } else {
+      sectionRefs.current.delete(catId);
+    }
+  }, []);
+
+  const obtenerComportamientoScroll = useCallback((): ScrollBehavior => {
+    const domReduce =
+      typeof document !== 'undefined' &&
+      document.documentElement.getAttribute('data-reduce-motion') === 'true';
+    return reducedMotion || domReduce ? 'auto' : 'smooth';
+  }, [reducedMotion]);
+
+  // P25: IntersectionObserver para resaltar la categoría visible al desplazar la carta
+  useEffect(() => {
+    if (categoriaSeleccionada !== 'Todas' || gruposPorCategoria.length === 0) {
+      setCategoriaEnVista(null);
+      return;
+    }
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const nodos = Array.from(sectionRefs.current.values());
+    if (nodos.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibles = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visibles.length > 0) {
+          const catId = visibles[0].target.getAttribute('data-landing-categoria');
+          if (catId) setCategoriaEnVista(catId);
+        }
+      },
+      {
+        rootMargin: '-20% 0px -60% 0px',
+        threshold: 0,
+      }
+    );
+
+    nodos.forEach((nodo) => observer.observe(nodo));
+    return () => observer.disconnect();
+  }, [categoriaSeleccionada, gruposPorCategoria]);
+
+  const handleSelectCategoria = (catId: string) => {
+    const behavior = obtenerComportamientoScroll();
+    const targetSection = sectionRefs.current.get(catId);
+
+    if (catId === 'Todas') {
+      setCategoriaSeleccionada('Todas');
+      setCategoriaEnVista('Todas');
+      if (cartaTopRef.current && typeof cartaTopRef.current.scrollIntoView === 'function') {
+        cartaTopRef.current.scrollIntoView({ behavior, block: 'start' });
+      }
+      return;
+    }
+
+    if (
+      categoriaSeleccionada === 'Todas' &&
+      targetSection &&
+      typeof targetSection.scrollIntoView === 'function'
+    ) {
+      setCategoriaEnVista(catId);
+      targetSection.scrollIntoView({ behavior, block: 'start' });
+      return;
+    }
+
+    setCategoriaSeleccionada(catId);
+    setCategoriaEnVista(null);
+  };
+
+  const handleChipKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex: number | null = null;
+    if (e.key === 'ArrowRight') {
+      nextIndex = (index + 1) % CATEGORIAS_FILTRO.length;
+    } else if (e.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + CATEGORIAS_FILTRO.length) % CATEGORIAS_FILTRO.length;
+    } else if (e.key === 'Home') {
+      nextIndex = 0;
+    } else if (e.key === 'End') {
+      nextIndex = CATEGORIAS_FILTRO.length - 1;
+    }
+    if (nextIndex !== null) {
+      e.preventDefault();
+      chipRefs.current[nextIndex]?.focus();
+    }
+  };
+
+  const renderTarjetaProducto = (item: ProductoCartaPublica) => {
+    const estaAgotado = productosAgotadosSet.has(item.id);
+    const precio = item.precio ?? 0;
+    const categoriaLabel = formatCategoriaLabel(item.categoria || item.rol || 'Carta');
+
+    return (
+      <div
+        key={item.id}
+        className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group"
+      >
+        <div>
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-stone-100 text-stone-700">
+              {categoriaLabel}
+            </span>
+
+            {estaAgotado ? (
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-rose-600" />
+                Agotado
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                Disponible
+              </span>
+            )}
+          </div>
+
+          <h4 className="font-bold text-stone-900 text-sm group-hover:text-primary transition-colors line-clamp-2">
+            {item.nombre}
+          </h4>
+        </div>
+
+        <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
+          <span className="text-xs text-stone-400 font-medium">Precio</span>
+          <span className="text-base font-extrabold text-primary tabular-nums">
+            {precio > 0 ? `S/ ${precio.toFixed(2)}` : 'Incluido en menú'}
+          </span>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <section id="carta" className="py-16 lg:py-24 bg-white border-y border-stone-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div ref={cartaTopRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Título y Buscador */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6">
           <div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider">
               <Utensils className="w-3.5 h-3.5 text-amber-700" /> Carta en Vivo
@@ -73,11 +245,15 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
               placeholder="Buscar por nombre (ej. Lomo, Café)..."
-              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-canvas border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+              aria-label="Buscar plato en la carta del día"
+              className="w-full min-h-[44px] pl-10 pr-9 py-2.5 rounded-xl bg-canvas border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             />
             {busqueda && (
               <button
+                type="button"
                 onClick={() => setBusqueda('')}
+                aria-label="Limpiar búsqueda"
+                title="Limpiar búsqueda"
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-1"
               >
                 <X className="w-4 h-4" />
@@ -86,36 +262,47 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
           </div>
         </div>
 
-        {/* Filtros por Categoría */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-          <div className="flex flex-wrap gap-2">
-            {CATEGORIAS_FILTRO.map((cat) => {
-              const activo = categoriaSeleccionada === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setCategoriaSeleccionada(cat.id)}
-                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5 ${
-                    activo
-                      ? 'bg-brand-dark text-white shadow-xs'
-                      : 'bg-canvas hover:bg-stone-200 text-stone-700 border border-stone-200'
-                  }`}
-                >
-                  {cat.icon && <span>{cat.icon}</span>}
-                  <span>{cat.label}</span>
-                </button>
-              );
-            })}
-          </div>
+        {/* Filtros por Categoría (Barra Fija Sticky - P25) */}
+        <nav
+          aria-label="Categorías de la carta del día"
+          className="sticky top-16 sm:top-20 z-20 bg-white border-b border-stone-200/80 py-3 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 mb-8"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 scroll-thin">
+              {CATEGORIAS_FILTRO.map((cat, idx) => {
+                const activo = categoriaResaltada === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    ref={(el) => {
+                      chipRefs.current[idx] = el;
+                    }}
+                    type="button"
+                    aria-current={activo ? 'true' : undefined}
+                    onClick={() => handleSelectCategoria(cat.id)}
+                    onKeyDown={(e) => handleChipKeyDown(e, idx)}
+                    className={`px-4 py-2 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer flex items-center gap-1.5 focus:outline-hidden focus:ring-2 focus:ring-primary/40 ${
+                      activo
+                        ? 'bg-brand-dark text-white shadow-xs'
+                        : 'bg-canvas hover:bg-stone-200 text-stone-700 border border-stone-200'
+                    }`}
+                  >
+                    {cat.icon && <span aria-hidden="true">{cat.icon}</span>}
+                    <span>{cat.label}</span>
+                  </button>
+                );
+              })}
+            </div>
 
-          <span className="text-xs font-semibold text-stone-500 tabular-nums">
-            {cargando
-              ? 'Cargando carta...'
-              : `Mostrando ${productosFiltrados.length} ${
-                  productosFiltrados.length === 1 ? 'producto' : 'productos'
-                }`}
-          </span>
-        </div>
+            <span className="text-xs font-semibold text-stone-500 tabular-nums shrink-0">
+              {cargando
+                ? 'Cargando carta...'
+                : `Mostrando ${productosFiltrados.length} ${
+                    productosFiltrados.length === 1 ? 'producto' : 'productos'
+                  }`}
+            </span>
+          </div>
+        </nav>
 
         {/* Grid de Platos */}
         {cargando && productos.length === 0 ? (
@@ -140,58 +327,37 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
             </p>
             {busqueda && (
               <button
+                type="button"
                 onClick={() => setBusqueda('')}
-                className="mt-4 px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold cursor-pointer hover:bg-accent"
+                className="mt-4 px-4 py-2 min-h-[44px] rounded-xl bg-primary text-white text-xs font-bold cursor-pointer hover:bg-accent"
               >
                 Limpiar búsqueda
               </button>
             )}
           </div>
+        ) : categoriaSeleccionada === 'Todas' && gruposPorCategoria.length > 1 ? (
+          <div className="space-y-10">
+            {gruposPorCategoria.map((grupo) => (
+              <div
+                key={grupo.id}
+                ref={(el) => registrarSeccion(grupo.id, el)}
+                data-landing-categoria={grupo.id}
+                className="scroll-mt-36"
+              >
+                <h3 className="text-sm font-extrabold uppercase tracking-wider text-brand-dark mb-4 flex items-center gap-2">
+                  {grupo.icon && <span aria-hidden="true">{grupo.icon}</span>}
+                  <span>{grupo.label}</span>
+                  <div className="h-px bg-stone-200 flex-1" />
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                  {grupo.items.map(renderTarjetaProducto)}
+                </div>
+              </div>
+            ))}
+          </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {productosFiltrados.map((item) => {
-              const estaAgotado = productosAgotadosSet.has(item.id);
-              const precio = item.precio ?? 0;
-              const categoriaLabel = formatCategoriaLabel(item.categoria || item.rol || 'Carta');
-
-              return (
-                <div
-                  key={item.id}
-                  className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-stone-100 text-stone-700">
-                        {categoriaLabel}
-                      </span>
-
-                      {estaAgotado ? (
-                        <span className="inline-flex items-center gap-1 text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full">
-                          <span className="w-1.5 h-1.5 rounded-full bg-rose-600" />
-                          Agotado
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                          Disponible
-                        </span>
-                      )}
-                    </div>
-
-                    <h4 className="font-bold text-stone-900 text-sm group-hover:text-primary transition-colors line-clamp-2">
-                      {item.nombre}
-                    </h4>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
-                    <span className="text-xs text-stone-400 font-medium">Precio</span>
-                    <span className="text-base font-extrabold text-primary tabular-nums">
-                      {precio > 0 ? `S/ ${precio.toFixed(2)}` : 'Incluido en menú'}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
+            {productosFiltrados.map(renderTarjetaProducto)}
           </div>
         )}
 
@@ -205,8 +371,9 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
               </span>
             </div>
             <button
+              type="button"
               onClick={onCargarDatos}
-              className="px-3 py-1.5 rounded-lg bg-amber-600 text-white font-bold hover:bg-amber-700 transition shrink-0 cursor-pointer"
+              className="px-3 py-1.5 min-h-[44px] rounded-lg bg-amber-600 text-white font-bold hover:bg-amber-700 transition shrink-0 cursor-pointer"
             >
               Reintentar
             </button>

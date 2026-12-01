@@ -1,10 +1,11 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useRef, useState, useEffect, useCallback } from 'react';
 import { Search, Utensils, UtensilsCrossed } from 'lucide-react';
 import { Button } from '../ui';
 import { CategoriaChips } from './CategoriaChips';
 import { MenuCompletoCard } from './MenuCompletoCard';
 import { ProductoCard } from './ProductoCard';
 import { formatCategoriaLabel } from '../../utils/formatCategory';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { ROLES_COMPONENTE } from '../../types/producto';
 import type { MenuCompletoDia } from '../../types/menuDia';
 import type { ProductoMenuPedido, LineaBorrador } from '../../types/pedido';
@@ -42,6 +43,7 @@ export interface CatalogoPedidoProps {
   menusCompletos: MenuCompletoDia[];
   onArmarMenuCompleto: (menu: MenuCompletoDia) => void;
   catalogoFiltrado: ProductoMenuPedido[];
+  platosMasPedidos?: ProductoMenuPedido[];
   lineasBorrador: LineaBorrador[];
   onAgregarProducto: (prod: ProductoMenuPedido) => void;
   onDisminuirProducto: (prodId: string) => void;
@@ -63,14 +65,31 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
   menusCompletos,
   onArmarMenuCompleto,
   catalogoFiltrado,
+  platosMasPedidos = [],
   lineasBorrador,
   onAgregarProducto,
   onDisminuirProducto,
 }) => {
+  const { reducedMotion } = useReducedMotion();
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const sectionRefs = useRef<Map<string, HTMLDivElement>>(new Map());
+  const [categoriaEnVista, setCategoriaEnVista] = useState<string | null>(null);
+
   const categoriasCarta = useMemo(
     () => categorias.filter((cat) => esCategoriaDeCarta(cat)),
     [categorias]
   );
+
+  const masPedidosFiltrados = useMemo(() => {
+    if (platosMasPedidos.length === 0) return [];
+    if (categoriaActiva !== 'Todas' && categoriaActiva !== 'Más pedidos') {
+      return [];
+    }
+    const q = busqueda.trim().toLowerCase();
+    return platosMasPedidos
+      .filter((prod) => esCategoriaDeCarta(prod.categoria, prod.rol))
+      .filter((prod) => !q || prod.nombre.toLowerCase().includes(q));
+  }, [platosMasPedidos, categoriaActiva, busqueda]);
 
   const menusFiltrados = useMemo(() => {
     if (categoriaActiva !== 'Todas' && categoriaActiva !== 'Menús Completos') {
@@ -82,7 +101,7 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
   }, [menusCompletos, categoriaActiva, busqueda]);
 
   const productosPorCategoria = useMemo(() => {
-    if (categoriaActiva === 'Menús Completos') {
+    if (categoriaActiva === 'Menús Completos' || categoriaActiva === 'Más pedidos') {
       return {} as Record<string, ProductoMenuPedido[]>;
     }
     const agrupados: Record<string, ProductoMenuPedido[]> = {};
@@ -97,13 +116,94 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
     return agrupados;
   }, [catalogoFiltrado, categoriaActiva]);
 
+  const registrarSeccion = useCallback((cat: string, el: HTMLDivElement | null) => {
+    if (el) {
+      sectionRefs.current.set(cat, el);
+    } else {
+      sectionRefs.current.delete(cat);
+    }
+  }, []);
+
+  const obtenerComportamientoScroll = useCallback((): ScrollBehavior => {
+    const domReduce =
+      typeof document !== 'undefined' &&
+      document.documentElement.getAttribute('data-reduce-motion') === 'true';
+    return reducedMotion || domReduce ? 'auto' : 'smooth';
+  }, [reducedMotion]);
+
+  // P25: IntersectionObserver para resaltar la categoría visible al desplazar
+  useEffect(() => {
+    if (categoriaActiva !== 'Todas') {
+      setCategoriaEnVista(null);
+      return;
+    }
+
+    if (typeof IntersectionObserver === 'undefined') return;
+    const root = scrollContainerRef.current;
+    if (!root) return;
+
+    const nodos = Array.from(sectionRefs.current.values());
+    if (nodos.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibles = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visibles.length > 0) {
+          const cat = visibles[0].target.getAttribute('data-categoria-seccion');
+          if (cat) setCategoriaEnVista(cat);
+        }
+      },
+      {
+        root,
+        rootMargin: '-12% 0px -65% 0px',
+        threshold: 0,
+      }
+    );
+
+    nodos.forEach((nodo) => observer.observe(nodo));
+    return () => observer.disconnect();
+  }, [categoriaActiva, masPedidosFiltrados.length, menusFiltrados.length, productosPorCategoria]);
+
+  const handleSelectCategoria = useCallback(
+    (cat: string) => {
+      const behavior = obtenerComportamientoScroll();
+      const targetSection = sectionRefs.current.get(cat);
+
+      if (cat === 'Todas') {
+        onCategoriaActivaChange('Todas');
+        setCategoriaEnVista('Todas');
+        if (scrollContainerRef.current && typeof scrollContainerRef.current.scrollTo === 'function') {
+          scrollContainerRef.current.scrollTo({ top: 0, behavior });
+        }
+        return;
+      }
+
+      if (categoriaActiva === 'Todas' && targetSection && typeof targetSection.scrollIntoView === 'function') {
+        setCategoriaEnVista(cat);
+        targetSection.scrollIntoView({ behavior, block: 'start' });
+        return;
+      }
+
+      onCategoriaActivaChange(cat);
+      setCategoriaEnVista(null);
+      if (scrollContainerRef.current && typeof scrollContainerRef.current.scrollTo === 'function') {
+        scrollContainerRef.current.scrollTo({ top: 0, behavior });
+      }
+    },
+    [categoriaActiva, obtenerComportamientoScroll, onCategoriaActivaChange]
+  );
+
   const sinResultados =
-    menusFiltrados.length === 0 && Object.keys(productosPorCategoria).length === 0;
+    masPedidosFiltrados.length === 0 &&
+    menusFiltrados.length === 0 &&
+    Object.keys(productosPorCategoria).length === 0;
 
   return (
     <div className="flex-1 flex flex-col min-h-0 overflow-hidden bg-surface rounded-2xl border border-neutral-200/80 p-4 sm:p-5 shadow-2xs">
       {/* Barra de Búsqueda + Campo Contextual */}
-      <div className="shrink-0 flex flex-col sm:flex-row gap-3 mb-4">
+      <div className="shrink-0 flex flex-col sm:flex-row gap-3 mb-3">
         <div className="relative flex-1 min-w-0">
           <Search className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
@@ -119,6 +219,7 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
               type="button"
               onClick={() => onBusquedaChange('')}
               aria-label="Limpiar búsqueda"
+              title="Limpiar búsqueda"
               className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-neutral-700 text-sm cursor-pointer"
             >
               ×
@@ -129,15 +230,19 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
         <div className="w-full sm:w-48 xl:w-64 shrink-0">{campoContextual}</div>
       </div>
 
-      {/* Chips de Categorías */}
-      <CategoriaChips
-        categorias={categoriasCarta}
-        categoriaActiva={categoriaActiva}
-        onSelectCategoria={onCategoriaActivaChange}
-      />
+      {/* Grilla con Scroll Interno Confinado y Barra de Categorías Fija (Sticky) */}
+      <div
+        ref={scrollContainerRef}
+        className="flex-1 overflow-x-hidden overflow-y-auto min-h-0 pr-1 scroll-thin"
+      >
+        <CategoriaChips
+          categorias={categoriasCarta}
+          categoriaActiva={categoriaActiva}
+          categoriaVisible={categoriaEnVista ?? categoriaActiva}
+          onSelectCategoria={handleSelectCategoria}
+          sticky
+        />
 
-      {/* Grilla con Scroll Interno Confinado */}
-      <div className="flex-1 overflow-x-hidden overflow-y-auto min-h-0 pr-1 pt-1 scroll-thin">
         {cargando ? (
           <div className={CATALOGO_GRID_CLASS}>
             {[1, 2, 3, 4, 5, 6].map((i) => (
@@ -198,9 +303,49 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
           </div>
         ) : (
           <div className="space-y-6 pb-4">
+            {/* P26: Bloque de Platos Más Pedidos */}
+            {masPedidosFiltrados.length > 0 && (
+              <div
+                ref={(el) => registrarSeccion('Más pedidos', el)}
+                data-categoria-seccion="Más pedidos"
+                className="scroll-mt-16"
+              >
+                <h3 className="text-xs uppercase font-bold tracking-wider text-accent mb-2.5 flex items-center gap-2 font-sans">
+                  <span>Más pedidos</span>
+                  <div className="h-px bg-amber-200 flex-1" />
+                </h3>
+                <div className={CATALOGO_GRID_CLASS}>
+                  {masPedidosFiltrados.map((prod) => {
+                    const cantEnBorrador = lineasBorrador
+                      .filter((l) => l.productoId === prod.id)
+                      .reduce((acc, cur) => acc + cur.cantidad, 0);
+
+                    return (
+                      <ProductoCard
+                        key={`mas-pedidos-${prod.id}`}
+                        id={prod.id}
+                        nombre={prod.nombre}
+                        categoria={prod.categoria}
+                        mostrarCategoria
+                        precio={prod.precio}
+                        cantEnBorrador={cantEnBorrador}
+                        esAgotado={Boolean(prod.agotado)}
+                        onAgregar={() => onAgregarProducto(prod)}
+                        onDisminuir={() => onDisminuirProducto(prod.id)}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             {/* Bloque de Menús Completos de Hoy */}
             {menusFiltrados.length > 0 && (
-              <div>
+              <div
+                ref={(el) => registrarSeccion('Menús Completos', el)}
+                data-categoria-seccion="Menús Completos"
+                className="scroll-mt-16"
+              >
                 <h3 className="text-xs uppercase font-bold tracking-wider text-accent mb-2.5 flex items-center gap-2 font-sans">
                   <Utensils className="w-3.5 h-3.5" />
                   <span>Menús completos de hoy</span>
@@ -227,7 +372,12 @@ export const CatalogoPedido: React.FC<CatalogoPedidoProps> = ({
 
             {/* Bloques de Productos Agrupados por Categoría */}
             {Object.entries(productosPorCategoria).map(([cat, prods]) => (
-              <div key={cat}>
+              <div
+                key={cat}
+                ref={(el) => registrarSeccion(cat, el)}
+                data-categoria-seccion={cat}
+                className="scroll-mt-16"
+              >
                 <h3 className="text-xs uppercase font-bold tracking-wider text-neutral-500 mb-2.5 flex items-center gap-2 font-sans">
                   <span>{formatCategoriaLabel(cat)}</span>
                   <div className="h-px bg-neutral-200 flex-1" />
