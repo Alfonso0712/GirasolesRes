@@ -95,7 +95,7 @@ exports[`ResumenPedidoPanel - Pruebas de Caracterización y Cálculos de Carrito
             </span>
           </div>
           <span
-            class="font-bold text-xs sm:text-sm text-ink tabular-nums whitespace-nowrap"
+            class="font-bold text-sm text-ink tabular-nums whitespace-nowrap"
           >
             S/ 
             18.00
@@ -312,7 +312,7 @@ exports[`ResumenPedidoPanel - Pruebas de Caracterización y Cálculos de Carrito
             </span>
           </div>
           <span
-            class="font-bold text-xs sm:text-sm text-ink tabular-nums whitespace-nowrap"
+            class="font-bold text-sm text-ink tabular-nums whitespace-nowrap"
           >
             S/ 
             60.00
