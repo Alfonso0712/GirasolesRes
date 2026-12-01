@@ -27,7 +27,7 @@ export const CocinaAvisoDeshacer: React.FC<CocinaAvisoDeshacerProps> = ({
     >
       <div className="flex-1">
         <p className="text-sm font-semibold">{aviso.mensaje}</p>
-        <p className="text-xs text-neutral-500 mt-0.5">
+        <p className="text-xs text-neutral-300 dark:text-neutral-800 mt-0.5">
           Puede corregir esta acción en los próximos{' '}
           <strong className="text-amber-400">{aviso.segundosRestantes} s</strong>
         </p>

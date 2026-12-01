@@ -38,7 +38,7 @@ export const UserCredentialsFields: React.FC<UserCredentialsFieldsProps> = ({
             {isEdit ? (
               <span className="text-neutral-500 font-normal text-xs">(opcional)</span>
             ) : (
-              <span className="text-rose-500">*</span>
+              <span className="text-danger-text">*</span>
             )}
           </label>
         </div>
@@ -73,7 +73,7 @@ export const UserCredentialsFields: React.FC<UserCredentialsFieldsProps> = ({
         <div className="flex items-center justify-between mb-1.5 min-h-[20px]">
           <label className="form-label-standard !mb-0">
             Confirmar contraseña{' '}
-            {(!isEdit || contrasena) && <span className="text-rose-500">*</span>}
+            {(!isEdit || contrasena) && <span className="text-danger-text">*</span>}
           </label>
         </div>
         <div className="relative">

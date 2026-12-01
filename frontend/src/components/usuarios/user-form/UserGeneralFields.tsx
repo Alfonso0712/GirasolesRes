@@ -38,7 +38,7 @@ export const UserGeneralFields: React.FC<UserGeneralFieldsProps> = ({
       <div>
         <div className="flex items-center justify-between mb-1.5">
           <label className="form-label-standard !mb-0">
-            Nombre completo <span className="text-rose-500">*</span>
+            Nombre completo <span className="text-danger-text">*</span>
           </label>
           <span className="text-xs text-neutral-500 tabular-nums">
             {nombre.length}/60
@@ -68,7 +68,7 @@ export const UserGeneralFields: React.FC<UserGeneralFieldsProps> = ({
         <div>
           <div className="flex items-center justify-between mb-1.5">
             <label className="form-label-standard !mb-0">
-              Nombre de usuario <span className="text-rose-500">*</span>
+              Nombre de usuario <span className="text-danger-text">*</span>
             </label>
             <span className="text-xs text-neutral-500 tabular-nums">
               {usuario.length}/30
@@ -96,7 +96,7 @@ export const UserGeneralFields: React.FC<UserGeneralFieldsProps> = ({
         {/* Rol */}
         <div>
           <label className="form-label-standard">
-            Rol en el restaurante <span className="text-rose-500">*</span>
+            Rol en el restaurante <span className="text-danger-text">*</span>
           </label>
           <select
             ref={rolSelectRef}
@@ -124,7 +124,7 @@ export const UserGeneralFields: React.FC<UserGeneralFieldsProps> = ({
         <label className="form-label-standard">
           Correo electrónico{' '}
           {rol === 'Administrador' ? (
-            <span className="text-rose-500">* (obligatorio para Administrador)</span>
+            <span className="text-danger-text">* (obligatorio para Administrador)</span>
           ) : (
             <span className="text-neutral-500 font-normal">(opcional)</span>
           )}

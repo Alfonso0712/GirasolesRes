@@ -180,7 +180,7 @@ export const PedidoLlevarPage: React.FC<PedidoLlevarPageProps> = ({
               onClick={() => recargarCatalogo()}
               aria-label="Cerrar alerta"
               title="Cerrar alerta"
-              className="text-rose-500 hover:text-rose-800 text-base leading-none p-1 cursor-pointer"
+              className="text-danger-text hover:text-rose-800 text-base leading-none p-1 cursor-pointer"
             >
               ×
             </button>

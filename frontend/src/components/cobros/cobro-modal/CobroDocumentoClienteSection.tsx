@@ -160,7 +160,7 @@ export const CobroDocumentoClienteSection: React.FC<CobroDocumentoClienteSection
 
           <div>
             <label className="form-label-standard">
-              Razón Social <span className="text-rose-500">*</span>
+              Razón Social <span className="text-danger-text">*</span>
             </label>
             <input
               type="text"

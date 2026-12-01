@@ -125,7 +125,7 @@ export const ArmarMenuCompletoModal: React.FC<ArmarMenuCompletoModalProps> = ({
                         {idx + 1}
                       </span>
                       {parte.nombre}
-                      <span className="text-red-500 font-normal">*</span>
+                      <span className="text-danger-text font-normal">*</span>
                     </label>
                     {eleccionActual ? (
                       <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full flex items-center gap-1">

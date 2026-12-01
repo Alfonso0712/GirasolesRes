@@ -24,7 +24,7 @@ export const ChangePasswordField: React.FC<ChangePasswordFieldProps> = ({
   return (
     <div>
       <label className="form-label-standard">
-        {label + ' '}<span className="text-rose-500">*</span>
+        {label + ' '}<span className="text-danger-text">*</span>
       </label>
       <div className="relative">
         <input

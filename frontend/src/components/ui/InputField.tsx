@@ -48,7 +48,7 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(({
   return (
     <div className={`mb-1 sm:mb-1.5 text-left ${className}`}>
       <label htmlFor={inputId} className="form-label-standard">
-        {label} {required && <span className="text-red-500">*</span>}
+        {label} {required && <span className="text-danger-text">*</span>}
       </label>
 
       <div className="relative">
@@ -89,7 +89,7 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(({
       {/* Slot de error de altura fija para prevenir saltos de layout en el formulario */}
       <div className="min-h-[1.25rem] mt-1">
         {error && (
-          <p id={`${inputId}-error`} className="text-red-500 text-xs font-medium leading-tight">
+          <p id={`${inputId}-error`} className="text-danger-text text-xs font-medium leading-tight">
             {error}
           </p>
         )}
