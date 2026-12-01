@@ -1,4 +1,5 @@
 import React from 'react';
+import { AlertTriangle, RotateCcw, X } from 'lucide-react';
 import { PlatosAgotadosModal } from '../components/menu-dia';
 import {
   CocinaResumenBar,
@@ -32,6 +33,8 @@ export const CocinaPage: React.FC<CocinaPageProps> = ({ session, onLogout, onUpd
     setAbrirModalPlatosAgotados,
     comandasNuevas,
     avisoDeshacer,
+    errorAccion,
+    limpiarErrorAccion,
     notificacionNueva,
     setNotificacionNueva,
     procesandoIds,
@@ -72,6 +75,40 @@ export const CocinaPage: React.FC<CocinaPageProps> = ({ session, onLogout, onUpd
             />
           }
         />
+
+        {/* Aviso de error de acción con botón Reintentar (P05) */}
+        {errorAccion && (
+          <div
+            role="alert"
+            className="mb-4 p-3.5 rounded-2xl bg-alert-error-bg border border-alert-error-border text-alert-error-text flex flex-wrap items-center justify-between gap-3 shadow-xs animate-in fade-in duration-150"
+          >
+            <div className="flex items-center gap-2.5 min-w-0 flex-1">
+              <AlertTriangle className="w-5 h-5 text-alert-error-icon shrink-0" />
+              <span className="text-xs sm:text-sm font-semibold leading-snug">
+                {errorAccion.mensaje}
+              </span>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={errorAccion.onReintentar}
+                className="px-3.5 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer min-h-[44px]"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Reintentar</span>
+              </button>
+              <button
+                type="button"
+                onClick={limpiarErrorAccion}
+                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl hover:bg-rose-200/50 text-alert-error-text transition-colors cursor-pointer"
+                aria-label="Cerrar aviso de error"
+                title="Cerrar aviso"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Banda Superior "Por preparar" (RV-86, Nielsen 8) */}
         <CocinaResumenBar resumen={resumen} />

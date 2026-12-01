@@ -6,6 +6,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import { cajaService } from '../../services/cajaService';
+import { FormMessage } from '../ui';
 import type { CierreDetalleDto } from '../../types/caja';
 import {
   CierreTurnoMetadatosSection,
@@ -33,6 +34,7 @@ export const CierreDetalleModal: React.FC<CierreDetalleModalProps> = ({
   const [cargando, setCargando] = useState<boolean>(true);
   const [descargandoPdf, setDescargandoPdf] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const [errorPdf, setErrorPdf] = useState<string | null>(null);
 
   const modalRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -41,6 +43,7 @@ export const CierreDetalleModal: React.FC<CierreDetalleModalProps> = ({
     if (isOpen && cajaId) {
       setCargando(true);
       setError(null);
+      setErrorPdf(null);
       cajaService
         .obtenerDetalleCierre(cajaId, token)
         .then((data) => setDetalle(data))
@@ -48,6 +51,7 @@ export const CierreDetalleModal: React.FC<CierreDetalleModalProps> = ({
         .finally(() => setCargando(false));
     } else {
       setDetalle(null);
+      setErrorPdf(null);
     }
   }, [isOpen, cajaId, token]);
 
@@ -98,12 +102,17 @@ export const CierreDetalleModal: React.FC<CierreDetalleModalProps> = ({
     if (descargandoPdf) return;
     if (!cajaId) return;
     setDescargandoPdf(true);
+    setErrorPdf(null);
     try {
       const downloadFn =
         (cajaService as any).descargarPdfCierre || cajaService.descargarCierrePdf;
       await downloadFn.call(cajaService, cajaId, token);
-    } catch (err: any) {
-      alert(err.message || 'Error al descargar el PDF del cierre.');
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error && err.message
+          ? err.message
+          : 'No se pudo descargar el comprobante de cierre en PDF. Intente nuevamente.';
+      setErrorPdf(msg);
     } finally {
       setDescargandoPdf(false);
     }
@@ -220,6 +229,8 @@ export const CierreDetalleModal: React.FC<CierreDetalleModalProps> = ({
             </div>
           ) : detalle ? (
             <>
+              {errorPdf && <FormMessage type="error" message={errorPdf} className="p-3 mb-0" />}
+
               {/* Alerta de Ajustes Posteriores por Anulación */}
               {tieneAjustes && (
                 <div className="p-4 bg-amber-50 border-2 border-amber-300 rounded-xl flex items-start gap-3 text-xs text-amber-950 animate-fade-in break-inside-avoid">

@@ -43,6 +43,7 @@ export const CerrarCajaModal: React.FC<CerrarCajaModalProps> = ({
     resultadoCierre,
     errorServidor,
     setErrorServidor,
+    errorPdf,
     inputContadoRef,
     cancelBtnRef,
     modalRef,
@@ -87,6 +88,7 @@ export const CerrarCajaModal: React.FC<CerrarCajaModalProps> = ({
               resultadoCierre={resultadoCierre}
               descargandoPdf={descargandoPdf}
               onDescargarPdf={handleDescargarPdf}
+              errorPdf={errorPdf}
             />
           ) : cargandoResumen ? (
             <div className="py-12 flex flex-col items-center justify-center gap-3 text-neutral-500">

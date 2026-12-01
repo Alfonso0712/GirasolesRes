@@ -70,6 +70,7 @@ export const PedidosPage: React.FC<PedidosPageProps> = ({
 
   // Notificaciones Toast (MSG-119, MSG-120 - 4 segundos)
   const [toastMensaje, setToastMensaje] = useState<string | null>(null);
+  const [toastTipo, setToastTipo] = useState<'success' | 'error'>('success');
 
   // Cargar catálogo de mesas
   useEffect(() => {
@@ -148,7 +149,10 @@ export const PedidosPage: React.FC<PedidosPageProps> = ({
       setAbrirModalDetalle(true);
     } catch (err: unknown) {
       const msg = (err as { message?: string })?.message;
-      alert(msg || 'Error al obtener el detalle del pedido.');
+      setToastTipo('error');
+      setToastMensaje(
+        msg || 'No se pudo obtener el detalle del pedido. Verifique su conexión e intente nuevamente.'
+      );
     }
   };
 
@@ -164,12 +168,16 @@ export const PedidosPage: React.FC<PedidosPageProps> = ({
     try {
       const solicitudId = `anulacion-${pedidoId}-${Date.now()}`;
       await pedidoService.anularPedido(pedidoId, { solicitudId, motivo }, session.token);
+      setToastTipo('success');
       setToastMensaje('Pedido anulado correctamente.');
       setAbrirModalAnular(false);
       cargarPedidos(true);
     } catch (err: unknown) {
       const msg = (err as { message?: string })?.message;
-      alert(msg || 'Error al anular el pedido.');
+      setToastTipo('error');
+      setToastMensaje(
+        msg || 'No se pudo anular el pedido. Verifique el estado del pedido e intente nuevamente.'
+      );
     } finally {
       setGuardandoAnulacion(false);
     }
@@ -276,6 +284,7 @@ export const PedidosPage: React.FC<PedidosPageProps> = ({
           {/* Toast Notificación (MSG-119 / MSG-120) */}
           <PedidosToast
             mensaje={toastMensaje}
+            tipo={toastTipo}
             onClose={() => setToastMensaje(null)}
           />
         </div>

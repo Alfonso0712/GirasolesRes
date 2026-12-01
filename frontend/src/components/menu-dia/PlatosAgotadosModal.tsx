@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { X, Check, AlertCircle, UtensilsCrossed, RefreshCw } from 'lucide-react';
 import { menuDiaService } from '../../services/menuDiaService';
+import { FormMessage } from '../ui';
 import type { PlatoMenu } from '../../types/menuDia';
 
 interface PlatosAgotadosModalProps {
@@ -17,11 +18,13 @@ export const PlatosAgotadosModal: React.FC<PlatosAgotadosModalProps> = ({
   const [platos, setPlatos] = useState<PlatoMenu[]>([]);
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [errorAccion, setErrorAccion] = useState<string | null>(null);
   const [procesandoId, setProcesandoId] = useState<string | null>(null);
 
   const cargarPlatos = useCallback(async () => {
     setCargando(true);
     setError(null);
+    setErrorAccion(null);
     try {
       const res = await menuDiaService.obtenerMenuHoy(token);
       if (res && res.platos) {
@@ -44,6 +47,7 @@ export const PlatosAgotadosModal: React.FC<PlatosAgotadosModalProps> = ({
 
   const handleToggleDisponibilidad = async (plato: PlatoMenu) => {
     setProcesandoId(plato.productoId);
+    setErrorAccion(null);
     try {
       const nuevoEstado = !plato.agotado;
       await menuDiaService.cambiarDisponibilidad(
@@ -56,8 +60,12 @@ export const PlatosAgotadosModal: React.FC<PlatosAgotadosModalProps> = ({
           p.productoId === plato.productoId ? { ...p, agotado: nuevoEstado } : p
         )
       );
-    } catch (err: any) {
-      alert(err.message || 'No se pudo actualizar la disponibilidad.');
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error && err.message
+          ? err.message
+          : 'No se pudo actualizar la disponibilidad del plato. Verifique su conexión e intente nuevamente.';
+      setErrorAccion(msg);
     } finally {
       setProcesandoId(null);
     }
@@ -100,6 +108,7 @@ export const PlatosAgotadosModal: React.FC<PlatosAgotadosModalProps> = ({
 
         {/* Content */}
         <div className="flex-1 overflow-y-auto py-4 space-y-2.5 pr-1 scroll-thin">
+          {errorAccion && <FormMessage type="error" message={errorAccion} className="p-3 mb-2" />}
           {cargando ? (
             <div className="py-12 flex flex-col items-center justify-center text-neutral-500 gap-3">
               <RefreshCw className="w-6 h-6 animate-spin text-accent" />

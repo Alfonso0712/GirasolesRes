@@ -62,6 +62,13 @@ export function useCocinaKds({ session, onLogout, onUpdateSession }: UseCocinaKd
   const [avisoDeshacer, setAvisoDeshacer] = useState<AvisoDeshacerInfo | null>(null);
   const avisoTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
+  // Aviso de error no bloqueante con opción de reintento (P05)
+  const [errorAccion, setErrorAccion] = useState<{
+    mensaje: string;
+    onReintentar: () => void;
+  } | null>(null);
+  const limpiarErrorAccion = useCallback(() => setErrorAccion(null), []);
+
   // Detección de primera carga y notificación de comanda nueva
   const esPrimeraCargaRef = useRef<boolean>(true);
   const [notificacionNueva, setNotificacionNueva] = useState<{
@@ -242,6 +249,7 @@ export function useCocinaKds({ session, onLogout, onUpdateSession }: UseCocinaKd
   const handleIniciarPreparacion = async (comanda: ComandaKdsItem) => {
     if (procesandoIds[comanda.id]) return; // Idempotencia (RV-89)
 
+    setErrorAccion(null);
     setProcesandoIds((prev) => ({ ...prev, [comanda.id]: true }));
     try {
       const res = await comandaService.actualizarEstado(comanda.id, 'enPreparacion', session.token);
@@ -263,7 +271,14 @@ export function useCocinaKds({ session, onLogout, onUpdateSession }: UseCocinaKd
       });
     } catch (err: unknown) {
       const msg = (err as { message?: string })?.message;
-      alert(msg || 'No se pudo iniciar la preparación de la comanda.');
+      setErrorAccion({
+        mensaje:
+          msg ||
+          'No se pudo iniciar la preparación de la comanda. Verifique su conexión e intente nuevamente.',
+        onReintentar: () => {
+          void handleIniciarPreparacion(comanda);
+        },
+      });
       cargarComandas(true);
     } finally {
       setProcesandoIds((prev) => {
@@ -278,6 +293,7 @@ export function useCocinaKds({ session, onLogout, onUpdateSession }: UseCocinaKd
   const handleMarcarComoLista = async (comanda: ComandaKdsItem) => {
     if (procesandoIds[comanda.id]) return; // Idempotencia (RV-89)
 
+    setErrorAccion(null);
     setProcesandoIds((prev) => ({ ...prev, [comanda.id]: true }));
     try {
       const res = await comandaService.actualizarEstado(comanda.id, 'lista', session.token);
@@ -300,7 +316,14 @@ export function useCocinaKds({ session, onLogout, onUpdateSession }: UseCocinaKd
       cargarComandas(true);
     } catch (err: unknown) {
       const msg = (err as { message?: string })?.message;
-      alert(msg || 'No se pudo marcar la comanda como lista.');
+      setErrorAccion({
+        mensaje:
+          msg ||
+          'No se pudo marcar la comanda como lista. Verifique su conexión e intente nuevamente.',
+        onReintentar: () => {
+          void handleMarcarComoLista(comanda);
+        },
+      });
       cargarComandas(true);
     } finally {
       setProcesandoIds((prev) => {
@@ -312,19 +335,31 @@ export function useCocinaKds({ session, onLogout, onUpdateSession }: UseCocinaKd
   };
 
   // Acción: Deshacer cambio de estado (RV-88, RN-78, RN-79)
-  const handleDeshacer = async () => {
-    if (!avisoDeshacer) return;
-    const { comandaId } = avisoDeshacer;
-
-    setAvisoDeshacer(null);
+  const ejecutarDeshacer = async (comandaId: string) => {
+    setErrorAccion(null);
     try {
       await comandaService.deshacerEstado(comandaId, session.token);
       cargarComandas(true);
     } catch (err: unknown) {
       const msg = (err as { message?: string })?.message;
-      alert(msg || 'No se pudo deshacer el cambio de comanda.');
+      setErrorAccion({
+        mensaje:
+          msg ||
+          'No se pudo deshacer el cambio de la comanda. Verifique su conexión e intente nuevamente.',
+        onReintentar: () => {
+          void ejecutarDeshacer(comandaId);
+        },
+      });
       cargarComandas(true);
     }
+  };
+
+  const handleDeshacer = async () => {
+    if (!avisoDeshacer) return;
+    const { comandaId } = avisoDeshacer;
+
+    setAvisoDeshacer(null);
+    await ejecutarDeshacer(comandaId);
   };
 
   // Separar en Pendientes y En Preparación (RV-85)
@@ -344,6 +379,8 @@ export function useCocinaKds({ session, onLogout, onUpdateSession }: UseCocinaKd
     setAbrirModalPlatosAgotados,
     comandasNuevas,
     avisoDeshacer,
+    errorAccion,
+    limpiarErrorAccion,
     notificacionNueva,
     setNotificacionNueva,
     procesandoIds,

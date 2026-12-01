@@ -1,18 +1,21 @@
 import React from 'react';
 import { CheckCircle2, Download, Printer } from 'lucide-react';
 import { formatCurrency } from '../../../utils/formatters';
+import { FormMessage } from '../../ui';
 import type { CerrarCajaResponseDto } from '../../../types/caja';
 
 export interface CierreExitoSectionProps {
   resultadoCierre: CerrarCajaResponseDto;
   descargandoPdf: boolean;
   onDescargarPdf: () => void;
+  errorPdf?: string | null;
 }
 
 export const CierreExitoSection: React.FC<CierreExitoSectionProps> = ({
   resultadoCierre,
   descargandoPdf,
   onDescargarPdf,
+  errorPdf,
 }) => {
   return (
     <div className="space-y-6 py-2">
@@ -73,6 +76,9 @@ export const CierreExitoSection: React.FC<CierreExitoSectionProps> = ({
           </p>
         </div>
       </div>
+
+      {/* Error de descarga PDF */}
+      {errorPdf && <FormMessage type="error" message={errorPdf} className="p-3 mb-0" />}
 
       {/* Botones de Entregable */}
       <div className="p-4 bg-surface-warm border border-neutral-200 rounded-xl flex flex-wrap items-center justify-between gap-3">

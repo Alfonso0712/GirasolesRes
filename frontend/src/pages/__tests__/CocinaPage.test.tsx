@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import { CocinaPage } from '../CocinaPage';
 import { comandaService } from '../../services/comandaService';
 import type { UserSession } from '../../types/auth';
@@ -62,5 +62,29 @@ describe('CocinaPage - Pruebas de Caracterización y Pantalla KDS', () => {
     expect(screen.getByText('Mesa 3')).toBeInTheDocument();
     expect(screen.getAllByText('Ají de Gallina').length).toBeGreaterThan(0);
     expect(container).toMatchSnapshot();
+  });
+
+  it('muestra aviso de error con botón Reintentar sin usar window.alert si falla iniciar preparación', async () => {
+    const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {});
+    const actualizarSpy = vi
+      .spyOn(comandaService, 'actualizarEstado')
+      .mockRejectedValueOnce(new Error('Fallo temporal de red. Intente nuevamente.'))
+      .mockResolvedValueOnce({ mensaje: 'Comanda N.º 22 en preparación.' } as any);
+
+    render(<CocinaPage session={mockSession} onLogout={vi.fn()} />);
+
+    const botonIniciar = await screen.findByRole('button', { name: /Iniciar preparación/i });
+    fireEvent.click(botonIniciar);
+
+    const alerta = await screen.findByRole('alert');
+    expect(alerta).toHaveTextContent(/Fallo temporal de red/i);
+    expect(alertSpy).not.toHaveBeenCalled();
+
+    const botonReintentar = screen.getByRole('button', { name: /Reintentar/i });
+    fireEvent.click(botonReintentar);
+
+    await waitFor(() => {
+      expect(actualizarSpy).toHaveBeenCalledTimes(2);
+    });
   });
 });

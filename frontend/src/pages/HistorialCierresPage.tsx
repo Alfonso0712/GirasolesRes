@@ -6,7 +6,7 @@ import {
   HistorialCierresFilterBar,
   HistorialCierresTable,
 } from '../components/caja';
-import { TablePagination } from '../components/ui';
+import { TablePagination, FormMessage } from '../components/ui';
 import { getFechaActualLimaStr, restarDiasLimaStr } from '../utils/formatters';
 import { PageHeader, PageContainer } from '../components/layout';
 import type { HistorialCierresItemDto, HistorialCierresPaginadoDto } from '../types/caja';
@@ -55,6 +55,7 @@ export const HistorialCierresPage: React.FC<HistorialCierresPageProps> = ({ sess
   const [totalPaginas, setTotalPaginas] = useState<number>(1);
   const [cargando, setCargando] = useState<boolean>(true);
   const [errorCarga, setErrorCarga] = useState<string | null>(null);
+  const [errorPdf, setErrorPdf] = useState<string | null>(null);
   const [descargandoPdfId, setDescargandoPdfId] = useState<string | null>(null);
 
   // Filtro de búsqueda por cajero (client-side)
@@ -187,13 +188,16 @@ export const HistorialCierresPage: React.FC<HistorialCierresPageProps> = ({ sess
 
   const handleDescargarPdf = async (cajaId: string) => {
     if (descargandoPdfId) return;
+    setErrorPdf(null);
     try {
       setDescargandoPdfId(cajaId);
       await cajaService.descargarCierrePdf(cajaId, session.token);
     } catch (err: unknown) {
       const msg =
-        err instanceof Error ? err.message : 'Error al descargar el comprobante de cierre PDF.';
-      alert(msg);
+        err instanceof Error && err.message
+          ? err.message
+          : 'No se pudo descargar el comprobante de cierre en PDF. Intente nuevamente.';
+      setErrorPdf(msg);
     } finally {
       setDescargandoPdfId(null);
     }
@@ -224,6 +228,21 @@ export const HistorialCierresPage: React.FC<HistorialCierresPageProps> = ({ sess
         />
 
         {/* 2. Barra de Filtros Unificada */}
+        {errorPdf && (
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <div className="flex-1">
+              <FormMessage type="error" message={errorPdf} className="p-3 mb-0" />
+            </div>
+            <button
+              type="button"
+              onClick={() => setErrorPdf(null)}
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-alert-error-border bg-alert-error-bg text-alert-error-text hover:opacity-80 text-sm font-bold cursor-pointer shrink-0"
+              aria-label="Cerrar aviso de error"
+            >
+              ×
+            </button>
+          </div>
+        )}
         <HistorialCierresFilterBar
           busquedaCajero={busquedaCajero}
           onBusquedaCajeroChange={setBusquedaCajero}

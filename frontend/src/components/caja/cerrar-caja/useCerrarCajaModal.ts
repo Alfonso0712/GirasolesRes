@@ -35,6 +35,7 @@ export function useCerrarCajaModal({
   const [descargandoPdf, setDescargandoPdf] = useState<boolean>(false);
   const [resultadoCierre, setResultadoCierre] = useState<CerrarCajaResponseDto | null>(null);
   const [errorServidor, setErrorServidor] = useState<string | null>(null);
+  const [errorPdf, setErrorPdf] = useState<string | null>(null);
 
   const inputContadoRef = useRef<HTMLInputElement>(null);
   const cancelBtnRef = useRef<HTMLButtonElement>(null);
@@ -46,6 +47,7 @@ export function useCerrarCajaModal({
     setCargandoResumen(true);
     setErrorCarga(null);
     setErrorServidor(null);
+    setErrorPdf(null);
     setPasoConfirmacion(false);
     setResultadoCierre(null);
 
@@ -70,6 +72,7 @@ export function useCerrarCajaModal({
       setResultadoCierre(null);
       setErrorCarga(null);
       setErrorServidor(null);
+      setErrorPdf(null);
       setPasoConfirmacion(false);
     }
   }, [isOpen, cargarResumen]);
@@ -230,11 +233,15 @@ export function useCerrarCajaModal({
     const cajaId = resultadoCierre?.cajaId || resumen?.cajaId;
     if (!cajaId || descargandoPdf) return;
     setDescargandoPdf(true);
+    setErrorPdf(null);
     try {
       await cajaService.descargarCierrePdf(cajaId, token);
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Error al descargar el PDF.';
-      alert(msg);
+      const msg =
+        err instanceof Error && err.message
+          ? err.message
+          : 'No se pudo descargar el comprobante de cierre en PDF. Intente nuevamente.';
+      setErrorPdf(msg);
     } finally {
       setDescargandoPdf(false);
     }
@@ -258,6 +265,8 @@ export function useCerrarCajaModal({
     resultadoCierre,
     errorServidor,
     setErrorServidor,
+    errorPdf,
+    setErrorPdf,
     inputContadoRef,
     cancelBtnRef,
     modalRef,
