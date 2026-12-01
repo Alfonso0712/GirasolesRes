@@ -1,10 +1,17 @@
+using System.Security.Claims;
+using System.Text.Json;
+using GirasolesRes.API.Controllers;
 using GirasolesRes.Application.Common;
 using GirasolesRes.Application.DTOs.Mesas;
 using GirasolesRes.Application.Interfaces.Persistence;
+using GirasolesRes.Application.Interfaces.Services;
 using GirasolesRes.Application.Services;
 using GirasolesRes.Domain.Common;
 using GirasolesRes.Domain.Entities;
 using GirasolesRes.Domain.Enums;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 using Moq;
 using Xunit;
 
@@ -187,5 +194,111 @@ public class MesaServiceUnitTests
         // ASSERT
         Assert.Single(resultados);
         Assert.Equal(MensajesCatalogo.MSG_81, resultados[0].ErrorMessage);
+    }
+
+    [Fact]
+    public async Task ListarMesasAsync_MesasOcupadasYLibres_ExponeDatosOcupacionSinNMasUnoYOmiteEnLibres_P29()
+    {
+        // ARRANGE
+        var mesaLibre = new Mesa("Mesa 1");
+        var mesaOcupada1 = new Mesa("Mesa 2");
+        mesaOcupada1.CambiarOcupacion(EstadoOcupacionMesa.Ocupada);
+        var mesaOcupada2 = new Mesa("Mesa 3");
+        mesaOcupada2.CambiarOcupacion(EstadoOcupacionMesa.Ocupada);
+
+        var ocupadaDesde1 = new DateTime(2026, 11, 30, 17, 30, 0, DateTimeKind.Utc);
+        var mozoId1 = Guid.NewGuid();
+        var ocupadaDesde2 = new DateTime(2026, 11, 30, 18, 0, 0, DateTimeKind.Utc);
+        var mozoId2 = Guid.NewGuid();
+
+        _mesaRepoMock.Setup(r => r.ListarMesasAsync(null, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new List<Mesa> { mesaLibre, mesaOcupada1, mesaOcupada2 });
+
+        _mesaRepoMock.Setup(r => r.ObtenerResumenOcupacionActivaAsync(
+                It.Is<IReadOnlyCollection<Guid>>(ids => ids.Count == 2 && ids.Contains(mesaOcupada1.Id_Mesa) && ids.Contains(mesaOcupada2.Id_Mesa)),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Dictionary<Guid, MesaOcupacionResumenDto>
+            {
+                [mesaOcupada1.Id_Mesa] = new MesaOcupacionResumenDto(mesaOcupada1.Id_Mesa, ocupadaDesde1, 84.50m, mozoId1, "Mario Mozo"),
+                [mesaOcupada2.Id_Mesa] = new MesaOcupacionResumenDto(mesaOcupada2.Id_Mesa, ocupadaDesde2, 42.00m, mozoId2, "Lucía Mozo"),
+            });
+
+        // ACT
+        var resultado = await _service.ListarMesasAsync(null, false, "Mozo");
+
+        // ASSERT
+        Assert.True(resultado.IsSuccess);
+        Assert.NotNull(resultado.Data);
+        Assert.Equal(3, resultado.Data!.Count);
+
+        // Mesa libre no tiene los campos nuevos y el JSON los omite
+        var dtoLibre = resultado.Data[0];
+        Assert.Equal("Mesa 1", dtoLibre.Nombre);
+        Assert.Null(dtoLibre.OcupadaDesde);
+        Assert.Null(dtoLibre.TotalConsumo);
+        Assert.Null(dtoLibre.MozoId);
+        Assert.Null(dtoLibre.MozoNombre);
+
+        var jsonOptions = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
+        var jsonLibre = JsonSerializer.Serialize(dtoLibre, jsonOptions);
+        Assert.DoesNotContain("ocupadaDesde", jsonLibre);
+        Assert.DoesNotContain("totalConsumo", jsonLibre);
+        Assert.DoesNotContain("mozoId", jsonLibre);
+        Assert.DoesNotContain("mozoNombre", jsonLibre);
+
+        // Mesas ocupadas devuelven los campos nuevos
+        var dtoOcupada1 = resultado.Data[1];
+        Assert.Equal(ocupadaDesde1, dtoOcupada1.OcupadaDesde);
+        Assert.Equal(84.50m, dtoOcupada1.TotalConsumo);
+        Assert.Equal(mozoId1, dtoOcupada1.MozoId);
+        Assert.Equal("Mario Mozo", dtoOcupada1.MozoNombre);
+
+        // Verificación estricta anti N+1: una sola consulta agrupada para todas las mesas ocupadas
+        _mesaRepoMock.Verify(
+            r => r.ObtenerResumenOcupacionActivaAsync(It.IsAny<IReadOnlyCollection<Guid>>(), It.IsAny<CancellationToken>()),
+            Times.Once);
+    }
+
+    [Fact]
+    public async Task MesasController_Listar_RetornaOkConCamposOpcionalesDeOcupacion_P29()
+    {
+        // ARRANGE
+        var serviceMock = new Mock<IMesaService>();
+        var loggerMock = new Mock<ILogger<MesasController>>();
+        var mozoId = Guid.NewGuid();
+        var ocupadaDesde = new DateTime(2026, 11, 30, 17, 45, 0, DateTimeKind.Utc);
+
+        var dtos = new List<MesaDto>
+        {
+            new MesaDto(Guid.NewGuid(), "Mesa 1", "Libre", true),
+            new MesaDto(Guid.NewGuid(), "Mesa 2", "Ocupada", true, ocupadaDesde, 65.00m, mozoId, "Mario Mozo")
+        };
+
+        serviceMock.Setup(s => s.ListarMesasAsync(null, false, "Mozo", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(Result<List<MesaDto>>.Exitoso(dtos));
+
+        var controller = new MesasController(serviceMock.Object, loggerMock.Object);
+        controller.ControllerContext = new ControllerContext
+        {
+            HttpContext = new DefaultHttpContext
+            {
+                User = new ClaimsPrincipal(new ClaimsIdentity(new[]
+                {
+                    new Claim(ClaimTypes.Role, "Mozo"),
+                    new Claim(ClaimTypes.Name, "mozo01")
+                }, "TestAuth"))
+            }
+        };
+
+        // ACT
+        var actionResult = await controller.Listar(null, false, CancellationToken.None);
+
+        // ASSERT
+        var okResult = Assert.IsType<OkObjectResult>(actionResult);
+        var payload = Assert.IsType<List<MesaDto>>(okResult.Value);
+        Assert.Equal(2, payload.Count);
+        Assert.Null(payload[0].OcupadaDesde);
+        Assert.Equal(65.00m, payload[1].TotalConsumo);
+        Assert.Equal("Mario Mozo", payload[1].MozoNombre);
     }
 }

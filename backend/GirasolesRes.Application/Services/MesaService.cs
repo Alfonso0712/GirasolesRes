@@ -43,15 +43,44 @@ public class MesaService : IMesaService
 
             var mesas = await _mesaRepository.ListarMesasAsync(filtroOcupacion, puedeVerInactivas, cancellationToken);
 
+            // P29: Obtener tiempo, total y mozo en una única consulta agrupada para mesas ocupadas
+            var mesaIdsOcupadas = mesas
+                .Where(m => m.Mes_Ocupacion == EstadoOcupacionMesa.Ocupada)
+                .Select(m => m.Id_Mesa)
+                .ToList();
+
+            Dictionary<Guid, MesaOcupacionResumenDto> resumenOcupacion = mesaIdsOcupadas.Count > 0
+                ? (await _mesaRepository.ObtenerResumenOcupacionActivaAsync(mesaIdsOcupadas, cancellationToken))
+                    ?? new Dictionary<Guid, MesaOcupacionResumenDto>()
+                : new Dictionary<Guid, MesaOcupacionResumenDto>();
+
             // Orden natural: Mesa 2 antes que Mesa 10 (CUS06.2)
             var mesasOrdenadas = mesas
                 .OrderBy(m => m.Mes_Nombre, NaturalStringComparer.Instance)
-                .Select(m => new MesaDto(
-                    m.Id_Mesa,
-                    m.Mes_Nombre,
-                    m.Mes_Ocupacion.ToString(),
-                    m.Mes_Activa
-                ))
+                .Select(m =>
+                {
+                    if (m.Mes_Ocupacion == EstadoOcupacionMesa.Ocupada &&
+                        resumenOcupacion.TryGetValue(m.Id_Mesa, out var info))
+                    {
+                        return new MesaDto(
+                            m.Id_Mesa,
+                            m.Mes_Nombre,
+                            m.Mes_Ocupacion.ToString(),
+                            m.Mes_Activa,
+                            info.OcupadaDesde,
+                            info.TotalConsumo,
+                            info.MozoId,
+                            string.IsNullOrWhiteSpace(info.MozoNombre) ? null : info.MozoNombre
+                        );
+                    }
+
+                    return new MesaDto(
+                        m.Id_Mesa,
+                        m.Mes_Nombre,
+                        m.Mes_Ocupacion.ToString(),
+                        m.Mes_Activa
+                    );
+                })
                 .ToList();
 
             return Result<List<MesaDto>>.Exitoso(mesasOrdenadas);

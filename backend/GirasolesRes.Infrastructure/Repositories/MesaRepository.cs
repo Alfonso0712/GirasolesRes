@@ -1,3 +1,4 @@
+using GirasolesRes.Application.DTOs.Mesas;
 using GirasolesRes.Application.Interfaces.Persistence;
 using GirasolesRes.Domain.Entities;
 using GirasolesRes.Domain.Enums;
@@ -54,6 +55,50 @@ public class MesaRepository : IMesaRepository
         }
 
         return await query.ToListAsync(cancellationToken);
+    }
+
+    public async Task<Dictionary<Guid, MesaOcupacionResumenDto>> ObtenerResumenOcupacionActivaAsync(
+        IReadOnlyCollection<Guid> mesaIds,
+        CancellationToken cancellationToken = default)
+    {
+        if (mesaIds.Count == 0)
+        {
+            return new Dictionary<Guid, MesaOcupacionResumenDto>();
+        }
+
+        // Consulta única proyectada para todas las mesas ocupadas (evita N+1)
+        var pedidosActivos = await _context.Pedidos
+            .AsNoTracking()
+            .Where(p => p.Id_Mesa.HasValue &&
+                        mesaIds.Contains(p.Id_Mesa.Value) &&
+                        p.Ped_Estado != EstadoPedido.Pagado &&
+                        p.Ped_Estado != EstadoPedido.Anulado)
+            .Select(p => new
+            {
+                MesaId = p.Id_Mesa!.Value,
+                p.Ped_FechaHoraUtc,
+                p.Ped_Total,
+                p.Id_Usuario,
+                MozoNombre = p.Ped_Usuario != null ? p.Ped_Usuario.Usu_Nombre : string.Empty
+            })
+            .ToListAsync(cancellationToken);
+
+        return pedidosActivos
+            .GroupBy(p => p.MesaId)
+            .ToDictionary(
+                g => g.Key,
+                g =>
+                {
+                    var masAntiguo = g.OrderBy(p => p.Ped_FechaHoraUtc).First();
+                    var totalConsumo = decimal.Round(g.Sum(p => p.Ped_Total), 2);
+                    return new MesaOcupacionResumenDto(
+                        g.Key,
+                        masAntiguo.Ped_FechaHoraUtc,
+                        totalConsumo,
+                        masAntiguo.Id_Usuario,
+                        masAntiguo.MozoNombre
+                    );
+                });
     }
 
     public async Task AgregarAsync(Mesa mesa, CancellationToken cancellationToken = default)
