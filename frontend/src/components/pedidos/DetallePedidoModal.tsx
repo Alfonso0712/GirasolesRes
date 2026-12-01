@@ -1,5 +1,7 @@
 import React from 'react';
-import { X, Clock, User, AlertCircle, ChefHat, CheckCircle2, AlertTriangle, Trash2 } from 'lucide-react';
+import { X, Clock, User, AlertCircle, ChefHat, Trash2 } from 'lucide-react';
+import { StatusBadge } from '../ui';
+import { EstadoPedidoTimeline } from './EstadoPedidoTimeline';
 import type { DetallePedidoCompletoDto } from '../../types/pedido';
 
 interface DetallePedidoModalProps {
@@ -17,59 +19,14 @@ export const DetallePedidoModal: React.FC<DetallePedidoModalProps> = ({
   onClose,
   onAbrirAnular,
   puedeAnular = false,
-  motivoDeshabilitado
+  motivoDeshabilitado,
 }) => {
   if (!isOpen || !pedido) return null;
 
-  const destino = pedido.tipo === 'Mesa'
-    ? (pedido.mesa || 'Mesa')
-    : `Para llevar${pedido.referencia ? ` (${pedido.referencia})` : ''}`;
-
-  const renderBadgeEstado = (estado: string) => {
-    switch (estado.toLowerCase()) {
-      case 'pendiente':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">
-            <Clock className="w-3.5 h-3.5" />
-            Pendiente
-          </span>
-        );
-      case 'enpreparacion':
-      case 'en preparación':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-300">
-            <ChefHat className="w-3.5 h-3.5" />
-            En preparación
-          </span>
-        );
-      case 'listo':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 animate-pulse">
-            <CheckCircle2 className="w-3.5 h-3.5" />
-            Listo
-          </span>
-        );
-      case 'pagado':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700 border border-neutral-300">
-            Pagado
-          </span>
-        );
-      case 'anulado':
-        return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300">
-            <AlertTriangle className="w-3.5 h-3.5" />
-            Anulado
-          </span>
-        );
-      default:
-        return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700">
-            {estado}
-          </span>
-        );
-    }
-  };
+  const destino =
+    pedido.tipo === 'Mesa'
+      ? pedido.mesa || 'Mesa'
+      : `Para llevar${pedido.referencia ? ` (${pedido.referencia})` : ''}`;
 
   return (
     <div
@@ -86,7 +43,7 @@ export const DetallePedidoModal: React.FC<DetallePedidoModalProps> = ({
               <h3 id="detalle-title" className="text-xl font-sans font-bold text-ink">
                 Pedido N.º {pedido.numero}
               </h3>
-              {renderBadgeEstado(pedido.estado)}
+              <StatusBadge status={pedido.estado} />
             </div>
             <p className="text-sm font-semibold text-accent mt-0.5">{destino}</p>
           </div>
@@ -105,13 +62,25 @@ export const DetallePedidoModal: React.FC<DetallePedidoModalProps> = ({
         <div className="grid grid-cols-2 gap-3 py-3 text-xs text-neutral-600 bg-neutral-50/70 px-4 rounded-xl my-4">
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 text-neutral-500" />
-            <span>Hora de registro: <strong>{pedido.hora}</strong></span>
+            <span>
+              Hora de registro: <strong>{pedido.hora}</strong>
+            </span>
           </div>
           <div className="flex items-center gap-2">
             <User className="w-4 h-4 text-neutral-500" />
-            <span>Registrado por: <strong>{pedido.registradoPor}</strong></span>
+            <span>
+              Registrado por: <strong>{pedido.registradoPor}</strong>
+            </span>
           </div>
         </div>
+
+        {/* P27: Línea de tiempo del estado del pedido */}
+        <EstadoPedidoTimeline
+          estado={pedido.estado}
+          horaRegistro={pedido.hora}
+          mostrarBadge={false}
+          className="mb-4"
+        />
 
         {/* Motivo de anulación si aplica */}
         {pedido.estado.toLowerCase() === 'anulado' && pedido.motivoAnulacion && (
@@ -136,15 +105,26 @@ export const DetallePedidoModal: React.FC<DetallePedidoModalProps> = ({
                 <caption className="sr-only">Líneas del pedido</caption>
                 <thead className="bg-canvas text-ink-muted font-semibold text-xs uppercase tracking-wider border-b border-line">
                   <tr>
-                    <th scope="col" className="py-2.5 px-3 w-14 text-center">Cant.</th>
-                    <th scope="col" className="py-2.5 px-3">Plato / Bebida</th>
-                    <th scope="col" className="py-2.5 px-3 text-right w-24">P. Unit.</th>
-                    <th scope="col" className="py-2.5 px-3 text-right w-24">Subtotal</th>
+                    <th scope="col" className="py-2.5 px-3 w-14 text-center">
+                      Cant.
+                    </th>
+                    <th scope="col" className="py-2.5 px-3">
+                      Plato / Bebida
+                    </th>
+                    <th scope="col" className="py-2.5 px-3 text-right w-24">
+                      P. Unit.
+                    </th>
+                    <th scope="col" className="py-2.5 px-3 text-right w-24">
+                      Subtotal
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line-soft">
                   {pedido.lineas.map((linea) => (
-                    <tr key={linea.detalleId} className="hover:bg-neutral-50/50 border-b border-line-soft">
+                    <tr
+                      key={linea.detalleId}
+                      className="hover:bg-neutral-50/50 border-b border-line-soft"
+                    >
                       <td className="py-2.5 px-3 font-semibold text-sm text-ink text-center tabular-nums">
                         {linea.cantidad}
                       </td>
@@ -205,9 +185,7 @@ export const DetallePedidoModal: React.FC<DetallePedidoModalProps> = ({
                         </span>
                       )}
                     </div>
-                    <span className="font-semibold text-neutral-700">
-                      Estado: {c.estado}
-                    </span>
+                    <span className="font-semibold text-neutral-700">Estado: {c.estado}</span>
                   </div>
                 ))}
               </div>
@@ -251,4 +229,3 @@ export const DetallePedidoModal: React.FC<DetallePedidoModalProps> = ({
     </div>
   );
 };
-

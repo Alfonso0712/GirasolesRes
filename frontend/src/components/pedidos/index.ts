@@ -1,4 +1,5 @@
 export * from './DetallePedidoModal';
+export * from './EstadoPedidoTimeline';
 export * from './ModificarPedidoModal';
 export * from './NotaObservacionModal';
 export * from './PedidoConfirmacionModal';

@@ -2,6 +2,7 @@ import React from 'react';
 import { Eye, Trash2, Utensils, ShoppingBag } from 'lucide-react';
 import { SolesIcon } from '../ui/SolesIcon';
 import { StatusBadge, IconActionButton, DataTable, TableHead, TableBody } from '../ui';
+import { EstadoPedidoTimeline } from './EstadoPedidoTimeline';
 import { formatCurrency } from '../../utils/formatters';
 import type { PedidoItemDto } from '../../types/pedido';
 
@@ -109,7 +110,11 @@ export const PedidosTable: React.FC<PedidosTableProps> = ({
                 </div>
               </td>
               <td className="py-3 px-4 whitespace-nowrap">
-                <StatusBadge status={p.estado} />
+                {rolUsuario === 'Mozo' ? (
+                  <EstadoPedidoTimeline estado={p.estado} horaRegistro={p.hora} compact />
+                ) : (
+                  <StatusBadge status={p.estado} />
+                )}
               </td>
               <td className="py-3 px-4 text-right font-semibold tabular-nums text-sm text-ink">
                 {formatCurrency(p.total)}
