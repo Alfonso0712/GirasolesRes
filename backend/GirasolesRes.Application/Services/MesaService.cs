@@ -71,7 +71,6 @@ public class MesaService : IMesaService
                             info.TotalConsumo,
                             info.MozoId,
                             string.IsNullOrWhiteSpace(info.MozoNombre) ? null : info.MozoNombre,
-                            m.Mes_Capacidad,
                             m.Mes_Zona
                         );
                     }
@@ -81,7 +80,6 @@ public class MesaService : IMesaService
                         m.Mes_Nombre,
                         m.Mes_Ocupacion.ToString(),
                         m.Mes_Activa,
-                        Capacidad: m.Mes_Capacidad,
                         Zona: m.Mes_Zona
                     );
                 })
@@ -110,7 +108,6 @@ public class MesaService : IMesaService
                 mesa.Mes_Nombre,
                 mesa.Mes_Ocupacion.ToString(),
                 mesa.Mes_Activa,
-                Capacidad: mesa.Mes_Capacidad,
                 Zona: mesa.Mes_Zona
             ));
         }
@@ -151,11 +148,6 @@ public class MesaService : IMesaService
                 return Result<MesaDto>.Fallido(MensajesCatalogo.MSG_83);
             }
 
-            if (request.Capacidad.HasValue && (request.Capacidad.Value < 1 || request.Capacidad.Value > 50))
-            {
-                return Result<MesaDto>.Fallido("La capacidad de la mesa debe ser un número entre 1 y 50 personas.");
-            }
-
             string? zonaLimpia = null;
             if (!string.IsNullOrWhiteSpace(request.Zona))
             {
@@ -167,7 +159,7 @@ public class MesaService : IMesaService
             }
 
             // RN-42: Toda mesa nueva se registra Activa y Libre
-            var mesa = new Mesa(nombreLimpio, request.Capacidad, zonaLimpia);
+            var mesa = new Mesa(nombreLimpio, zonaLimpia);
             await _mesaRepository.AgregarAsync(mesa, cancellationToken);
 
             // RN-47: Auditoría atómica
@@ -186,7 +178,6 @@ public class MesaService : IMesaService
                 mesa.Mes_Nombre,
                 mesa.Mes_Ocupacion.ToString(),
                 mesa.Mes_Activa,
-                Capacidad: mesa.Mes_Capacidad,
                 Zona: mesa.Mes_Zona);
             return Result<MesaDto>.Exitoso(dto, MensajesCatalogo.MSG_84);
         }
@@ -234,11 +225,6 @@ public class MesaService : IMesaService
                 return Result<MesaDto>.Fallido(MensajesCatalogo.MSG_83);
             }
 
-            if (request.Capacidad.HasValue && (request.Capacidad.Value < 1 || request.Capacidad.Value > 50))
-            {
-                return Result<MesaDto>.Fallido("La capacidad de la mesa debe ser un número entre 1 y 50 personas.");
-            }
-
             string? zonaLimpia = null;
             if (!string.IsNullOrWhiteSpace(request.Zona))
             {
@@ -251,7 +237,7 @@ public class MesaService : IMesaService
 
             var nombreAnterior = mesa.Mes_Nombre;
             mesa.ActualizarNombre(nombreLimpio);
-            mesa.ActualizarCapacidadYZona(request.Capacidad, zonaLimpia);
+            mesa.ActualizarZona(zonaLimpia);
             await _mesaRepository.ActualizarAsync(mesa, cancellationToken);
 
             // RN-47: Auditoría atómica
@@ -270,7 +256,6 @@ public class MesaService : IMesaService
                 mesa.Mes_Nombre,
                 mesa.Mes_Ocupacion.ToString(),
                 mesa.Mes_Activa,
-                Capacidad: mesa.Mes_Capacidad,
                 Zona: mesa.Mes_Zona);
             return Result<MesaDto>.Exitoso(dto, MensajesCatalogo.MSG_85);
         }

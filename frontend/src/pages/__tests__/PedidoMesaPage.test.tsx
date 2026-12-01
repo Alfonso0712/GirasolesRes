@@ -28,7 +28,6 @@ describe('PedidoMesaPage - Pruebas de Caracterización y Toma de Pedidos', () =>
         id: 'm-1',
         numero: 1,
         nombre: 'Mesa 1',
-        capacidad: 4,
         activa: true,
         ocupacion: 'Libre',
       } as any,

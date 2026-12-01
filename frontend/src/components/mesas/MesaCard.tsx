@@ -6,8 +6,7 @@ import {
   PowerOff,
   Edit2,
   PlusCircle,
-  ShoppingBag,
-  Users
+  ShoppingBag
 } from 'lucide-react';
 import { SolesIcon } from '../ui/SolesIcon';
 import type { MesaItem } from '../../types/mesa';
@@ -126,14 +125,6 @@ export const MesaCard: React.FC<MesaCardProps> = ({
               <IconoEstado className="w-3 h-3 shrink-0" />
               <span>{esInactiva ? 'Inactiva' : mesa.ocupacion}</span>
             </span>
-            {mesa.capacidad !== null && mesa.capacidad !== undefined && mesa.capacidad > 0 && (
-              <span className="text-xs text-ink-muted font-medium inline-flex items-center gap-1 tabular-nums">
-                <Users className="w-3 h-3 shrink-0" aria-hidden="true" />
-                <span>
-                  {mesa.capacidad} {mesa.capacidad === 1 ? 'persona' : 'personas'}
-                </span>
-              </span>
-            )}
           </div>
         </div>
 

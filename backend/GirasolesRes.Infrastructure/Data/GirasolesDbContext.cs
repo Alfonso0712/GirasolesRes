@@ -119,7 +119,6 @@ public class GirasolesDbContext : DbContext
             entity.HasIndex(m => m.Mes_NombreNormalizado).IsUnique();
             entity.Property(m => m.Mes_Ocupacion).HasColumnName("est_ocupacion").HasConversion<string>().HasMaxLength(20).IsRequired();
             entity.Property(m => m.Mes_Activa).HasColumnName("est_activa").IsRequired().HasDefaultValue(true);
-            entity.Property(m => m.Mes_Capacidad).HasColumnName("num_capacidad");
             entity.Property(m => m.Mes_Zona).HasColumnName("nom_zona").HasMaxLength(40);
             entity.Property(m => m.Mes_FechaCreacionUtc).HasColumnName("fec_creacion_utc").IsRequired();
             entity.Property(m => m.Mes_FechaActualizacionUtc).HasColumnName("fec_actualizacion_utc");

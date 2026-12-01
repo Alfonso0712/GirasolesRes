@@ -10,9 +10,6 @@ public class CrearMesaRequest : IValidatableObject
     [JsonPropertyName("nombre")]
     public string Nombre { get; set; } = string.Empty;
 
-    [JsonPropertyName("capacidad")]
-    public int? Capacidad { get; set; }
-
     [JsonPropertyName("zona")]
     public string? Zona { get; set; }
 
@@ -28,13 +25,6 @@ public class CrearMesaRequest : IValidatableObject
                  !Regex.IsMatch(nombreLimpio, @"^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s\-.]+$"))
         {
             yield return new ValidationResult(MensajesCatalogo.MSG_82, new[] { nameof(Nombre) });
-        }
-
-        if (Capacidad.HasValue && (Capacidad.Value < 1 || Capacidad.Value > 50))
-        {
-            yield return new ValidationResult(
-                "La capacidad de la mesa debe ser un número entre 1 y 50 personas.",
-                new[] { nameof(Capacidad) });
         }
 
         if (!string.IsNullOrWhiteSpace(Zona))

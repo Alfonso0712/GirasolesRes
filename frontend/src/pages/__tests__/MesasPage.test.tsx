@@ -20,7 +20,6 @@ describe('MesasPage - Pruebas de Caracterización y Salón de Mesas', () => {
         id: 'm-1',
         numero: 1,
         nombre: 'Mesa 1',
-        capacidad: 4,
         activa: true,
         ocupacion: 'Libre',
         totalVentaActual: 0,
@@ -30,7 +29,6 @@ describe('MesasPage - Pruebas de Caracterización y Salón de Mesas', () => {
         id: 'm-2',
         numero: 2,
         nombre: 'Mesa 2',
-        capacidad: 6,
         activa: true,
         ocupacion: 'Ocupada',
         totalVentaActual: 58.0,
@@ -164,14 +162,13 @@ describe('MesasPage - Pruebas de Caracterización y Salón de Mesas', () => {
     expect(btnDesactivarOcupada.className).toContain('min-h-[44px]');
   });
 
-  it('P32: agrupa por zona, muestra capacidad («4 personas») y valida campos opcionales en el formulario', async () => {
+  it('D1: agrupa y filtra por zona sin mostrar ni solicitar capacidad en el formulario', async () => {
     vi.spyOn(mesaService, 'getMesasService').mockResolvedValue([
       {
         id: 'm-1',
         nombre: 'Mesa 1',
         activa: true,
         ocupacion: 'Libre',
-        capacidad: 4,
         zona: 'Salón',
       },
       {
@@ -179,17 +176,15 @@ describe('MesasPage - Pruebas de Caracterización y Salón de Mesas', () => {
         nombre: 'Mesa T1',
         activa: true,
         ocupacion: 'Libre',
-        capacidad: 6,
         zona: 'Terraza',
       },
     ]);
 
     render(<MesasPage session={mockSession} onLogout={vi.fn()} />);
 
-    expect(await screen.findByText('4 personas')).toBeInTheDocument();
-    expect(screen.getByText('6 personas')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Salón' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Salón' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Terraza' })).toBeInTheDocument();
+    expect(screen.queryByText(/personas/i)).not.toBeInTheDocument();
 
     // Filtrar por zona Terraza
     const selectZona = screen.getByLabelText(/Zona:/i);
@@ -197,16 +192,10 @@ describe('MesasPage - Pruebas de Caracterización y Salón de Mesas', () => {
     expect(screen.queryByText('Mesa 1')).not.toBeInTheDocument();
     expect(screen.getByText('Mesa T1')).toBeInTheDocument();
 
-    // Abrir modal Nueva mesa y validar capacidad inválida
+    // Abrir modal Nueva mesa y comprobar que no existe campo Capacidad pero sí Zona
     fireEvent.click(screen.getByRole('button', { name: /Nueva mesa/i }));
-    const inputNombre = await screen.findByLabelText(/Número o nombre de la mesa/i);
-    const inputCapacidad = screen.getByLabelText(/Capacidad/i);
-    fireEvent.change(inputNombre, { target: { value: 'Mesa 9' } });
-    fireEvent.change(inputCapacidad, { target: { value: '99' } });
-    fireEvent.click(screen.getByRole('button', { name: /Guardar mesa/i }));
-
-    expect(
-      await screen.findByText(/La capacidad de la mesa debe estar entre 1 y 50 personas/i)
-    ).toBeInTheDocument();
+    await screen.findByLabelText(/Número o nombre de la mesa/i);
+    expect(screen.queryByLabelText(/Capacidad/i)).not.toBeInTheDocument();
+    expect(screen.getByLabelText(/Zona \(opcional\)/i)).toBeInTheDocument();
   });
 });

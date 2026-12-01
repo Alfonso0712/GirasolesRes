@@ -281,13 +281,11 @@ export function useMesasManagement({ session, onLogout }: UseMesasManagementProp
 
   const handleGuardarMesa = async (datos: {
     nombre: string;
-    capacidad: number | null;
     zona: string | null;
   }) => {
     try {
       const payload = {
         nombre: datos.nombre,
-        capacidad: datos.capacidad,
         zona: datos.zona,
       };
       if (formModo === 'crear') {

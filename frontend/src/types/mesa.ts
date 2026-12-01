@@ -11,19 +11,16 @@ export interface MesaItem {
   totalConsumo?: number | null;
   mozoId?: string | null;
   mozoNombre?: string | null;
-  capacidad?: number | null;
   zona?: string | null;
 }
 
 export interface CrearMesaData {
   nombre: string;
-  capacidad?: number | null;
   zona?: string | null;
 }
 
 export interface ActualizarMesaData {
   nombre: string;
-  capacidad?: number | null;
   zona?: string | null;
 }
 

@@ -12,7 +12,6 @@ public class Mesa
     public string Mes_NombreNormalizado { get; private set; } = string.Empty;
     public EstadoOcupacionMesa Mes_Ocupacion { get; private set; } = EstadoOcupacionMesa.Libre;
     public bool Mes_Activa { get; private set; } = true;
-    public int? Mes_Capacidad { get; private set; }
     public string? Mes_Zona { get; private set; }
     public DateTime Mes_FechaCreacionUtc { get; private set; }
     public DateTime? Mes_FechaActualizacionUtc { get; private set; }
@@ -20,14 +19,13 @@ public class Mesa
     // Constructor privado para EF Core
     private Mesa() { }
 
-    public Mesa(string mesNombre, int? mesCapacidad = null, string? mesZona = null)
+    public Mesa(string mesNombre, string? mesZona = null)
     {
         Id_Mesa = Guid.NewGuid();
         Mes_Nombre = LimpiarEspacios(mesNombre);
         Mes_NombreNormalizado = NormalizarNombre(Mes_Nombre);
         Mes_Ocupacion = EstadoOcupacionMesa.Libre;
         Mes_Activa = true;
-        Mes_Capacidad = mesCapacidad;
         Mes_Zona = NormalizarZonaOpcional(mesZona);
         Mes_FechaCreacionUtc = DateTime.UtcNow;
     }
@@ -39,9 +37,8 @@ public class Mesa
         Mes_FechaActualizacionUtc = DateTime.UtcNow;
     }
 
-    public void ActualizarCapacidadYZona(int? capacidad, string? zona)
+    public void ActualizarZona(string? zona)
     {
-        Mes_Capacidad = capacidad;
         Mes_Zona = NormalizarZonaOpcional(zona);
         Mes_FechaActualizacionUtc = DateTime.UtcNow;
     }

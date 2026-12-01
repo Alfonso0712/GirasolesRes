@@ -303,13 +303,12 @@ public class MesaServiceUnitTests
     }
 
     [Fact]
-    public async Task RegistrarMesaAsync_ConCapacidadYZonaOpcionales_GuardaYValidaCorrectamente_P32()
+    public async Task RegistrarMesaAsync_ConZonaOpcional_GuardaYValidaCorrectamente_D1()
     {
         // ARRANGE
         var request = new CrearMesaRequest
         {
             Nombre = "Terraza 1",
-            Capacidad = 4,
             Zona = "  Terraza  "
         };
 
@@ -322,13 +321,12 @@ public class MesaServiceUnitTests
         // ASSERT
         Assert.True(resultado.IsSuccess);
         Assert.NotNull(resultado.Data);
-        Assert.Equal(4, resultado.Data!.Capacidad);
-        Assert.Equal("Terraza", resultado.Data.Zona);
+        Assert.Equal("Terraza", resultado.Data!.Zona);
 
-        // Validar rechazo de capacidad fuera de rango
-        var reqInvalido = new CrearMesaRequest { Nombre = "Mesa 9", Capacidad = 0 };
+        // Validar rechazo de zona con más de 40 caracteres
+        var reqInvalido = new CrearMesaRequest { Nombre = "Mesa 9", Zona = new string('A', 41) };
         var errores = reqInvalido.Validate(new System.ComponentModel.DataAnnotations.ValidationContext(reqInvalido)).ToList();
         Assert.Single(errores);
-        Assert.Contains("capacidad", errores[0].ErrorMessage!, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("zona", errores[0].ErrorMessage!, StringComparison.OrdinalIgnoreCase);
     }
 }
