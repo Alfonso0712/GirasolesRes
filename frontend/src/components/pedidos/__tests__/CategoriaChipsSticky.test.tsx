@@ -52,6 +52,7 @@ describe('P25: Barra de categorías fija con scroll-spy y navegación por teclad
     class MockIntersectionObserver implements IntersectionObserver {
       readonly root = null;
       readonly rootMargin = '';
+      readonly scrollMargin = '';
       readonly thresholds = [];
       constructor(cb: IntersectionObserverCallback) {
         observerCallback = cb;

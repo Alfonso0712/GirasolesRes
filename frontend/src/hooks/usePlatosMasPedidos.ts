@@ -44,8 +44,8 @@ export function usePlatosMasPedidos({
       if (rol === 'Administrador' && typeof reporteService.obtenerReportePlatos === 'function') {
         const { desde, hasta } = obtenerRangoUltimos7Dias();
         const reporte = await reporteService.obtenerReportePlatos(token, desde, hasta);
-        if (reporte && Array.isArray(reporte.platos) && reporte.platos.length > 0) {
-          const ordenados = [...reporte.platos]
+        if (reporte && Array.isArray(reporte.items) && reporte.items.length > 0) {
+          const ordenados = [...reporte.items]
             .filter((p) => p.cantidad > 0 && p.activo)
             .sort((a, b) => b.cantidad - a.cantidad)
             .map((p) => p.productoId);

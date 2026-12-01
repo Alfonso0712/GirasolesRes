@@ -58,12 +58,12 @@ describe('P26: Chip «Más pedidos» al inicio del catálogo', () => {
 
   it('muestra «Más pedidos» como primera categoría con máximo 8 platos usando reporte de platos para Administrador', async () => {
     vi.spyOn(reporteService, 'obtenerReportePlatos').mockResolvedValue({
-      desde: '2026-11-24',
-      hasta: '2026-11-30',
-      totalUnidades: 100,
-      montoTotal: 2000,
-      porCategoria: [],
-      platos: catalogoMock.map((p, idx) => ({
+      totalPlatos: 100,
+      totalMonto: 2000,
+      totalVentas: 40,
+      coincide: true,
+      subtotales: [],
+      items: catalogoMock.map((p, idx) => ({
         productoId: p.id,
         producto: p.nombre,
         categoria: p.categoria,
