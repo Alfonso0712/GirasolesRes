@@ -266,3 +266,42 @@ npm --prefix frontend run test:a11y -- --execArgv="--import=./src/test/node20-pr
 
 > **Nota técnica:** La regla `color-contrast` se excluye únicamente en el entorno `jsdom` (al no existir renderizado canvas real); el contraste AA ($\ge 4.5:1$) se verifica mediante los tokens semánticos documentados en `P09` y auditoría en navegador real.
 
+---
+
+## 8. Re-evaluación Post-Correcciones (Recorrido en Vivo de Tareas P02 y Comparativa)
+
+> **Aclaración metodológica:** Las tablas de la Sección 6 permanecen **vacías** porque aún no se han ejecutado sesiones presenciales con participantes humanos reales (no se inventan entrevistas ni puntajes SUS). Como evaluación técnica inmediata tras completar las iteraciones `IT-01` a `IT-19`, el **2026-11-30** se repitieron en vivo en el navegador real (`http://localhost:5173` contra la API real en `http://localhost:5050` y PostgreSQL `girasoles_db`) las **4 tareas oficiales de P02** más la validación de ruta 404 (`P24`), comparando el estado observado frente a la línea base previa (`IT-00` / `03-evaluacion-heuristica.md`).
+
+### 8.1 Resultados del Recorrido en Vivo Post-Correcciones (2026-11-30)
+
+| Tarea / Escenario | Rol | ¿Completada? | Clics aprox. | Errores consola / `alert()` | Mejoras verificadas en vivo y hallazgos |
+| :--- | :--- | :---: | :-: | :-: | :--- |
+| **Ruta 404 (`P24`)** (`/ruta-inexistente-prueba`) | Público | **Sí** | 1 | `0` / `0` | Mostró «No encontramos la página», la ruta solicitada y «Volver al inicio»; regresó a `/` y la barra de categorías de la carta permaneció fija (`y=80`) al hacer scroll de 350 px. |
+| **`T-MOZ-01`** (Mesa libre → pedido + nota `"Sin ají, poco condimento"` → envío a cocina) | Mozo | **Sí** *(tras ajuste `IT-20`)* | ~11 | `0` / `0` | `#/mesas` mostró contadores en filtros (`Todas 11`, `Libres 10`, `Ocupadas 1`, `Mis mesas 0`) y buscador; `#/pedidos-mesa` mostró chip **«Más pedidos»** y registró Pedido N.º 2 (`201`); `#/pedidos` mostró **`EstadoPedidoTimeline`** en la fila del Mozo y en el modal de detalle. **Hallazgo detectado y corregido (`IT-20`):** a 1015 px (`< lg`), `overflow-hidden` en `CatalogoPedido.tsx` desplazaba los chips fuera de pantalla; se corrigió a `lg:overflow-hidden` + `root` adaptativo en `IntersectionObserver`. |
+| **`T-COC-01`** (KDS: localizar nota → iniciar → marcar listo → deshacer en 10 s → confirmar listo) | Cocinero | **Sí** | ~7 | `0` / `0` | Nota `"Obs: Sin ají, poco condimento"` visible en la comanda; «Iniciar preparación», «Marcar como listo» y «Deshacer» dentro de 10 s funcionaron sin ningún `alert()` nativo. *Observación menor (backlog):* el toast dijo `"Comanda N.º 1"` / `"a el mozo"`. |
+| **`T-CAJ-01`** (Abrir caja si cerrada → cobrar en efectivo con vuelto → emitir Boleta) | Cajero | **Sí** | ~13 | `0` / `0` | Flujo completo en `#/caja` (cierre de turno pendiente previo + apertura con chip `S/ 100` + cobro de Pedido N.º 2 de `S/ 18.00` con `S/ 100.00`): cálculo automático de vuelto `S/ 82.00` y emisión de Boleta `B001-000002` en `TicketComprobanteModal` con nota incluida (`201`). |
+| **`T-ADM-01`** (Reportes → Ventas → Últimos 7 días → gráfico/tabla → recarga `F5` → exportar CSV) | Administrador | **Sí** | ~9 | `0` / `0` | Gráfico SVG «Tendencia de ventas por día» renderizado con alternador **«Ver como tabla»** / **«Ver como gráfico»**; `F5` mantuvo `#/reportes` (`P06`); exportación descargó `Reporte_Ventas_2026-11-24_2026-11-30.csv` con toast de confirmación y 0 errores de consola. |
+
+### 8.2 Comparativa Objetiva: Antes (`IT-00`) vs. Después (`IT-01`–`IT-20`)
+
+| Criterio / Tarea P02 | Antes de las correcciones (`IT-00`) | Después de las correcciones (`IT-01`–`IT-20`) | Cambio verificado |
+| :--- | :--- | :--- | :--- |
+| **`T-MOZ-01` (Salón, toma de pedido y seguimiento)** | Mesas sin buscador ni contadores en filtros ni «Mis mesas»; pérdida de borrador al recargar; catálogo sin «Más pedidos» ni categorías fijas; sin línea de tiempo de estado; sin «Repetir última ronda». | Buscador (`Esc`), contadores, «Mis mesas», capacidad y zonas opcionales; borrador persistente (`sessionStorage`); categorías sticky (`< lg` y `lg+`) + «Más pedidos»; `EstadoPedidoTimeline` accesible y «Repetir última ronda». | **Mejora integral** en eficacia, eficiencia y retroalimentación (Nielsen H1, H5, H6, H7). |
+| **`T-COC-01` (KDS y recuperación de errores)** | Errores de red mostraban `alert()` bloqueante del navegador (`H-01`); texto del contador de deshacer con contraste `< 4.5:1` (`P09`). | 0 `alert()` nativos; avisos no bloqueantes con botón «Reintentar»; contraste WCAG AA (`12.09:1` / `9.75:1`) en la barra de deshacer de 10 s. | **Resuelto `H-01` (severidad 3)** y contraste AA verificado. |
+| **`T-CAJ-01` (Cobro en efectivo y emisión)** | Campos de monto/DNI/RUC sin `inputMode` numérico/decimal móvil; errores de caja/cierres con `alert()`; tablas sin `<caption>`. | Teclado numérico/decimal (`inputMode`), `autoComplete`/`enterKeyHint`, 0 `alert()`, tablas con `scope` y `<caption>`, y `CobroModal` con **0 violaciones `vitest-axe`**. | **Reducción de errores de entrada** y cumplimiento WCAG 2.2 automatizado. |
+| **`T-ADM-01` (Reportes, navegación y administración)** | `F5` perdía la vista de Reportes; solo tablas sin gráficos ni `aria-sort`; botones admin de mesas de 28 px; rutas desconocidas abrían la landing. | `F5` conserva `#/reportes`; gráficos SVG `BarChart`/`LineChart` con «Ver como tabla»; `aria-sort` en tabla ordenable; botones admin de 44 px; página 404 amable con «Volver al inicio». | **Cumplimiento de Ley de Fitts, WCAG 1.3.1 / 1.4.1** y persistencia de navegación. |
+| **Calidad automatizada del repositorio** | Sin suite `vitest-axe`. | `dotnet test` **346/346**, `oxlint` **0 errores**, `tsc -b && vite build` limpio, `test:a11y` **6/6 (0 violaciones)**. | **Evaluación continua operativa** (ISO 9241-210). |
+
+### 8.3 Plantilla Comparativa para Sesiones con Usuarios Reales: Ronda 1 vs. Ronda 2 (Vacía)
+
+> Complete esta tabla cuando se realicen las pruebas presenciales con 3 a 5 usuarios reales por rol (antes y después de las mejoras o entre versiones futuras):
+
+| Rol / Tarea | Métrica | Ronda 1 (Pre-mejoras — usuarios reales) | Ronda 2 (Post-mejoras — usuarios reales) | Variación ($\Delta$) |
+| :--- | :--- | :---: | :---: | :---: |
+| **Mozo (`T-MOZ-01`)** | Tasa de éxito (%) / Tiempo medio (s) / Errores / SUS | *(Pendiente de campo)* | *(Pendiente de campo)* | |
+| **Cocinero (`T-COC-01`)** | Tasa de éxito (%) / Tiempo medio (s) / Errores / SUS | *(Pendiente de campo)* | *(Pendiente de campo)* | |
+| **Cajero (`T-CAJ-01`)** | Tasa de éxito (%) / Tiempo medio (s) / Errores / SUS | *(Pendiente de campo)* | *(Pendiente de campo)* | |
+| **Administrador (`T-ADM-01`)** | Tasa de éxito (%) / Tiempo medio (s) / Errores / SUS | *(Pendiente de campo)* | *(Pendiente de campo)* | |
+| **Promedio Global** | **Puntaje SUS ($0\text{--}100$)** | *(Pendiente de campo)* | *(Pendiente de campo)* | |
+
+
