@@ -7,4 +7,5 @@ export * from './LandingGaleriaSection';
 export * from './LandingServiciosSection';
 export * from './LandingContactoSection';
 export * from './LandingFooter';
+export * from './LandingContactoMobileBar';
 export * from './LandingArmadorModal';

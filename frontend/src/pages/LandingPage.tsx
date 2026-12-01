@@ -12,6 +12,7 @@ import {
   LandingServiciosSection,
   LandingContactoSection,
   LandingFooter,
+  LandingContactoMobileBar,
   LandingArmadorModal,
 } from '../components/landing';
 
@@ -259,6 +260,9 @@ export function LandingPage({ onGoToLogin }: LandingPageProps) {
 
       {/* ==================== FOOTER ==================== */}
       <LandingFooter onGoToLogin={onGoToLogin} />
+
+      {/* ==================== BARRA MÓVIL DE CONTACTO DIRECTO ==================== */}
+      <LandingContactoMobileBar />
 
       {/* ==================== MODAL DE ARMADO INTERACTIVO ==================== */}
       <LandingArmadorModal

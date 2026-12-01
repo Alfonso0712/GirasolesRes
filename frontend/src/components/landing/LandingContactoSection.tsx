@@ -1,5 +1,6 @@
 import React from 'react';
 import { MapPin, Clock, Phone } from 'lucide-react';
+import { HORARIO_RESTAURANTE } from '../../config/horarioRestaurante';
 
 export const LandingContactoSection: React.FC = () => {
   return (
@@ -22,9 +23,9 @@ export const LandingContactoSection: React.FC = () => {
               <span>Horarios de Atención</span>
             </div>
             <p className="text-stone-300 text-sm leading-relaxed">
-              <strong>Lunes a Sábado:</strong> 07:00 AM – 04:00 PM
+              <strong>{HORARIO_RESTAURANTE.etiquetaDiasLargo}:</strong> {HORARIO_RESTAURANTE.etiquetaHorarioContacto}
               <br />
-              <strong>Domingos:</strong> Cerrado
+              <strong>Domingos:</strong> {HORARIO_RESTAURANTE.etiquetaDomingo}
             </p>
           </div>
 
@@ -34,7 +35,7 @@ export const LandingContactoSection: React.FC = () => {
               <span>Pedidos y Consultas</span>
             </div>
             <p className="text-stone-300 text-sm leading-relaxed">
-              Teléfono / WhatsApp: 934127923
+              Teléfono / WhatsApp: {HORARIO_RESTAURANTE.telefonoPlano}
             </p>
           </div>
         </div>

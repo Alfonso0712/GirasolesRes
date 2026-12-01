@@ -134,10 +134,34 @@ describe('LandingPage - Vista de Bienvenida y Carta Pública', () => {
   });
 
   it('debe coincidir con el snapshot de caracterizaci?n previa al refactor', async () => {
-    const { container } = render(<LandingPage onGoToLogin={vi.fn()} />);
-    await waitFor(() => {
-      expect(screen.getByText('Ceviche Mixto Especial Criollo')).toBeInTheDocument();
-    });
-    expect(container).toMatchSnapshot();
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(new Date('2026-11-30T17:00:00Z')); // Lunes 12:00 Lima (Abierto)
+    try {
+      const { container } = render(<LandingPage onGoToLogin={vi.fn()} />);
+      await waitFor(() => {
+        expect(screen.getByText('Ceviche Mixto Especial Criollo')).toBeInTheDocument();
+      });
+      expect(screen.getByText('Abierto ahora · cierra a las 4:00 p. m.')).toBeInTheDocument();
+      expect(container).toMatchSnapshot();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('D11: muestra barra móvil con Llamar y WhatsApp (44px) sin tapar el pie de página', () => {
+    render(<LandingPage onGoToLogin={vi.fn()} />);
+
+    const navMovil = screen.getByRole('navigation', { name: 'Contacto rápido' });
+    expect(navMovil).toBeInTheDocument();
+
+    const enlaces = navMovil.querySelectorAll('a');
+    expect(enlaces.length).toBe(2);
+    expect(enlaces[0]).toHaveAttribute('href', 'tel:934127923');
+    expect(enlaces[0].className).toContain('min-h-[44px]');
+    expect(enlaces[1]).toHaveAttribute('href', 'https://wa.me/51934127923');
+    expect(enlaces[1].className).toContain('min-h-[44px]');
+
+    const footer = document.querySelector('footer');
+    expect(footer?.className).toContain('pb-24');
   });
 });

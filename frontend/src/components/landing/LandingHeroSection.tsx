@@ -1,13 +1,18 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Flame,
   UtensilsCrossed,
   Calendar,
   Sparkles,
   Clock,
+  CheckCircle2,
   MapPin,
   Phone,
 } from 'lucide-react';
+import {
+  HORARIO_RESTAURANTE,
+  obtenerEstadoHorarioLima,
+} from '../../config/horarioRestaurante';
 
 export interface LandingHeroSectionProps {
   idsDefinidosCount: number;
@@ -18,6 +23,14 @@ export const LandingHeroSection: React.FC<LandingHeroSectionProps> = ({
   idsDefinidosCount,
   productosCount,
 }) => {
+  const [estadoHorario, setEstadoHorario] = useState(() => obtenerEstadoHorarioLima());
+
+  useEffect(() => {
+    const intervalo = setInterval(() => {
+      setEstadoHorario(obtenerEstadoHorarioLima());
+    }, 60_000);
+    return () => clearInterval(intervalo);
+  }, []);
   return (
     <section
       id="inicio"
@@ -108,8 +121,25 @@ export const LandingHeroSection: React.FC<LandingHeroSectionProps> = ({
                   <h2 className="text-lg sm:text-xl font-extrabold text-brand-dark">Visítanos o Haz tu Pedido</h2>
                 </div>
                 <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200 shrink-0">
-                  Lun a Sáb
+                  {HORARIO_RESTAURANTE.etiquetaDiasCorto}
                 </span>
+              </div>
+
+              {/* Insignia de estado actual en hora de Lima (UTC-5) */}
+              <div
+                role="status"
+                className={`px-3 py-2 rounded-xl border text-xs font-semibold inline-flex items-center gap-2 w-full ${
+                  estadoHorario.estaAbierto
+                    ? 'bg-success-bg text-success-text border-success-border'
+                    : 'bg-danger-bg text-danger-text border-danger-border'
+                }`}
+              >
+                {estadoHorario.estaAbierto ? (
+                  <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                ) : (
+                  <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
+                )}
+                <span>{estadoHorario.etiqueta}</span>
               </div>
 
               {/* Fila 1: Horario de atención */}
@@ -122,7 +152,7 @@ export const LandingHeroSection: React.FC<LandingHeroSectionProps> = ({
                     Horario de Atención
                   </span>
                   <h3 className="font-bold text-brand-dark text-sm sm:text-base mt-0.5">
-                    7:00 AM – 4:00 PM
+                    {HORARIO_RESTAURANTE.etiquetaHorarioHero}
                   </h3>
                   <p className="text-xs text-stone-500">Desayunos y almuerzos criollos de lunes a sábado</p>
                 </div>
@@ -165,13 +195,13 @@ export const LandingHeroSection: React.FC<LandingHeroSectionProps> = ({
                       Teléfono & Consultas
                     </span>
                     <h3 className="font-bold text-brand-dark text-sm sm:text-base mt-0.5 tabular-nums">
-                      934 127 923
+                      {HORARIO_RESTAURANTE.telefonoFormateado}
                     </h3>
                     <p className="text-xs text-stone-500 truncate">Consultas sobre platos del día o pedidos</p>
                   </div>
                 </div>
                 <a
-                  href="tel:934127923"
+                  href={HORARIO_RESTAURANTE.hrefTelefono}
                   className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0 shadow-xs transition-colors cursor-pointer text-center"
                 >
                   Llamar
