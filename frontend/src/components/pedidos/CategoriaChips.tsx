@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { formatCategoriaLabel } from '../../utils/formatCategory';
+import { obtenerIconoCategoria } from '../../config/categoriaIconos';
 
 export interface CategoriaChipsProps {
   categorias: string[];
@@ -84,6 +85,7 @@ export const CategoriaChips: React.FC<CategoriaChipsProps> = ({
         >
           {categorias.map((cat, idx) => {
             const activa = categoriaResaltada === cat;
+            const IconoCat = obtenerIconoCategoria(cat);
             return (
               <button
                 key={cat}
@@ -94,13 +96,14 @@ export const CategoriaChips: React.FC<CategoriaChipsProps> = ({
                 aria-current={activa ? 'true' : undefined}
                 onClick={() => onSelectCategoria(cat)}
                 onKeyDown={(e) => handleKeyDown(e, idx)}
-                className={`px-3.5 py-2 min-h-[44px] rounded-full text-xs font-semibold tracking-wide whitespace-nowrap transition-all cursor-pointer inline-flex items-center focus:outline-hidden focus:ring-2 focus:ring-accent/40 ${
+                className={`px-3.5 py-2 min-h-[44px] rounded-full text-xs font-semibold tracking-wide whitespace-nowrap transition-all cursor-pointer inline-flex items-center gap-1.5 focus:outline-hidden focus:ring-2 focus:ring-accent/40 ${
                   activa
                     ? 'bg-sidebar text-white shadow-xs'
                     : 'bg-neutral-100 hover:bg-neutral-200 text-ink-muted hover:text-ink'
                 }`}
               >
-                {formatCategoriaLabel(cat)}
+                <IconoCat className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{formatCategoriaLabel(cat)}</span>
               </button>
             );
           })}

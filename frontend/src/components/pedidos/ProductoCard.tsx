@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { Plus, Minus } from 'lucide-react';
 import { Tooltip } from '../ui';
 import { formatCategoriaLabel } from '../../utils/formatCategory';
+import { obtenerIconoCategoria } from '../../config/categoriaIconos';
 import { resolveApiUrl } from '../../services/apiClient';
 
 export interface ProductoCardProps {
@@ -52,6 +53,8 @@ export const ProductoCard: React.FC<ProductoCardProps> = ({
       window.removeEventListener('resize', verificarTruncado);
     };
   }, [nombre, verificarTruncado]);
+
+  const IconoCategoriaRespaldo = obtenerIconoCategoria(categoria);
 
   return (
     <div
@@ -104,29 +107,37 @@ export const ProductoCard: React.FC<ProductoCardProps> = ({
           </div>
         </div>
       ) : (
-        <div>
-          <div className={`flex items-start justify-between gap-2 ${!esAgotado ? 'pr-7' : ''}`}>
-            <Tooltip content={esTruncado ? nombre : null}>
-              <h4
-                ref={titleRef}
-                tabIndex={esTruncado ? 0 : undefined}
-                className="font-sans text-base font-semibold text-ink leading-snug line-clamp-2 break-words min-w-0 flex-1"
-              >
-                {nombre}
-              </h4>
-            </Tooltip>
-            {esAgotado && (
-              <span className="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 shadow-2xs">
-                Agotado
+        <div className="flex items-start gap-2.5">
+          <div
+            aria-hidden="true"
+            className="w-9 h-9 rounded-lg bg-amber-50/70 border border-amber-200/60 text-accent flex items-center justify-center shrink-0 mt-0.5"
+          >
+            <IconoCategoriaRespaldo className="w-4 h-4" aria-hidden="true" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className={`flex items-start justify-between gap-2 ${!esAgotado ? 'pr-7' : ''}`}>
+              <Tooltip content={esTruncado ? nombre : null}>
+                <h4
+                  ref={titleRef}
+                  tabIndex={esTruncado ? 0 : undefined}
+                  className="font-sans text-base font-semibold text-ink leading-snug line-clamp-2 break-words min-w-0 flex-1"
+                >
+                  {nombre}
+                </h4>
+              </Tooltip>
+              {esAgotado && (
+                <span className="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-300 shadow-2xs">
+                  Agotado
+                </span>
+              )}
+            </div>
+
+            {mostrarCategoria && categoria && (
+              <span className="block text-xs text-ink-muted mt-0.5">
+                {formatCategoriaLabel(categoria)}
               </span>
             )}
           </div>
-
-          {mostrarCategoria && categoria && (
-            <span className="block text-xs text-ink-muted mt-0.5">
-              {formatCategoriaLabel(categoria)}
-            </span>
-          )}
         </div>
       )}
 

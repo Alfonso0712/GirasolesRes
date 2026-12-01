@@ -11,15 +11,16 @@ import type { ProductoCartaPublica } from '../../services/landingService';
 import { resolveApiUrl } from '../../services/apiClient';
 import type { MenuDiaResponse } from '../../types/menuDia';
 import { formatCategoriaLabel } from '../../utils/formatCategory';
+import { obtenerIconoCategoria } from '../../config/categoriaIconos';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 export const CATEGORIAS_FILTRO = [
-  { id: 'Todas', label: 'Todos los platos', icon: null },
-  { id: 'Desayuno', label: 'Desayunos', icon: '☕' },
-  { id: 'Almuerzo', label: 'Almuerzos & Extras', icon: '🍲' },
-  { id: 'PlatosExtras', label: 'Platos a la Carta', icon: '🥩' },
-  { id: 'Combinados', label: 'Combinados', icon: '🍛' },
-  { id: 'Bebidas', label: 'Bebidas & Jarras', icon: '🍹' },
+  { id: 'Todas', label: 'Todos los platos' },
+  { id: 'Desayuno', label: 'Desayunos' },
+  { id: 'Almuerzo', label: 'Almuerzos & Extras' },
+  { id: 'PlatosExtras', label: 'Platos a la Carta' },
+  { id: 'Combinados', label: 'Combinados' },
+  { id: 'Bebidas', label: 'Bebidas & Jarras' },
 ];
 
 export interface LandingCartaSectionProps {
@@ -281,6 +282,7 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
             <div className="flex items-center gap-2 overflow-x-auto pb-1 scroll-thin">
               {CATEGORIAS_FILTRO.map((cat, idx) => {
                 const activo = categoriaResaltada === cat.id;
+                const IconoCat = obtenerIconoCategoria(cat.id);
                 return (
                   <button
                     key={cat.id}
@@ -297,7 +299,7 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
                         : 'bg-canvas hover:bg-stone-200 text-stone-700 border border-stone-200'
                     }`}
                   >
-                    {cat.icon && <span aria-hidden="true">{cat.icon}</span>}
+                    <IconoCat className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>{cat.label}</span>
                   </button>
                 );
@@ -355,7 +357,10 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
                 className="scroll-mt-36"
               >
                 <h3 className="text-sm font-extrabold uppercase tracking-wider text-brand-dark mb-4 flex items-center gap-2">
-                  {grupo.icon && <span aria-hidden="true">{grupo.icon}</span>}
+                  {React.createElement(obtenerIconoCategoria(grupo.id), {
+                    className: 'w-4 h-4 text-primary shrink-0',
+                    'aria-hidden': 'true',
+                  })}
                   <span>{grupo.label}</span>
                   <div className="h-px bg-stone-200 flex-1" />
                 </h3>
