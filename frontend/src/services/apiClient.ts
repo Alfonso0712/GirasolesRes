@@ -9,6 +9,7 @@ import {
   SESSION_EXPIRED_MESSAGE,
   SESSION_STORAGE_KEY,
 } from '../utils/constants';
+import { BORRADOR_STORAGE_PREFIX } from '../utils/pedidoBorradorStorage';
 
 export {
   DEFAULT_CONNECTION_ERROR_MESSAGE,
@@ -78,15 +79,28 @@ export function validateJwtToken(
 
 /**
  * Limpia el token, datos de usuario y cualquier caché de sesión.
+ * Si preservarBorradores es true (ej. expiración de sesión 401), conserva los borradores
+ * de pedidos por mesa en sessionStorage para evitar pérdida de trabajo (P07).
  */
-export function clearStoredSession(): void {
+export function clearStoredSession(options?: { preservarBorradores?: boolean }): void {
   try {
     localStorage.removeItem(SESSION_STORAGE_KEY);
   } catch {
     // ignore storage access errors
   }
   try {
-    sessionStorage.clear();
+    if (options?.preservarBorradores) {
+      const keysToRemove: string[] = [];
+      for (let i = 0; i < sessionStorage.length; i++) {
+        const k = sessionStorage.key(i);
+        if (k && !k.startsWith(`${BORRADOR_STORAGE_PREFIX}:`)) {
+          keysToRemove.push(k);
+        }
+      }
+      keysToRemove.forEach((k) => sessionStorage.removeItem(k));
+    } else {
+      sessionStorage.clear();
+    }
   } catch {
     // ignore storage access errors
   }

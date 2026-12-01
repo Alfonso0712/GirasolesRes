@@ -77,8 +77,12 @@ export const PedidoMesaPage: React.FC<PedidoMesaPageProps> = ({
     cantidadTotalProductos,
     registrarPedido,
     menuDefinido,
+    borradorRecuperadoPendiente,
+    continuarBorradorRecuperado,
+    descartarBorradorRecuperado,
   } = usePedidoMesaManagement({
     token: session.token,
+    usuario: session.usuario,
     mesaIdInicial,
     modoInicial,
     pedidoIdInicial,
@@ -173,9 +177,44 @@ export const PedidoMesaPage: React.FC<PedidoMesaPageProps> = ({
           onVolverAMesas={onVolverAMesas}
         />
 
+        {/* P07: Aviso de borrador recuperado sin enviar */}
+        {borradorRecuperadoPendiente && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="mb-3 shrink-0 p-3.5 bg-amber-50 border border-amber-300 rounded-xl flex flex-wrap items-center justify-between gap-3 text-amber-950 text-xs sm:text-sm animate-in fade-in duration-200"
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <AlertCircle className="w-4 h-4 shrink-0 text-amber-800" />
+              <span className="font-semibold">
+                Se recuperó un pedido sin enviar. ¿Desea continuar?
+              </span>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={continuarBorradorRecuperado}
+                className="px-3.5 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-bold transition-colors cursor-pointer min-h-[44px]"
+              >
+                Continuar
+              </button>
+              <button
+                type="button"
+                onClick={descartarBorradorRecuperado}
+                className="px-3.5 py-2 rounded-xl bg-surface border border-amber-300 hover:bg-amber-100 text-amber-950 text-xs font-semibold transition-colors cursor-pointer min-h-[44px]"
+              >
+                Descartar
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Alerta de Error General si existiera */}
         {errorGeneral && (
-          <div className="shrink-0 p-3.5 bg-rose-50 border border-rose-200 rounded-xl flex items-center justify-between text-rose-700 text-xs sm:text-sm animate-in fade-in duration-200">
+          <div
+            role="alert"
+            className="shrink-0 p-3.5 bg-rose-50 border border-rose-200 rounded-xl flex items-center justify-between text-rose-700 text-xs sm:text-sm animate-in fade-in duration-200"
+          >
             <div className="flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 text-danger" />
               <span>{errorGeneral}</span>
@@ -183,7 +222,9 @@ export const PedidoMesaPage: React.FC<PedidoMesaPageProps> = ({
             <button
               type="button"
               onClick={() => setErrorGeneral(null)}
-              className="text-rose-500 hover:text-rose-800 text-base leading-none p-1 cursor-pointer"
+              aria-label="Cerrar alerta"
+              title="Cerrar alerta"
+              className="text-rose-700 hover:text-rose-900 text-base leading-none min-h-[44px] min-w-[44px] inline-flex items-center justify-center cursor-pointer"
             >
               ×
             </button>

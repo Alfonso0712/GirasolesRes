@@ -58,7 +58,10 @@ export function App() {
   }, []);
 
   const handleLogout = useCallback((banner?: BannerState) => {
-    clearStoredSession();
+    const esExpiracion =
+      banner?.type === 'warning' &&
+      banner.message.toLowerCase().includes('sesión');
+    clearStoredSession({ preservarBorradores: esExpiracion });
     setSession(null);
     setLogoutBanner(banner || null);
     setCurrentPage('login');
@@ -128,7 +131,7 @@ export function App() {
       const validation = validateJwtToken(parsed?.token, 10);
 
       if (!parsed || !parsed.usuario || !parsed.rol || !validation.valid) {
-        clearStoredSession();
+        clearStoredSession({ preservarBorradores: validation.reason === 'expired' });
         setSession(null);
 
         // Si el usuario estaba explícitamente en /login, mostramos el banner de sesión expirada
