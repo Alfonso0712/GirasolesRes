@@ -17,6 +17,23 @@ interface UseMesasManagementProps {
   }) => void;
 }
 
+function extraerUsuarioIdDesdeToken(token: string): string | null {
+  try {
+    const parts = token.split('.');
+    if (parts.length !== 3 || !parts[1]) return null;
+    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
+    const payload = JSON.parse(atob(padded)) as Record<string, unknown>;
+    const sub =
+      payload.sub ??
+      payload.nameid ??
+      payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'];
+    return typeof sub === 'string' && sub.trim() ? sub.trim() : null;
+  } catch {
+    return null;
+  }
+}
+
 export function useMesasManagement({ session, onLogout }: UseMesasManagementProps) {
   // Lista de mesas cargadas
   const [mesas, setMesas] = useState<MesaItem[]>([]);
@@ -24,6 +41,8 @@ export function useMesasManagement({ session, onLogout }: UseMesasManagementProp
   // Filtros
   const [filtroEstado, setFiltroEstado] = useState<FiltroEstadoMesa>('todas');
   const [mostrarInactivas, setMostrarInactivas] = useState<boolean>(false);
+  const [busqueda, setBusqueda] = useState<string>('');
+  const [soloMisMesas, setSoloMisMesas] = useState<boolean>(false);
 
   // Estados de carga y error
   const [cargando, setCargando] = useState<boolean>(true);
@@ -165,14 +184,53 @@ export function useMesasManagement({ session, onLogout }: UseMesasManagementProp
     };
   }, [mesas]);
 
-  // RV-59: Filtrado por estado en memoria sin recargar página
+  const usuarioActualId = useMemo(
+    () => extraerUsuarioIdDesdeToken(session.token),
+    [session.token]
+  );
+
+  // P30: Detectar si las mesas traen mozoId (P29) para habilitar "Mis mesas" en rol Mozo
+  const hayDatosMozo = useMemo(
+    () => mesas.some((m) => Boolean(m.mozoId && String(m.mozoId).trim())),
+    [mesas]
+  );
+
+  const esMesaDelMozoActual = useCallback(
+    (m: MesaItem): boolean => {
+      if (!m.mozoId) return false;
+      if (usuarioActualId) {
+        return String(m.mozoId).toLowerCase() === usuarioActualId.toLowerCase();
+      }
+      if (m.mozoNombre && session.nombre) {
+        return m.mozoNombre.trim().toLowerCase() === session.nombre.trim().toLowerCase();
+      }
+      return false;
+    },
+    [usuarioActualId, session.nombre]
+  );
+
+  const cantidadMisMesas = useMemo(
+    () => (esMozo && hayDatosMozo ? mesas.filter((m) => esMesaDelMozoActual(m)).length : 0),
+    [esMozo, hayDatosMozo, mesas, esMesaDelMozoActual]
+  );
+
+  // RV-59 + P30: Filtrado por estado, búsqueda por nombre y "Mis mesas" en memoria sin recargar
   const mesasFiltradas = useMemo(() => {
+    const termino = busqueda.trim().toLowerCase();
     return mesas.filter((m) => {
-      if (filtroEstado === 'libre') return m.ocupacion === 'Libre';
-      if (filtroEstado === 'ocupada') return m.ocupacion === 'Ocupada';
-      return true; // 'todas'
+      if (filtroEstado === 'libre' && m.ocupacion !== 'Libre') return false;
+      if (filtroEstado === 'ocupada' && m.ocupacion !== 'Ocupada') return false;
+      if (termino && !m.nombre.toLowerCase().includes(termino)) return false;
+      if (esMozo && hayDatosMozo && soloMisMesas && !esMesaDelMozoActual(m)) return false;
+      return true;
     });
-  }, [mesas, filtroEstado]);
+  }, [mesas, filtroEstado, busqueda, esMozo, hayDatosMozo, soloMisMesas, esMesaDelMozoActual]);
+
+  const limpiarFiltros = useCallback(() => {
+    setFiltroEstado('todas');
+    setBusqueda('');
+    setSoloMisMesas(false);
+  }, []);
 
   // Manejadores de modales de formulario
   const handleAbrirCrear = (e?: React.MouseEvent) => {
@@ -271,6 +329,14 @@ export function useMesasManagement({ session, onLogout }: UseMesasManagementProp
     resumen,
     filtroEstado,
     setFiltroEstado,
+    busqueda,
+    setBusqueda,
+    soloMisMesas,
+    setSoloMisMesas,
+    hayDatosMozo,
+    cantidadMisMesas,
+    esMesaDelMozoActual,
+    limpiarFiltros,
     mostrarInactivas,
     setMostrarInactivas,
     cargando,

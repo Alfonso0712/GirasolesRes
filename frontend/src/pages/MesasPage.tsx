@@ -42,6 +42,14 @@ export const MesasPage: React.FC<MesasPageProps> = ({
     resumen,
     filtroEstado,
     setFiltroEstado,
+    busqueda,
+    setBusqueda,
+    soloMisMesas,
+    setSoloMisMesas,
+    hayDatosMozo,
+    cantidadMisMesas,
+    esMesaDelMozoActual,
+    limpiarFiltros,
     mostrarInactivas,
     setMostrarInactivas,
     cargando,
@@ -198,6 +206,14 @@ export const MesasPage: React.FC<MesasPageProps> = ({
         <MesaFilterBar
           filtroEstado={filtroEstado}
           onFiltroEstadoChange={setFiltroEstado}
+          resumen={resumen}
+          busqueda={busqueda}
+          onBusquedaChange={setBusqueda}
+          esMozo={esMozo}
+          mostrarMisMesas={hayDatosMozo}
+          soloMisMesas={soloMisMesas}
+          onSoloMisMesasChange={setSoloMisMesas}
+          cantidadMisMesas={cantidadMisMesas}
           esAdmin={esAdmin}
           mostrarInactivas={mostrarInactivas}
           onMostrarInactivasChange={setMostrarInactivas}
@@ -232,7 +248,12 @@ export const MesasPage: React.FC<MesasPageProps> = ({
           esCajero={esCajero}
           onReintentar={() => cargarMesas(false)}
           onAbrirCrear={handleAbrirCrear}
-          onLimpiarFiltro={() => setFiltroEstado('todas')}
+          onLimpiarFiltro={limpiarFiltros}
+          esMesaDeOtroMozo={
+            esMozo && hayDatosMozo
+              ? (mesa) => Boolean(mesa.mozoId && !esMesaDelMozoActual(mesa))
+              : undefined
+          }
           onEditar={handleAbrirEditar}
           onCambiarEstado={handleAbrirConfirmacionEstado}
           onAccionRol={handleAccionRol}

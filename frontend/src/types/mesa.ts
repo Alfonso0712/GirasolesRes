@@ -7,6 +7,10 @@ export interface MesaItem {
   nombre: string;
   ocupacion: OcupacionMesa;
   activa: boolean;
+  ocupadaDesde?: string | null;
+  totalConsumo?: number | null;
+  mozoId?: string | null;
+  mozoNombre?: string | null;
 }
 
 export interface CrearMesaData {

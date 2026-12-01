@@ -12,6 +12,7 @@ interface MesaGridProps {
   esAdmin: boolean;
   esMozo: boolean;
   esCajero: boolean;
+  esMesaDeOtroMozo?: (mesa: MesaItem) => boolean;
   onReintentar: () => void;
   onAbrirCrear: () => void;
   onLimpiarFiltro: () => void;
@@ -29,6 +30,7 @@ export const MesaGrid: React.FC<MesaGridProps> = ({
   esAdmin,
   esMozo,
   esCajero,
+  esMesaDeOtroMozo,
   onReintentar,
   onAbrirCrear,
   onLimpiarFiltro,
@@ -132,6 +134,7 @@ export const MesaGrid: React.FC<MesaGridProps> = ({
                 esMozo={esMozo}
                 esCajero={esCajero}
                 isHighlighted={mesaResaltadaId === mesa.id}
+                atenuadaPorOtroMozo={esMesaDeOtroMozo ? esMesaDeOtroMozo(mesa) : false}
                 onEditar={onEditar}
                 onCambiarEstado={onCambiarEstado}
                 onAccionRol={onAccionRol}

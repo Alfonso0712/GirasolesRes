@@ -17,6 +17,7 @@ interface MesaCardProps {
   esMozo: boolean;
   esCajero: boolean;
   isHighlighted?: boolean;
+  atenuadaPorOtroMozo?: boolean;
   onEditar?: (mesa: MesaItem, e?: React.MouseEvent) => void;
   onCambiarEstado?: (mesa: MesaItem, accion: 'activar' | 'desactivar', e?: React.MouseEvent) => void;
   onAccionRol?: (mesa: MesaItem, accion: string) => void;
@@ -28,6 +29,7 @@ export const MesaCard: React.FC<MesaCardProps> = ({
   esMozo,
   esCajero,
   isHighlighted = false,
+  atenuadaPorOtroMozo = false,
   onEditar,
   onCambiarEstado,
   onAccionRol
@@ -83,7 +85,9 @@ export const MesaCard: React.FC<MesaCardProps> = ({
       role="article"
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      className={`rounded-2xl border p-3.5 sm:p-4 flex flex-col justify-between min-h-[140px] h-auto relative select-none ${estiloCard} ${claseResaltado}`}
+      className={`rounded-2xl border p-3.5 sm:p-4 flex flex-col justify-between min-h-[140px] h-auto relative select-none ${estiloCard} ${claseResaltado} ${
+        atenuadaPorOtroMozo ? 'opacity-70' : ''
+      }`}
     >
       {/* Encabezado de la Tarjeta con Flexbox Limpio (Título + Badge a la izquierda, Acciones Admin a la derecha) */}
       <div className="flex justify-between items-start gap-2 mb-1.5">
