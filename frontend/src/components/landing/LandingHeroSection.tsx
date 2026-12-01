@@ -73,7 +73,7 @@ export const LandingHeroSection: React.FC<LandingHeroSectionProps> = ({
                 href="#carta"
                 className="w-full sm:w-auto min-h-[50px] px-6 sm:px-7 py-3.5 rounded-xl bg-primary hover:bg-accent text-white font-bold text-sm sm:text-base shadow-xl flex items-center justify-center gap-3 transition-all cursor-pointer group text-center"
               >
-                <UtensilsCrossed className="w-5 h-5 group-hover:rotate-12 transition-transform shrink-0" />
+                <UtensilsCrossed className="w-5 h-5 group-hover:rotate-12 motion-reduce:group-hover:rotate-0 transition-transform motion-reduce:transition-none shrink-0" aria-hidden="true" />
                 <span>EXPLORAR CARTA DE HOY</span>
               </a>
 
@@ -81,7 +81,7 @@ export const LandingHeroSection: React.FC<LandingHeroSectionProps> = ({
                 href="#menus-del-dia"
                 className="w-full sm:w-auto min-h-[50px] px-6 sm:px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all cursor-pointer text-center"
               >
-                <Calendar className="w-5 h-5 text-amber-400 shrink-0" />
+                <Calendar className="w-5 h-5 text-amber-400 shrink-0" aria-hidden="true" />
                 <span>VER MENÚ DEL DÍA</span>
               </a>
             </div>
@@ -128,7 +128,7 @@ export const LandingHeroSection: React.FC<LandingHeroSectionProps> = ({
               {/* Insignia de estado actual en hora de Lima (UTC-5) */}
               <div
                 role="status"
-                className={`px-3 py-2 rounded-xl border text-xs font-semibold inline-flex items-center gap-2 w-full ${
+                className={`px-3.5 py-2.5 rounded-xl border text-sm font-semibold inline-flex items-center gap-2 w-full ${
                   estadoHorario.estaAbierto
                     ? 'bg-success-bg text-success-text border-success-border'
                     : 'bg-danger-bg text-danger-text border-danger-border'
@@ -178,7 +178,7 @@ export const LandingHeroSection: React.FC<LandingHeroSectionProps> = ({
                   href="https://www.google.com/maps/search/?api=1&query=Jr.+Mariscal+Castilla+N%C2%B0+1023"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-xl bg-white border border-stone-300 hover:border-amber-400 text-brand-dark hover:text-primary text-xs font-bold shrink-0 transition-colors cursor-pointer text-center"
+                  className="min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-stone-300 hover:border-amber-400 text-brand-dark hover:text-primary text-xs font-bold shrink-0 inline-flex items-center justify-center transition-colors cursor-pointer text-center"
                 >
                   Ver mapa
                 </a>
@@ -202,7 +202,7 @@ export const LandingHeroSection: React.FC<LandingHeroSectionProps> = ({
                 </div>
                 <a
                   href={HORARIO_RESTAURANTE.hrefTelefono}
-                  className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0 shadow-xs transition-colors cursor-pointer text-center"
+                  className="min-h-[44px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0 inline-flex items-center justify-center shadow-xs transition-colors cursor-pointer text-center"
                 >
                   Llamar
                 </a>

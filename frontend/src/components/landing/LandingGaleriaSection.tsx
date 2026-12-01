@@ -68,14 +68,14 @@ export const LandingGaleriaSection: React.FC<LandingGaleriaSectionProps> = ({
           {imagenes.map((imagen) => (
             <figure
               key={imagen.src}
-              className="overflow-hidden rounded-2xl border border-line bg-canvas shadow-xs"
+              className="overflow-hidden rounded-2xl border border-stone-200 bg-canvas shadow-xs"
             >
               <img
                 src={imagen.src}
                 alt={imagen.alt}
                 loading="lazy"
                 decoding="async"
-                className="w-full aspect-[4/3] object-cover"
+                className="w-full aspect-[16/10] object-cover"
               />
             </figure>
           ))}

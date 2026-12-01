@@ -6,6 +6,10 @@ import {
   RotateCcw,
   AlertCircle,
   WifiOff,
+  Check,
+  CheckCircle2,
+  Ban,
+  Info,
 } from 'lucide-react';
 import type { ProductoCartaPublica } from '../../services/landingService';
 import { resolveApiUrl } from '../../services/apiClient';
@@ -182,52 +186,63 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
     const estaAgotado = productosAgotadosSet.has(item.id);
     const precio = item.precio ?? 0;
     const categoriaLabel = formatCategoriaLabel(item.categoria || item.rol || 'Carta');
+    const IconoCategoria = obtenerIconoCategoria(item.categoria || item.rol);
 
     return (
       <div
         key={item.id}
-        className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group"
+        className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group"
       >
         <div>
-          {item.imagenUrl && (
-            <img
-              src={resolveApiUrl(item.imagenUrl)}
-              alt={item.nombre}
-              loading="lazy"
-              decoding="async"
-              className="w-full h-36 rounded-xl object-cover border border-stone-200 mb-3"
-            />
-          )}
+          <div className="aspect-[16/10] w-full rounded-xl overflow-hidden border border-stone-200 mb-3.5 bg-surface-warm">
+            {item.imagenUrl ? (
+              <img
+                src={resolveApiUrl(item.imagenUrl)}
+                alt={item.nombre}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div
+                aria-hidden="true"
+                className="w-full h-full flex items-center justify-center text-primary/70"
+              >
+                <IconoCategoria className="w-10 h-10" aria-hidden="true" />
+              </div>
+            )}
+          </div>
+
           <div className="flex items-center justify-between gap-2 mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-stone-100 text-stone-700">
+            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 truncate">
               {categoriaLabel}
             </span>
 
             {estaAgotado ? (
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full">
-                <span className="w-1.5 h-1.5 rounded-full bg-rose-600" />
-                Agotado
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full shrink-0">
+                <Ban className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Agotado</span>
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                Disponible
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full shrink-0">
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Disponible</span>
               </span>
             )}
           </div>
 
-          <h4 className="font-bold text-stone-900 text-sm group-hover:text-primary transition-colors line-clamp-2">
+          <h4 className="font-bold text-stone-900 text-base group-hover:text-primary transition-colors line-clamp-2 leading-snug">
             {item.nombre}
           </h4>
 
           {item.descripcion && item.descripcion.trim() !== '' && (
-            <p className="text-xs text-stone-500 truncate mt-1" title={item.descripcion}>
+            <p className="text-xs text-stone-600 line-clamp-2 mt-1.5 leading-relaxed" title={item.descripcion}>
               {item.descripcion}
             </p>
           )}
 
           {item.etiquetas && item.etiquetas.length > 0 && (
-            <div className="flex flex-wrap gap-1 mt-2">
+            <div className="flex flex-wrap gap-1.5 mt-2.5">
               {item.etiquetas
                 .map((idEtq) => obtenerConfigEtiqueta(idEtq))
                 .filter((cfg): cfg is NonNullable<typeof cfg> => Boolean(cfg))
@@ -251,9 +266,9 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
           )}
         </div>
 
-        <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
-          <span className="text-xs text-stone-400 font-medium">Precio</span>
-          <span className="text-base font-extrabold text-primary tabular-nums">
+        <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+          <span className="text-xs text-stone-500 font-medium">Precio</span>
+          <span className="text-lg font-extrabold text-primary tabular-nums">
             {precio > 0 ? `S/ ${precio.toFixed(2)}` : 'Incluido en menú'}
           </span>
         </div>
@@ -281,14 +296,14 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
 
           {/* Buscador */}
           <div className="relative w-full md:w-80">
-            <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
             <input
               type="text"
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
               placeholder="Buscar por nombre (ej. Lomo, Café)..."
               aria-label="Buscar plato en la carta del día"
-              className="w-full min-h-[44px] pl-10 pr-9 py-2.5 rounded-xl bg-canvas border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+              className="w-full min-h-[44px] pl-10 pr-11 py-2.5 rounded-xl bg-canvas border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             />
             {busqueda && (
               <button
@@ -296,9 +311,9 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
                 onClick={() => setBusqueda('')}
                 aria-label="Limpiar búsqueda"
                 title="Limpiar búsqueda"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-1"
+                className="absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-stone-400 hover:text-stone-700 rounded-lg cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             )}
           </div>
@@ -307,7 +322,7 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
         {/* Filtros por Categoría (Barra Fija Sticky - P25) */}
         <nav
           aria-label="Categorías de la carta del día"
-          className="sticky top-16 sm:top-20 z-20 bg-white border-b border-stone-200/80 py-3 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 mb-8"
+          className="sticky top-20 z-20 bg-white border-b border-stone-200/80 py-3 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 mb-8"
         >
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-2 overflow-x-auto pb-1 scroll-thin">
@@ -324,14 +339,15 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
                     aria-current={activo ? 'true' : undefined}
                     onClick={() => handleSelectCategoria(cat.id)}
                     onKeyDown={(e) => handleChipKeyDown(e, idx)}
-                    className={`px-4 py-2 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer flex items-center gap-1.5 focus:outline-hidden focus:ring-2 focus:ring-primary/40 ${
+                    className={`px-4 py-2 min-h-[44px] rounded-xl text-xs sm:text-sm whitespace-nowrap transition cursor-pointer inline-flex items-center gap-1.5 focus:outline-hidden focus:ring-2 focus:ring-primary/40 ${
                       activo
-                        ? 'bg-brand-dark text-white shadow-xs'
-                        : 'bg-canvas hover:bg-stone-200 text-stone-700 border border-stone-200'
+                        ? 'bg-brand-dark text-white font-bold border-2 border-brand-dark shadow-xs'
+                        : 'bg-canvas hover:bg-stone-200 text-stone-700 font-medium border border-stone-200'
                     }`}
                   >
                     <IconoCat className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>{cat.label}</span>
+                    {activo && <Check className="w-3.5 h-3.5 shrink-0 stroke-[2.5]" aria-hidden="true" />}
                   </button>
                 );
               })}
@@ -408,8 +424,8 @@ export const LandingCartaSection: React.FC<LandingCartaSectionProps> = ({
         )}
 
         {/* Nota informativa de alergias y restricciones alimentarias */}
-        <p className="mt-8 text-xs text-stone-600 bg-notice-bg border border-notice-border rounded-xl px-4 py-3 flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-notice-text shrink-0" aria-hidden="true" />
+        <p className="mt-8 text-sm text-notice-text font-medium bg-notice-bg border border-notice-border rounded-xl px-4 py-3.5 flex items-start sm:items-center gap-2.5 leading-relaxed">
+          <Info className="w-4 h-4 text-notice-text shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
           <span>
             Si tiene alergias o restricciones alimentarias, consulte al personal antes de ordenar.
           </span>
