@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Lock, User } from 'lucide-react';
+import { AlertTriangle, Lock, User } from 'lucide-react';
 import { InputField, Button, FormMessage } from '../components/ui';
 import { LoginDemoProfiles } from '../components/usuarios';
 import { AuthLayout } from '../layouts/AuthLayout';
@@ -232,7 +232,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               type="button"
               tabIndex={0}
               onClick={() => setMostrarContrasena(!mostrarContrasena)}
-              className="text-xs font-bold text-accent hover:text-accent px-2 py-1 rounded transition-colors cursor-pointer"
+              aria-pressed={mostrarContrasena}
+              aria-label={mostrarContrasena ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+              className="text-xs font-bold text-accent hover:text-accent px-2.5 min-h-[44px] inline-flex items-center rounded transition-colors cursor-pointer"
             >
               {mostrarContrasena ? 'Ocultar' : 'Mostrar'}
             </button>
@@ -240,8 +242,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         />
 
         {capsLockActivo && (
-          <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-xl font-medium">
-            Mayúsculas activadas.
+          <p
+            role="status"
+            className="text-xs text-warning-text bg-warning-bg border border-warning-border px-3 py-1.5 rounded-xl font-medium inline-flex items-center gap-2 w-full"
+          >
+            <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Mayúsculas activadas.</span>
           </p>
         )}
 

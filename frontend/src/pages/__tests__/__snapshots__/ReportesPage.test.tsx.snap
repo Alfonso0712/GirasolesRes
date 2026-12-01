@@ -34,7 +34,7 @@ exports[`ReportesPage - Pruebas de Caracterización y Reportes Gerenciales > deb
             class="flex items-center gap-2 shrink-0"
           >
             <button
-              class="px-3.5 py-2 rounded-xl border border-neutral-200 bg-surface hover:bg-neutral-50 text-neutral-700 text-xs font-semibold shadow-2xs inline-flex items-center gap-2 min-h-[40px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              class="px-3.5 py-2 rounded-xl border border-neutral-200 bg-surface hover:bg-neutral-50 text-neutral-700 text-xs font-semibold shadow-2xs inline-flex items-center gap-2 min-h-[44px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               title="Descargar reporte en formato PDF (A4)"
               type="button"
             >
@@ -72,7 +72,7 @@ exports[`ReportesPage - Pruebas de Caracterización y Reportes Gerenciales > deb
               </span>
             </button>
             <button
-              class="px-3.5 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold shadow-2xs inline-flex items-center gap-2 min-h-[40px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              class="px-3.5 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold shadow-2xs inline-flex items-center gap-2 min-h-[44px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               title="Descargar reporte en formato Excel (CSV UTF-8)"
               type="button"
             >
@@ -116,10 +116,17 @@ exports[`ReportesPage - Pruebas de Caracterización y Reportes Gerenciales > deb
         </div>
       </header>
       <div
+        aria-label="Secciones de reportes"
         class="shrink-0 flex items-center gap-2 border-b border-neutral-200/80 pb-1"
+        role="tablist"
       >
         <button
-          class="px-4 py-2.5 rounded-full text-xs font-semibold inline-flex items-center gap-2 transition-all cursor-pointer bg-primary text-white shadow-xs"
+          aria-controls="panel-reportes-platos"
+          aria-selected="true"
+          class="px-4 py-2.5 min-h-[44px] rounded-full text-xs font-semibold inline-flex items-center gap-2 transition-all cursor-pointer bg-primary text-white shadow-xs"
+          id="tab-reportes-platos"
+          role="tab"
+          tabindex="0"
           type="button"
         >
           <svg
@@ -150,7 +157,12 @@ exports[`ReportesPage - Pruebas de Caracterización y Reportes Gerenciales > deb
           </span>
         </button>
         <button
-          class="px-4 py-2.5 rounded-full text-xs font-semibold inline-flex items-center gap-2 transition-all cursor-pointer bg-surface border border-neutral-200 text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50"
+          aria-controls="panel-reportes-ventas"
+          aria-selected="false"
+          class="px-4 py-2.5 min-h-[44px] rounded-full text-xs font-semibold inline-flex items-center gap-2 transition-all cursor-pointer bg-surface border border-neutral-200 text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50"
+          id="tab-reportes-ventas"
+          role="tab"
+          tabindex="-1"
           type="button"
         >
           <svg
@@ -344,7 +356,10 @@ exports[`ReportesPage - Pruebas de Caracterización y Reportes Gerenciales > deb
         </div>
       </div>
       <div
+        aria-labelledby="tab-reportes-platos"
         class="w-full space-y-4"
+        id="panel-reportes-platos"
+        role="tabpanel"
       >
         <div
           class="p-4 rounded-2xl border shadow-2xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 transition-colors bg-emerald-50/80 border-emerald-200 text-emerald-900"

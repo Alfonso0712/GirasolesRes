@@ -4,6 +4,7 @@ using GirasolesRes.Application.DTOs.Pedidos;
 using GirasolesRes.Application.Interfaces.Persistence;
 using GirasolesRes.Application.Interfaces.Services;
 using GirasolesRes.Domain.Entities;
+using GirasolesRes.Domain.Enums;
 
 namespace GirasolesRes.Application.Services;
 
@@ -28,7 +29,11 @@ public class AvisoComandaService : IAvisoComandaService
         var idFiltro = esAdmin ? (Guid?)null : usuarioId;
         var comandas = await _pedidoRepository.ObtenerAvisosPendientesAsync(fechaOperativa, idFiltro, esCajero, ct);
 
-        return comandas.Select(c => new AvisoComandaDto(
+        return comandas
+            .Where(c => c.Cmd_Pedido == null ||
+                        (c.Cmd_Pedido.Ped_Estado != EstadoPedido.Pagado &&
+                         c.Cmd_Pedido.Ped_Estado != EstadoPedido.Anulado))
+            .Select(c => new AvisoComandaDto(
             c.Id_Comanda,
             c.Id_Pedido,
             c.Cmd_Pedido?.Ped_NumeroDiario ?? c.Cmd_NumeroDiario,

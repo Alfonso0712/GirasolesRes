@@ -87,8 +87,12 @@ describe('ReportesPage - Pruebas de Caracterización y Reportes Gerenciales', ()
     expect(screen.queryByRole('img', { name: /Platos más vendidos/i })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Ver como gráfico/i })).toBeInTheDocument();
 
-    // LineChart en pestaña Reporte de Ventas
-    fireEvent.click(screen.getByRole('button', { name: /Reporte de Ventas/i }));
+    // LineChart en pestaña Reporte de Ventas (H-02: role="tab" y flechas)
+    const tabPlatos = screen.getByRole('tab', { name: /Platos Vendidos/i });
+    const tabVentas = screen.getByRole('tab', { name: /Reporte de Ventas/i });
+    expect(tabPlatos).toHaveAttribute('aria-selected', 'true');
+    fireEvent.keyDown(tabPlatos, { key: 'ArrowRight' });
+    expect(tabVentas).toHaveAttribute('aria-selected', 'true');
     const lineChartImg = await screen.findByRole('img', { name: /Tendencia de ventas por día/i });
     expect(lineChartImg).toBeInTheDocument();
 

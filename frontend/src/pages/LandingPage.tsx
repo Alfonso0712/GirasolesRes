@@ -198,7 +198,7 @@ export function LandingPage({ onGoToLogin }: LandingPageProps) {
   };
 
   const confirmarCombinacion = () => {
-    setMensajeModalFeedback('¡Excelente elección! Puedes solicitar esta combinación directamente en salón o mostrador al ingresar al restaurante.');
+    setMensajeModalFeedback('¡Excelente elección! Puede solicitar esta combinación directamente en salón o mostrador al ingresar al restaurante.');
   };
 
   return (

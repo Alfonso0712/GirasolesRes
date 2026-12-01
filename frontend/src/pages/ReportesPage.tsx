@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import {
   FileText,
   FileSpreadsheet,
@@ -65,6 +65,22 @@ export const ReportesPage: React.FC<ReportesPageProps> = ({
     { id: 'mesAnterior', label: 'Mes anterior' }
   ];
 
+  const tabPlatosRef = useRef<HTMLButtonElement>(null);
+  const tabVentasRef = useRef<HTMLButtonElement>(null);
+
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (tabActiva === 'platos') {
+        cambiarTab('ventas');
+        tabVentasRef.current?.focus();
+      } else {
+        cambiarTab('platos');
+        tabPlatosRef.current?.focus();
+      }
+    }
+  };
+
   return (
     <div className="flex-1 overflow-y-auto w-full scroll-thin">
       <PageContainer className="select-none">
@@ -78,7 +94,7 @@ export const ReportesPage: React.FC<ReportesPageProps> = ({
               type="button"
               onClick={() => descargar('pdf')}
               disabled={cargando || descargando !== null || Boolean(errorRango)}
-              className="px-3.5 py-2 rounded-xl border border-neutral-200 bg-surface hover:bg-neutral-50 text-neutral-700 text-xs font-semibold shadow-2xs inline-flex items-center gap-2 min-h-[40px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="px-3.5 py-2 rounded-xl border border-neutral-200 bg-surface hover:bg-neutral-50 text-neutral-700 text-xs font-semibold shadow-2xs inline-flex items-center gap-2 min-h-[44px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               title="Descargar reporte en formato PDF (A4)"
             >
               <FileText className="w-4 h-4 text-accent" />
@@ -89,7 +105,7 @@ export const ReportesPage: React.FC<ReportesPageProps> = ({
               type="button"
               onClick={() => descargar('csv')}
               disabled={cargando || descargando !== null || Boolean(errorRango)}
-              className="px-3.5 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold shadow-2xs inline-flex items-center gap-2 min-h-[40px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="px-3.5 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold shadow-2xs inline-flex items-center gap-2 min-h-[44px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               title="Descargar reporte en formato Excel (CSV UTF-8)"
             >
               <FileSpreadsheet className="w-4 h-4 text-emerald-700" />
@@ -100,30 +116,48 @@ export const ReportesPage: React.FC<ReportesPageProps> = ({
       />
 
       {/* 2. Pestañas de Navegación del CUS14 (Platos vendidos primero por ser Must, Ventas segundo) */}
-      <div className="shrink-0 flex items-center gap-2 border-b border-neutral-200/80 pb-1">
+      <div
+        role="tablist"
+        aria-label="Secciones de reportes"
+        className="shrink-0 flex items-center gap-2 border-b border-neutral-200/80 pb-1"
+      >
         <button
+          ref={tabPlatosRef}
+          id="tab-reportes-platos"
+          role="tab"
           type="button"
+          aria-selected={tabActiva === 'platos'}
+          aria-controls="panel-reportes-platos"
+          tabIndex={tabActiva === 'platos' ? 0 : -1}
           onClick={() => cambiarTab('platos')}
-          className={`px-4 py-2.5 rounded-full text-xs font-semibold inline-flex items-center gap-2 transition-all cursor-pointer ${
+          onKeyDown={handleTabKeyDown}
+          className={`px-4 py-2.5 min-h-[44px] rounded-full text-xs font-semibold inline-flex items-center gap-2 transition-all cursor-pointer ${
             tabActiva === 'platos'
               ? 'bg-primary text-white shadow-xs'
               : 'bg-surface border border-neutral-200 text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50'
           }`}
         >
-          <Utensils className="w-4 h-4" />
+          <Utensils className="w-4 h-4" aria-hidden="true" />
           <span>Platos Vendidos</span>
         </button>
 
         <button
+          ref={tabVentasRef}
+          id="tab-reportes-ventas"
+          role="tab"
           type="button"
+          aria-selected={tabActiva === 'ventas'}
+          aria-controls="panel-reportes-ventas"
+          tabIndex={tabActiva === 'ventas' ? 0 : -1}
           onClick={() => cambiarTab('ventas')}
-          className={`px-4 py-2.5 rounded-full text-xs font-semibold inline-flex items-center gap-2 transition-all cursor-pointer ${
+          onKeyDown={handleTabKeyDown}
+          className={`px-4 py-2.5 min-h-[44px] rounded-full text-xs font-semibold inline-flex items-center gap-2 transition-all cursor-pointer ${
             tabActiva === 'ventas'
               ? 'bg-primary text-white shadow-xs'
               : 'bg-surface border border-neutral-200 text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50'
           }`}
         >
-          <ReceiptText className="w-4 h-4" />
+          <ReceiptText className="w-4 h-4" aria-hidden="true" />
           <span>Reporte de Ventas</span>
         </button>
       </div>
@@ -166,7 +200,12 @@ export const ReportesPage: React.FC<ReportesPageProps> = ({
       )}
 
       {/* 5. Contenedor de Contenido Principal sin confinamiento */}
-      <div className="w-full space-y-4">
+      <div
+        role="tabpanel"
+        id={tabActiva === 'platos' ? 'panel-reportes-platos' : 'panel-reportes-ventas'}
+        aria-labelledby={tabActiva === 'platos' ? 'tab-reportes-platos' : 'tab-reportes-ventas'}
+        className="w-full space-y-4"
+      >
         {tabActiva === 'platos' && (
           <ReportePlatosTab
             reportePlatos={reportePlatos}
@@ -193,16 +232,16 @@ export const ReportesPage: React.FC<ReportesPageProps> = ({
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 right-6 z-50 bg-[#1B4332] text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border border-emerald-500/40 animate-in slide-in-from-bottom-4 fade-in duration-200"
+          className="fixed bottom-6 right-6 z-50 bg-success-text dark:bg-success-bg text-white px-5 py-2.5 rounded-2xl shadow-2xl flex items-center gap-3 border border-success-border animate-in slide-in-from-bottom-4 fade-in duration-200"
         >
-          <div className="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-300">
-            <Check className="w-4 h-4 stroke-[3]" />
+          <div className="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-white">
+            <Check className="w-4 h-4 stroke-[3]" aria-hidden="true" />
           </div>
           <span className="text-xs font-semibold tracking-wide">{avisoExito}</span>
           <button
             type="button"
             onClick={() => setAvisoExito(null)}
-            className="ml-3 text-neutral-300 hover:text-white text-base leading-none p-1 cursor-pointer"
+            className="ml-1 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-white/90 hover:text-white hover:bg-white/10 text-base leading-none cursor-pointer transition-colors"
             aria-label="Cerrar notificación"
             title="Cerrar notificación"
           >

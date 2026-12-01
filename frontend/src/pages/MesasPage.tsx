@@ -227,15 +227,19 @@ export const MesasPage: React.FC<MesasPageProps> = ({
 
         {/* Banner de Aviso de Error de Conexión si ya había datos (MSG-94) */}
         {errorCarga && mesas.length > 0 && (
-          <div className="shrink-0 p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 flex items-center justify-between gap-2">
+          <div
+            role="status"
+            aria-live="polite"
+            className="shrink-0 p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 flex items-center justify-between gap-2"
+          >
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-amber-700 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-amber-700 shrink-0" aria-hidden="true" />
               <span>Sin conexión, mostrando datos de hace {segundosTranscurridos} s.</span>
             </div>
             <button
               type="button"
               onClick={() => cargarMesas(false)}
-              className="text-xs font-semibold text-accent hover:underline cursor-pointer"
+              className="min-h-[44px] px-3 inline-flex items-center text-xs font-semibold text-accent hover:underline cursor-pointer rounded-lg"
             >
               Reintentar
             </button>

@@ -24,7 +24,7 @@ export const ConfiguracionPage: React.FC<ConfiguracionPageProps> = ({
       <PageContainer maxWidth="max-w-[92rem]" className="pb-12">
         <PageHeader
           title="Configuración"
-          subtitle="Personaliza la accesibilidad, apariencia y ergonomía de tu estación de trabajo."
+          subtitle="Personalice la accesibilidad, apariencia y ergonomía de su estación de trabajo."
         />
 
         <div className="@container w-full select-none space-y-4">

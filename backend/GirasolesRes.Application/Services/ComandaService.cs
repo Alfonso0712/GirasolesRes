@@ -142,9 +142,11 @@ public class ComandaService : IComandaService
             throw new RecursoNoEncontradoException("La comanda no existe.");
         }
 
+        var numeroVisible = comanda.Cmd_Pedido?.Ped_NumeroDiario ?? comanda.Cmd_NumeroDiario;
+
         if (comanda.Cmd_Estado == EstadoComanda.Cancelada)
         {
-            throw new ConflictoException(string.Format(MensajesCatalogo.MSG_128, comanda.Cmd_NumeroDiario));
+            throw new ConflictoException(string.Format(MensajesCatalogo.MSG_128, numeroVisible));
         }
 
         var estadoObjetivo = request.Estado.Trim().ToLowerInvariant();
@@ -159,7 +161,7 @@ public class ComandaService : IComandaService
                     Id = comanda.Id_Comanda,
                     Estado = "EnPreparacion",
                     DeshacerHasta = (comanda.Cmd_FecUltimoCambioEstadoUtc ?? DateTime.UtcNow).AddSeconds(RestauranteConstantes.SegundosVentanaDeshacerComanda),
-                    Mensaje = string.Format(MensajesCatalogo.MSG_126, comanda.Cmd_NumeroDiario)
+                    Mensaje = string.Format(MensajesCatalogo.MSG_126, numeroVisible)
                 };
             }
 
@@ -179,15 +181,15 @@ public class ComandaService : IComandaService
                 nombreUsuario.Trim(),
                 "INICIAR_PREPARACION_COMANDA",
                 comanda.Cmd_NombreMesa,
-                comanda.Cmd_NumeroDiario,
-                string.Format(MensajesCatalogo.MSG_126, comanda.Cmd_NumeroDiario)));
+                numeroVisible,
+                string.Format(MensajesCatalogo.MSG_126, numeroVisible)));
 
             return new ActualizarEstadoComandaResponse
             {
                 Id = comanda.Id_Comanda,
                 Estado = "EnPreparacion",
                 DeshacerHasta = comanda.Cmd_FecUltimoCambioEstadoUtc!.Value.AddSeconds(RestauranteConstantes.SegundosVentanaDeshacerComanda),
-                Mensaje = string.Format(MensajesCatalogo.MSG_126, comanda.Cmd_NumeroDiario)
+                Mensaje = string.Format(MensajesCatalogo.MSG_126, numeroVisible)
             };
         }
         else if (estadoObjetivo == "lista")
@@ -200,7 +202,7 @@ public class ComandaService : IComandaService
                     Id = comanda.Id_Comanda,
                     Estado = "Lista",
                     DeshacerHasta = (comanda.Cmd_FecUltimoCambioEstadoUtc ?? DateTime.UtcNow).AddSeconds(RestauranteConstantes.SegundosVentanaDeshacerComanda),
-                    Mensaje = string.Format(MensajesCatalogo.MSG_127, comanda.Cmd_NumeroDiario, "el personal de servicio")
+                    Mensaje = string.Format(MensajesCatalogo.MSG_127, numeroVisible, "al personal de servicio")
                 };
             }
 
@@ -221,22 +223,22 @@ public class ComandaService : IComandaService
             // Recalcular estado del pedido (RN-64)
             await RecalcularEstadoPedidoAsync(comanda.Id_Pedido);
 
-            var rolResponsable = comanda.Cmd_Pedido?.Ped_Tipo == TipoPedido.Mesa ? "el mozo" : "el cajero";
+            var destinatarioAviso = comanda.Cmd_Pedido?.Ped_Tipo == TipoPedido.Mesa ? "al mozo" : "al cajero";
 
             // Auditoría
             await _comandaRepository.GuardarAuditoriaAsync(new AuditoriaPedido(
                 nombreUsuario.Trim(),
                 "MARCAR_COMANDA_LISTA",
                 comanda.Cmd_NombreMesa,
-                comanda.Cmd_NumeroDiario,
-                string.Format(MensajesCatalogo.MSG_127, comanda.Cmd_NumeroDiario, rolResponsable)));
+                numeroVisible,
+                string.Format(MensajesCatalogo.MSG_127, numeroVisible, destinatarioAviso)));
 
             return new ActualizarEstadoComandaResponse
             {
                 Id = comanda.Id_Comanda,
                 Estado = "Lista",
                 DeshacerHasta = comanda.Cmd_FecUltimoCambioEstadoUtc!.Value.AddSeconds(RestauranteConstantes.SegundosVentanaDeshacerComanda),
-                Mensaje = string.Format(MensajesCatalogo.MSG_127, comanda.Cmd_NumeroDiario, rolResponsable)
+                Mensaje = string.Format(MensajesCatalogo.MSG_127, numeroVisible, destinatarioAviso)
             };
         }
         else

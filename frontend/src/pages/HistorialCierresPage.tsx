@@ -219,7 +219,7 @@ export const HistorialCierresPage: React.FC<HistorialCierresPageProps> = ({ sess
               type="button"
               onClick={() => cargarCierres()}
               disabled={cargando}
-              className="px-3.5 py-2 text-xs font-semibold rounded-xl border border-neutral-200 bg-surface hover:bg-neutral-50 text-neutral-700 shadow-2xs flex items-center gap-2 transition-colors cursor-pointer min-h-[40px] disabled:opacity-60 shrink-0"
+              className="px-3.5 py-2 text-xs font-semibold rounded-xl border border-neutral-200 bg-surface hover:bg-neutral-50 text-neutral-700 shadow-2xs flex items-center gap-2 transition-colors cursor-pointer min-h-[44px] disabled:opacity-60 shrink-0"
             >
               <RotateCcw className={`w-3.5 h-3.5 text-accent ${cargando ? 'animate-spin' : ''}`} />
               <span>Actualizar</span>

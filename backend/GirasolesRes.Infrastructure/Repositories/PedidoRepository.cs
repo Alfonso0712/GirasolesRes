@@ -314,7 +314,12 @@ public class PedidoRepository : IPedidoRepository
                 .ThenInclude(p => p!.Ped_Mesa)
             .Include(c => c.Cmd_Pedido)
                 .ThenInclude(p => p!.Ped_Usuario)
-            .Where(c => c.Cmd_Estado == EstadoComanda.Lista && !c.Cmd_AvisoVisto && c.Cmd_Pedido != null && c.Cmd_Pedido.Ped_FechaOperativa == fechaOperativa);
+            .Where(c => c.Cmd_Estado == EstadoComanda.Lista
+                     && !c.Cmd_AvisoVisto
+                     && c.Cmd_Pedido != null
+                     && c.Cmd_Pedido.Ped_FechaOperativa == fechaOperativa
+                     && c.Cmd_Pedido.Ped_Estado != EstadoPedido.Pagado
+                     && c.Cmd_Pedido.Ped_Estado != EstadoPedido.Anulado);
 
         if (esCajero)
         {
