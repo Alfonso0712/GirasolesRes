@@ -183,6 +183,7 @@ export const ModificarPedidoModal: React.FC<ModificarPedidoModalProps> = ({
               onClick={handleCerrar}
               className="modal-close-btn"
               aria-label="Cerrar modal de modificación"
+            title="Cerrar modal de modificación"
             >
               <X className="w-5 h-5" />
             </button>

@@ -62,6 +62,7 @@ export const DiscardChangesModal: React.FC<DiscardChangesModalProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Cerrar diálogo"
+            title="Cerrar diálogo"
               className="modal-close-btn"
             >
               <X className="w-5 h-5" />

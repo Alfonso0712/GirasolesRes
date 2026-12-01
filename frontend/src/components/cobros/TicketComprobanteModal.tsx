@@ -56,6 +56,7 @@ export const TicketComprobanteModal: React.FC<TicketComprobanteModalProps> = ({
             onClick={onClose}
             className="modal-close-btn"
             aria-label="Cerrar vista de ticket"
+            title="Cerrar vista de ticket"
           >
             <X className="w-5 h-5" />
           </button>

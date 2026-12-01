@@ -179,6 +179,7 @@ export const MesaFormModal: React.FC<MesaFormModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Cerrar modal"
+            title="Cerrar modal"
             className="modal-close-btn"
           >
             <X className="w-5 h-5" />

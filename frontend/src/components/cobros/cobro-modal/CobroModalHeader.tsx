@@ -42,6 +42,7 @@ export const CobroModalHeader: React.FC<CobroModalHeaderProps> = ({
         disabled={loading}
         className="modal-close-btn"
         aria-label="Cerrar modal de cobro"
+            title="Cerrar modal de cobro"
       >
         <X className="w-5 h-5" />
       </button>

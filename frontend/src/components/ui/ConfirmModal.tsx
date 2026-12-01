@@ -117,6 +117,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Cerrar modal"
+            title="Cerrar modal"
             className="modal-close-btn absolute right-3 top-3"
           >
             <X className="w-4 h-4" />
@@ -238,6 +239,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
           type="button"
           onClick={onClose}
           aria-label="Cerrar modal"
+            title="Cerrar modal"
           className="modal-close-btn absolute right-3 top-3"
         >
           <X className="w-4 h-4" />

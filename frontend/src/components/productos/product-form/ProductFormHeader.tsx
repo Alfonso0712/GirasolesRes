@@ -37,6 +37,7 @@ export const ProductFormHeader: React.FC<ProductFormHeaderProps> = ({
         onClick={onClose}
         disabled={guardando}
         aria-label="Cerrar ventana"
+            title="Cerrar ventana"
         className="modal-close-btn"
       >
         <X className="w-5 h-5" />

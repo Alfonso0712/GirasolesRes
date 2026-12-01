@@ -94,6 +94,7 @@ export const VentaDetalleModal: React.FC<VentaDetalleModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Cerrar modal"
+            title="Cerrar modal"
             className="modal-close-btn"
           >
             <X className="w-5 h-5" />

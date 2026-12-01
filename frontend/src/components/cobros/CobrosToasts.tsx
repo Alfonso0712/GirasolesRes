@@ -42,6 +42,7 @@ export const CobrosToasts: React.FC<CobrosToastsProps> = ({
             onClick={onClearAvisoError}
             className="ml-2 text-rose-300 hover:text-white text-base leading-none p-1 cursor-pointer"
             aria-label="Cerrar aviso"
+            title="Cerrar aviso"
           >
             ×
           </button>

@@ -101,6 +101,7 @@ export const PlatosAgotadosModal: React.FC<PlatosAgotadosModalProps> = ({
             onClick={onClose}
             className="modal-close-btn"
             aria-label="Cerrar modal"
+            title="Cerrar modal"
           >
             <X className="w-5 h-5" />
           </button>

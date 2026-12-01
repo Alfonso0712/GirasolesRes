@@ -47,6 +47,7 @@ export const MenuPrecioModal: React.FC<MenuPrecioModalProps> = ({
             onClick={onClose}
             className="modal-close-btn"
             aria-label="Cerrar modal"
+            title="Cerrar modal"
           >
             <X className="w-4 h-4" />
           </button>

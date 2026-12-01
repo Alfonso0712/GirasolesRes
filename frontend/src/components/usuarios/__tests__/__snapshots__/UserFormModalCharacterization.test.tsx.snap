@@ -30,6 +30,7 @@ exports[`UserFormModal - Pruebas de Caracterización y Formularios de Usuario > 
         <button
           aria-label="Cerrar modal"
           class="modal-close-btn"
+          title="Cerrar modal"
           type="button"
         >
           <svg
@@ -300,6 +301,7 @@ exports[`UserFormModal - Pruebas de Caracterización y Formularios de Usuario > 
         <button
           aria-label="Cerrar modal"
           class="modal-close-btn"
+          title="Cerrar modal"
           type="button"
         >
           <svg

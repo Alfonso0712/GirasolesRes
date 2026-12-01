@@ -202,8 +202,9 @@ export const ReportesPage: React.FC<ReportesPageProps> = ({
           <button
             type="button"
             onClick={() => setAvisoExito(null)}
-            className="ml-3 text-neutral-500 hover:text-white text-base leading-none p-1 cursor-pointer"
+            className="ml-3 text-neutral-300 hover:text-white text-base leading-none p-1 cursor-pointer"
             aria-label="Cerrar notificación"
+            title="Cerrar notificación"
           >
             ×
           </button>

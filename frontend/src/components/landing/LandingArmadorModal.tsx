@@ -55,10 +55,13 @@ export const LandingArmadorModal: React.FC<LandingArmadorModalProps> = ({
             <p className="text-xs text-stone-500">Simula tu combinación favorita del menú</p>
           </div>
           <button
+            type="button"
             onClick={onCerrar}
+            aria-label="Cerrar ventana"
+            title="Cerrar ventana"
             className="p-1.5 rounded-xl hover:bg-stone-100 text-stone-500 cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 

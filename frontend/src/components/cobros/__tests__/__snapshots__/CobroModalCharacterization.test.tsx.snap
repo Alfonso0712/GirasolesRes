@@ -51,6 +51,7 @@ exports[`CobroModal - Pruebas de Caracterización y Cálculos Financieros > debe
         <button
           aria-label="Cerrar modal de cobro"
           class="modal-close-btn"
+          title="Cerrar modal de cobro"
           type="button"
         >
           <svg

@@ -58,6 +58,7 @@ exports[`Caja Modals - Pruebas de Caracterización y Red de Seguridad > AbrirCaj
         <button
           aria-label="Cerrar ventana"
           class="modal-close-btn"
+          title="Cerrar ventana"
           type="button"
         >
           <svg
@@ -295,6 +296,7 @@ exports[`Caja Modals - Pruebas de Caracterización y Red de Seguridad > CerrarCa
         <button
           aria-label="Cerrar modal"
           class="modal-close-btn"
+          title="Cerrar modal"
           type="button"
         >
           <svg

@@ -44,6 +44,7 @@ export const MesasToastAvisos: React.FC<MesasToastAvisosProps> = ({
             onClick={onCerrarError}
             className="ml-2 text-rose-300 hover:text-white text-base leading-none p-1 cursor-pointer"
             aria-label="Cerrar aviso"
+            title="Cerrar aviso"
           >
             ×
           </button>

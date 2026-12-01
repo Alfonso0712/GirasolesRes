@@ -47,6 +47,7 @@ export const ResumenPedidoMobileDrawer: React.FC<ResumenPedidoMobileDrawerProps>
             type="button"
             onClick={onClose}
             aria-label="Cerrar resumen"
+            title="Cerrar resumen"
             className="w-8 h-8 rounded-lg flex items-center justify-center text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-200 cursor-pointer"
           >
             ×

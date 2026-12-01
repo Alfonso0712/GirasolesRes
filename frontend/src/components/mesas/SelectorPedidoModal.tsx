@@ -47,6 +47,7 @@ export const SelectorPedidoModal: React.FC<SelectorPedidoModalProps> = ({
             onClick={onClose}
             className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 transition-colors cursor-pointer"
             aria-label="Cerrar selector de pedido"
+            title="Cerrar selector de pedido"
           >
             <X className="w-4 h-4" />
           </button>

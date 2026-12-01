@@ -62,6 +62,7 @@ exports[`AnularVentaModal - Pruebas de Caracterización y Validación de Anulaci
         <button
           aria-label="Cerrar ventana"
           class="modal-close-btn"
+          title="Cerrar ventana"
           type="button"
         >
           <svg

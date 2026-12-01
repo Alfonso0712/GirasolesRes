@@ -76,11 +76,14 @@ export const ModificarPedidoLineasCol: React.FC<ModificarPedidoLineasColProps> =
                   <button
                     type="button"
                     onClick={() => onEliminarLinea(index)}
-                    className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 ml-1 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-rose-700 hover:bg-rose-50 ml-1 transition-colors cursor-pointer"
                     aria-label={`Eliminar ${l.nombre}`}
                     title={`Eliminar ${l.nombre}`}
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Trash2 className="w-4 h-4" aria-hidden="true" />
+                    <span className="hidden sm:inline text-xs font-semibold" aria-hidden="true">
+                      Quitar
+                    </span>
                   </button>
                 </div>
               </div>

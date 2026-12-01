@@ -66,6 +66,7 @@ exports[`ContadorDenominacionesModal - Pruebas de Caracterización y Cálculo de
         <button
           aria-label="Cerrar modal"
           class="modal-close-btn"
+          title="Cerrar modal"
           type="button"
         >
           <svg

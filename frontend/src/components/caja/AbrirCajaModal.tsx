@@ -212,6 +212,7 @@ export const AbrirCajaModal: React.FC<AbrirCajaModalProps> = ({
               onClick={onClose}
               className="modal-close-btn"
               aria-label="Cerrar ventana"
+            title="Cerrar ventana"
             >
               <X className="w-5 h-5" />
             </button>

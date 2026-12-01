@@ -84,6 +84,7 @@ export const NotaObservacionModal: React.FC<NotaObservacionModalProps> = ({
             onClick={onClose}
             className="modal-close-btn"
             aria-label="Cerrar modal de nota"
+            title="Cerrar modal de nota"
           >
             <X className="w-5 h-5" />
           </button>

@@ -95,6 +95,7 @@ export const DetallePedidoModal: React.FC<DetallePedidoModalProps> = ({
             onClick={onClose}
             className="modal-close-btn"
             aria-label="Cerrar detalle"
+            title="Cerrar detalle"
           >
             <X className="w-5 h-5" />
           </button>

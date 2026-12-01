@@ -78,6 +78,7 @@ export const MenuDisponibilidadConfirmModal: React.FC<MenuDisponibilidadConfirmM
               onClick={onClose}
               disabled={procesando}
               aria-label="Cerrar diálogo"
+            title="Cerrar diálogo"
               className="modal-close-btn"
             >
               <X className="w-5 h-5" />

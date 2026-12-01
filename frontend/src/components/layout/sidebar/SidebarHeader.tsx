@@ -24,6 +24,7 @@ export const SidebarHeader: React.FC<SidebarHeaderProps> = ({ onCloseMobile }) =
           type="button"
           onClick={onCloseMobile}
           aria-label="Cerrar menú"
+          title="Cerrar menú"
           className="lg:hidden p-2 text-[#FDE68A]/70 hover:text-white rounded-xl hover:bg-white/10 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer shrink-0 ml-2"
         >
           <X className="w-5 h-5" />

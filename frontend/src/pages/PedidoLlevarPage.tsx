@@ -178,6 +178,8 @@ export const PedidoLlevarPage: React.FC<PedidoLlevarPageProps> = ({
             <button
               type="button"
               onClick={() => recargarCatalogo()}
+              aria-label="Cerrar alerta"
+              title="Cerrar alerta"
               className="text-rose-500 hover:text-rose-800 text-base leading-none p-1 cursor-pointer"
             >
               ×

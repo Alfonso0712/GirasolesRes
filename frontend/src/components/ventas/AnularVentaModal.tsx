@@ -101,6 +101,7 @@ export const AnularVentaModal: React.FC<AnularVentaModalProps> = ({
             onClick={onClose}
             disabled={loading}
             aria-label="Cerrar ventana"
+            title="Cerrar ventana"
             className="modal-close-btn"
           >
             <X className="w-5 h-5" />
