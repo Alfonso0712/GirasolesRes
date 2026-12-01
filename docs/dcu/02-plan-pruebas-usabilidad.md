@@ -268,11 +268,11 @@ npm --prefix frontend run test:a11y -- --execArgv="--import=./src/test/node20-pr
 
 ---
 
-## 8. Re-evaluación Post-Correcciones (Recorrido en Vivo de Tareas P02 y Comparativa)
+## 8. Verificación Técnica del Equipo de Desarrollo Post-Correcciones (No es Prueba con Usuarios)
 
-> **Aclaración metodológica:** Las tablas de la Sección 6 permanecen **vacías** porque aún no se han ejecutado sesiones presenciales con participantes humanos reales (no se inventan entrevistas ni puntajes SUS). Como evaluación técnica inmediata tras completar las iteraciones `IT-01` a `IT-19`, el **2026-11-30** se repitieron en vivo en el navegador real (`http://localhost:5173` contra la API real en `http://localhost:5050` y PostgreSQL `girasoles_db`) las **4 tareas oficiales de P02** más la validación de ruta 404 (`P24`), comparando el estado observado frente a la línea base previa (`IT-00` / `03-evaluacion-heuristica.md`).
+> **Aclaración metodológica:** Esta sección documenta una **verificación técnica ejecutada por el equipo de desarrollo**, **no** una prueba empírica con usuarios reales. Las tablas de la Sección 6 y de la subsección 8.3 permanecen **vacías** porque aún no se han ejecutado sesiones presenciales con participantes humanos reales (no se inventan entrevistas ni puntajes SUS). Como evaluación técnica inmediata tras completar las iteraciones `IT-01` a `IT-19`, el **2026-11-30** se repitieron en vivo en el navegador real (`http://localhost:5173` contra la API real en `http://localhost:5050` y PostgreSQL `girasoles_db`) las **4 tareas oficiales de P02** más la validación de ruta 404 (`P24`), comparando el estado observado frente a la línea base previa (`IT-00` / `03-evaluacion-heuristica.md`).
 
-### 8.1 Resultados del Recorrido en Vivo Post-Correcciones (2026-11-30)
+### 8.1 Resultados de la Verificación Técnica del Equipo de Desarrollo (2026-11-30)
 
 | Tarea / Escenario | Rol | ¿Completada? | Clics aprox. | Errores consola / `alert()` | Mejoras verificadas en vivo y hallazgos |
 | :--- | :--- | :---: | :-: | :-: | :--- |
