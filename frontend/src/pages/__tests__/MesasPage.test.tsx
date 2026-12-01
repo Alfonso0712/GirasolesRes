@@ -163,4 +163,50 @@ describe('MesasPage - Pruebas de Caracterización y Salón de Mesas', () => {
     expect(btnDesactivarOcupada).toBeDisabled();
     expect(btnDesactivarOcupada.className).toContain('min-h-[44px]');
   });
+
+  it('P32: agrupa por zona, muestra capacidad («4 personas») y valida campos opcionales en el formulario', async () => {
+    vi.spyOn(mesaService, 'getMesasService').mockResolvedValue([
+      {
+        id: 'm-1',
+        nombre: 'Mesa 1',
+        activa: true,
+        ocupacion: 'Libre',
+        capacidad: 4,
+        zona: 'Salón',
+      },
+      {
+        id: 'm-2',
+        nombre: 'Mesa T1',
+        activa: true,
+        ocupacion: 'Libre',
+        capacidad: 6,
+        zona: 'Terraza',
+      },
+    ]);
+
+    render(<MesasPage session={mockSession} onLogout={vi.fn()} />);
+
+    expect(await screen.findByText('4 personas')).toBeInTheDocument();
+    expect(screen.getByText('6 personas')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Salón' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Terraza' })).toBeInTheDocument();
+
+    // Filtrar por zona Terraza
+    const selectZona = screen.getByLabelText(/Zona:/i);
+    fireEvent.change(selectZona, { target: { value: 'Terraza' } });
+    expect(screen.queryByText('Mesa 1')).not.toBeInTheDocument();
+    expect(screen.getByText('Mesa T1')).toBeInTheDocument();
+
+    // Abrir modal Nueva mesa y validar capacidad inválida
+    fireEvent.click(screen.getByRole('button', { name: /Nueva mesa/i }));
+    const inputNombre = await screen.findByLabelText(/Número o nombre de la mesa/i);
+    const inputCapacidad = screen.getByLabelText(/Capacidad/i);
+    fireEvent.change(inputNombre, { target: { value: 'Mesa 9' } });
+    fireEvent.change(inputCapacidad, { target: { value: '99' } });
+    fireEvent.click(screen.getByRole('button', { name: /Guardar mesa/i }));
+
+    expect(
+      await screen.findByText(/La capacidad de la mesa debe estar entre 1 y 50 personas/i)
+    ).toBeInTheDocument();
+  });
 });

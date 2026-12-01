@@ -123,6 +123,52 @@ export const MesaGrid: React.FC<MesaGridProps> = ({
               Ver todas las mesas
             </button>
           </div>
+        ) : todasLasMesas.some((m) => Boolean(m.zona?.trim())) ? (
+          /* P32: Cuadrícula agrupada con encabezados por zona (solo si existen zonas) */
+          <div className="space-y-6">
+            {Array.from(
+              mesas.reduce((acc, mesa) => {
+                const key = mesa.zona?.trim() || 'Sin zona';
+                const lista = acc.get(key) || [];
+                lista.push(mesa);
+                acc.set(key, lista);
+                return acc;
+              }, new Map<string, MesaItem[]>())
+            )
+              .sort(([a], [b]) => {
+                if (a === 'Sin zona') return 1;
+                if (b === 'Sin zona') return -1;
+                return a.localeCompare(b, 'es');
+              })
+              .map(([nombreZona, mesasZona]) => (
+                <section key={nombreZona} aria-label={`Zona ${nombreZona}`}>
+                  <div className="flex items-center justify-between mb-3 pb-2 border-b border-neutral-200/80">
+                    <h3 className="font-sans text-sm sm:text-base font-bold text-ink">
+                      {nombreZona}
+                    </h3>
+                    <span className="text-xs font-semibold text-ink-muted tabular-nums">
+                      {mesasZona.length} {mesasZona.length === 1 ? 'mesa' : 'mesas'}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3.5 sm:gap-4">
+                    {mesasZona.map((mesa) => (
+                      <MesaCard
+                        key={mesa.id}
+                        mesa={mesa}
+                        esAdmin={esAdmin}
+                        esMozo={esMozo}
+                        esCajero={esCajero}
+                        isHighlighted={mesaResaltadaId === mesa.id}
+                        atenuadaPorOtroMozo={esMesaDeOtroMozo ? esMesaDeOtroMozo(mesa) : false}
+                        onEditar={onEditar}
+                        onCambiarEstado={onCambiarEstado}
+                        onAccionRol={onAccionRol}
+                      />
+                    ))}
+                  </div>
+                </section>
+              ))}
+          </div>
         ) : (
           /* Cuadrícula de Tarjetas de Mesas en orden natural (RNF-18 / CUS06.2) */
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3.5 sm:gap-4">

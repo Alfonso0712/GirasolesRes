@@ -43,6 +43,7 @@ export function useMesasManagement({ session, onLogout }: UseMesasManagementProp
   const [mostrarInactivas, setMostrarInactivas] = useState<boolean>(false);
   const [busqueda, setBusqueda] = useState<string>('');
   const [soloMisMesas, setSoloMisMesas] = useState<boolean>(false);
+  const [filtroZona, setFiltroZona] = useState<string>('todas');
 
   // Estados de carga y error
   const [cargando, setCargando] = useState<boolean>(true);
@@ -214,7 +215,17 @@ export function useMesasManagement({ session, onLogout }: UseMesasManagementProp
     [esMozo, hayDatosMozo, mesas, esMesaDelMozoActual]
   );
 
-  // RV-59 + P30: Filtrado por estado, búsqueda por nombre y "Mis mesas" en memoria sin recargar
+  // P32: Lista única de zonas disponibles (si ninguna mesa tiene zona, queda vacía)
+  const zonasDisponibles = useMemo(() => {
+    const set = new Set<string>();
+    mesas.forEach((m) => {
+      const z = m.zona?.trim();
+      if (z) set.add(z);
+    });
+    return Array.from(set).sort((a, b) => a.localeCompare(b, 'es'));
+  }, [mesas]);
+
+  // RV-59 + P30 + P32: Filtrado por estado, búsqueda por nombre, zona y "Mis mesas" en memoria
   const mesasFiltradas = useMemo(() => {
     const termino = busqueda.trim().toLowerCase();
     return mesas.filter((m) => {
@@ -222,14 +233,29 @@ export function useMesasManagement({ session, onLogout }: UseMesasManagementProp
       if (filtroEstado === 'ocupada' && m.ocupacion !== 'Ocupada') return false;
       if (termino && !m.nombre.toLowerCase().includes(termino)) return false;
       if (esMozo && hayDatosMozo && soloMisMesas && !esMesaDelMozoActual(m)) return false;
+      if (zonasDisponibles.length > 0 && filtroZona !== 'todas') {
+        const z = m.zona?.trim() || 'Sin zona';
+        if (z !== filtroZona) return false;
+      }
       return true;
     });
-  }, [mesas, filtroEstado, busqueda, esMozo, hayDatosMozo, soloMisMesas, esMesaDelMozoActual]);
+  }, [
+    mesas,
+    filtroEstado,
+    busqueda,
+    esMozo,
+    hayDatosMozo,
+    soloMisMesas,
+    esMesaDelMozoActual,
+    zonasDisponibles.length,
+    filtroZona,
+  ]);
 
   const limpiarFiltros = useCallback(() => {
     setFiltroEstado('todas');
     setBusqueda('');
     setSoloMisMesas(false);
+    setFiltroZona('todas');
   }, []);
 
   // Manejadores de modales de formulario
@@ -253,14 +279,23 @@ export function useMesasManagement({ session, onLogout }: UseMesasManagementProp
     botonOrigenRef.current?.focus?.();
   };
 
-  const handleGuardarMesa = async (nombreLimpio: string) => {
+  const handleGuardarMesa = async (datos: {
+    nombre: string;
+    capacidad: number | null;
+    zona: string | null;
+  }) => {
     try {
+      const payload = {
+        nombre: datos.nombre,
+        capacidad: datos.capacidad,
+        zona: datos.zona,
+      };
       if (formModo === 'crear') {
-        const resp = await crearMesaService({ nombre: nombreLimpio }, session.token);
+        const resp = await crearMesaService(payload, session.token);
         setAvisoExito('Mesa registrada correctamente.'); // MSG-84
         setMesaResaltadaId(resp.id);
       } else if (mesaAEditar) {
-        const resp = await actualizarMesaService(mesaAEditar.id, { nombre: nombreLimpio }, session.token);
+        const resp = await actualizarMesaService(mesaAEditar.id, payload, session.token);
         setAvisoExito('Mesa actualizada correctamente.'); // MSG-85
         setMesaResaltadaId(resp.id);
       }
@@ -336,6 +371,9 @@ export function useMesasManagement({ session, onLogout }: UseMesasManagementProp
     hayDatosMozo,
     cantidadMisMesas,
     esMesaDelMozoActual,
+    zonasDisponibles,
+    filtroZona,
+    setFiltroZona,
     limpiarFiltros,
     mostrarInactivas,
     setMostrarInactivas,

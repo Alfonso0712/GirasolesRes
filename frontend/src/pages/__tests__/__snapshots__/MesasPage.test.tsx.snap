@@ -304,35 +304,76 @@ exports[`MesasPage - Pruebas de Caracterización y Salón de Mesas > debe render
                   >
                     Mesa 1
                   </h3>
-                  <span
-                    class="px-2 py-0.5 text-xs font-semibold rounded-full border shadow-2xs inline-flex items-center gap-1 w-fit bg-emerald-100/80 text-emerald-800 border-emerald-200"
+                  <div
+                    class="flex flex-wrap items-center gap-1.5"
                   >
-                    <svg
-                      aria-hidden="true"
-                      class="lucide lucide-circle-check lucide-check-circle-2 w-3 h-3 shrink-0"
-                      fill="none"
-                      height="24"
-                      stroke="currentColor"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      viewBox="0 0 24 24"
-                      width="24"
-                      xmlns="http://www.w3.org/2000/svg"
+                    <span
+                      class="px-2 py-0.5 text-xs font-semibold rounded-full border shadow-2xs inline-flex items-center gap-1 w-fit bg-emerald-100/80 text-emerald-800 border-emerald-200"
                     >
-                      <circle
-                        cx="12"
-                        cy="12"
-                        r="10"
-                      />
-                      <path
-                        d="m16 9-5.5 5.5L8 12"
-                      />
-                    </svg>
-                    <span>
-                      Libre
+                      <svg
+                        aria-hidden="true"
+                        class="lucide lucide-circle-check lucide-check-circle-2 w-3 h-3 shrink-0"
+                        fill="none"
+                        height="24"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                        width="24"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <circle
+                          cx="12"
+                          cy="12"
+                          r="10"
+                        />
+                        <path
+                          d="m16 9-5.5 5.5L8 12"
+                        />
+                      </svg>
+                      <span>
+                        Libre
+                      </span>
                     </span>
-                  </span>
+                    <span
+                      class="text-xs text-ink-muted font-medium inline-flex items-center gap-1 tabular-nums"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="lucide lucide-users w-3 h-3 shrink-0"
+                        fill="none"
+                        height="24"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                        width="24"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
+                        />
+                        <path
+                          d="M16 3.128a4 4 0 0 1 0 7.744"
+                        />
+                        <path
+                          d="M22 21v-2a4 4 0 0 0-3-3.87"
+                        />
+                        <circle
+                          cx="9"
+                          cy="7"
+                          r="4"
+                        />
+                      </svg>
+                      <span>
+                        4
+                         
+                        personas
+                      </span>
+                    </span>
+                  </div>
                 </div>
                 <div
                   class="flex items-center gap-1 shrink-0"
@@ -462,35 +503,76 @@ exports[`MesasPage - Pruebas de Caracterización y Salón de Mesas > debe render
                   >
                     Mesa 2
                   </h3>
-                  <span
-                    class="px-2 py-0.5 text-xs font-semibold rounded-full border shadow-2xs inline-flex items-center gap-1 w-fit bg-amber-100/80 text-accent border-amber-200"
+                  <div
+                    class="flex flex-wrap items-center gap-1.5"
                   >
-                    <svg
-                      aria-hidden="true"
-                      class="lucide lucide-clock w-3 h-3 shrink-0"
-                      fill="none"
-                      height="24"
-                      stroke="currentColor"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      viewBox="0 0 24 24"
-                      width="24"
-                      xmlns="http://www.w3.org/2000/svg"
+                    <span
+                      class="px-2 py-0.5 text-xs font-semibold rounded-full border shadow-2xs inline-flex items-center gap-1 w-fit bg-amber-100/80 text-accent border-amber-200"
                     >
-                      <circle
-                        cx="12"
-                        cy="12"
-                        r="10"
-                      />
-                      <path
-                        d="M12 6v6l4 2"
-                      />
-                    </svg>
-                    <span>
-                      Ocupada
+                      <svg
+                        aria-hidden="true"
+                        class="lucide lucide-clock w-3 h-3 shrink-0"
+                        fill="none"
+                        height="24"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                        width="24"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <circle
+                          cx="12"
+                          cy="12"
+                          r="10"
+                        />
+                        <path
+                          d="M12 6v6l4 2"
+                        />
+                      </svg>
+                      <span>
+                        Ocupada
+                      </span>
                     </span>
-                  </span>
+                    <span
+                      class="text-xs text-ink-muted font-medium inline-flex items-center gap-1 tabular-nums"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="lucide lucide-users w-3 h-3 shrink-0"
+                        fill="none"
+                        height="24"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                        width="24"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
+                        />
+                        <path
+                          d="M16 3.128a4 4 0 0 1 0 7.744"
+                        />
+                        <path
+                          d="M22 21v-2a4 4 0 0 0-3-3.87"
+                        />
+                        <circle
+                          cx="9"
+                          cy="7"
+                          r="4"
+                        />
+                      </svg>
+                      <span>
+                        6
+                         
+                        personas
+                      </span>
+                    </span>
+                  </div>
                 </div>
                 <div
                   class="flex items-center gap-1 shrink-0"

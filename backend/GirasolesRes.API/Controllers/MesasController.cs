@@ -104,6 +104,8 @@ public class MesasController : ControllerBase
                 nombre = resultado.Data.Nombre,
                 ocupacion = resultado.Data.Ocupacion,
                 activa = resultado.Data.Activa,
+                capacidad = resultado.Data.Capacidad,
+                zona = resultado.Data.Zona,
                 success = true,
                 message = resultado.Message
             });
@@ -119,8 +121,11 @@ public class MesasController : ControllerBase
             });
         }
 
-        // Validación de nombre inválido (RV-51, MSG-81, MSG-82)
-        if (resultado.Message == MensajesCatalogo.MSG_81 || resultado.Message == MensajesCatalogo.MSG_82)
+        // Validación de nombre, capacidad o zona inválidos (RV-51, MSG-81, MSG-82, P32)
+        if (resultado.Message == MensajesCatalogo.MSG_81 ||
+            resultado.Message == MensajesCatalogo.MSG_82 ||
+            resultado.Message.StartsWith("La capacidad de la mesa", StringComparison.OrdinalIgnoreCase) ||
+            resultado.Message.StartsWith("La zona de la mesa", StringComparison.OrdinalIgnoreCase))
         {
             return BadRequest(new
             {
@@ -172,6 +177,8 @@ public class MesasController : ControllerBase
                 nombre = resultado.Data.Nombre,
                 ocupacion = resultado.Data.Ocupacion,
                 activa = resultado.Data.Activa,
+                capacidad = resultado.Data.Capacidad,
+                zona = resultado.Data.Zona,
                 success = true,
                 message = resultado.Message
             });
@@ -196,8 +203,11 @@ public class MesasController : ControllerBase
             });
         }
 
-        // Validación de nombre inválido (RV-51, MSG-81, MSG-82)
-        if (resultado.Message == MensajesCatalogo.MSG_81 || resultado.Message == MensajesCatalogo.MSG_82)
+        // Validación de nombre, capacidad o zona inválidos (RV-51, MSG-81, MSG-82, P32)
+        if (resultado.Message == MensajesCatalogo.MSG_81 ||
+            resultado.Message == MensajesCatalogo.MSG_82 ||
+            resultado.Message.StartsWith("La capacidad de la mesa", StringComparison.OrdinalIgnoreCase) ||
+            resultado.Message.StartsWith("La zona de la mesa", StringComparison.OrdinalIgnoreCase))
         {
             return BadRequest(new
             {
@@ -234,6 +244,8 @@ public class MesasController : ControllerBase
                 nombre = resultado.Data.Nombre,
                 ocupacion = resultado.Data.Ocupacion,
                 activa = resultado.Data.Activa,
+                capacidad = resultado.Data.Capacidad,
+                zona = resultado.Data.Zona,
                 success = true,
                 message = resultado.Message
             });

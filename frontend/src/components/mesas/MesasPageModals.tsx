@@ -1,7 +1,7 @@
 import React from 'react';
 import type { MesaItem } from '../../types/mesa';
 import type { PedidoAbiertoMesaDto } from '../../types/pedido';
-import { MesaFormModal } from './MesaFormModal';
+import { MesaFormModal, type MesaFormPayload } from './MesaFormModal';
 import { MesaOcupadaModal } from './MesaOcupadaModal';
 import { SelectorPedidoModal } from './SelectorPedidoModal';
 import { MesaConfirmModal } from './MesaConfirmModal';
@@ -12,7 +12,7 @@ export interface MesasPageModalsProps {
   onCerrarForm: () => void;
   mesaAEditar: MesaItem | null;
   todasLasMesas: MesaItem[];
-  onGuardarMesa: (nombre: string) => Promise<void>;
+  onGuardarMesa: (datos: MesaFormPayload) => Promise<void>;
   modalMesaOcupada: { mesa: MesaItem; cantidadPedidos: number } | null;
   onPedidoNuevo: (mesaId: string) => void;
   onAgregarProductos: (mesa: MesaItem) => Promise<void>;

@@ -3,12 +3,18 @@ import { X, AlertCircle } from 'lucide-react';
 import type { MesaItem } from '../../types/mesa';
 import { normalizeText } from '../../utils/normalizeText';
 
+export interface MesaFormPayload {
+  nombre: string;
+  capacidad: number | null;
+  zona: string | null;
+}
+
 interface MesaFormModalProps {
   isOpen: boolean;
   onClose: () => void;
   mesaAEditar?: MesaItem | null;
   todasLasMesas?: MesaItem[];
-  onSave: (nombre: string) => Promise<void>;
+  onSave: (datos: MesaFormPayload) => Promise<void>;
 }
 
 // Canonicalización para RV-52 (sin tildes, sin mayúsculas, sin espacios extras)
@@ -31,7 +37,11 @@ export const MesaFormModal: React.FC<MesaFormModalProps> = ({
   const isEdit = !!mesaAEditar;
 
   const [nombre, setNombre] = useState('');
+  const [capacidadInput, setCapacidadInput] = useState('');
+  const [zona, setZona] = useState('');
   const [errorNombre, setErrorNombre] = useState<string | null>(null);
+  const [errorCapacidad, setErrorCapacidad] = useState<string | null>(null);
+  const [errorZona, setErrorZona] = useState<string | null>(null);
   const [guardando, setGuardando] = useState(false);
 
   const modalRef = useRef<HTMLDivElement>(null);
@@ -41,7 +51,15 @@ export const MesaFormModal: React.FC<MesaFormModalProps> = ({
   useEffect(() => {
     if (isOpen) {
       setNombre(mesaAEditar?.nombre || '');
+      setCapacidadInput(
+        mesaAEditar?.capacidad !== null && mesaAEditar?.capacidad !== undefined
+          ? String(mesaAEditar.capacidad)
+          : ''
+      );
+      setZona(mesaAEditar?.zona || '');
       setErrorNombre(null);
+      setErrorCapacidad(null);
+      setErrorZona(null);
       setGuardando(false);
 
       const timer = setTimeout(() => {
@@ -128,19 +146,60 @@ export const MesaFormModal: React.FC<MesaFormModalProps> = ({
     return true;
   };
 
+  const validarCapacidad = (valor: string): { valido: boolean; numero: number | null } => {
+    const limpio = valor.trim();
+    if (!limpio) {
+      setErrorCapacidad(null);
+      return { valido: true, numero: null };
+    }
+    if (!/^\d+$/.test(limpio)) {
+      setErrorCapacidad('Ingrese un número entero de personas entre 1 y 50.');
+      return { valido: false, numero: null };
+    }
+    const num = Number(limpio);
+    if (!Number.isInteger(num) || num < 1 || num > 50) {
+      setErrorCapacidad('La capacidad de la mesa debe estar entre 1 y 50 personas.');
+      return { valido: false, numero: null };
+    }
+    setErrorCapacidad(null);
+    return { valido: true, numero: num };
+  };
+
+  const validarZona = (valor: string): { valido: boolean; texto: string | null } => {
+    const limpio = normalizeText(valor);
+    if (!limpio) {
+      setErrorZona(null);
+      return { valido: true, texto: null };
+    }
+    if (limpio.length > 40 || !/^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s\-.]+$/.test(limpio)) {
+      setErrorZona('La zona debe tener como máximo 40 caracteres válidos (letras, números, espacios, guion o punto).');
+      return { valido: false, texto: null };
+    }
+    setErrorZona(null);
+    return { valido: true, texto: limpio };
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const limpio = normalizeText(nombre);
     setNombre(limpio);
 
-    if (!validarNombre(limpio)) {
-      inputRef.current?.focus();
+    const nombreOk = validarNombre(limpio);
+    const capRes = validarCapacidad(capacidadInput);
+    const zonaRes = validarZona(zona);
+
+    if (!nombreOk || !capRes.valido || !zonaRes.valido) {
+      if (!nombreOk) inputRef.current?.focus();
       return;
     }
 
     setGuardando(true);
     try {
-      await onSave(limpio);
+      await onSave({
+        nombre: limpio,
+        capacidad: capRes.numero,
+        zona: zonaRes.texto,
+      });
     } catch (err: any) {
       setGuardando(false);
       // RV-54: Si el servidor detecta nombre duplicado (MSG-83) o inválido
@@ -171,7 +230,7 @@ export const MesaFormModal: React.FC<MesaFormModalProps> = ({
             </h2>
             <p className="text-xs text-ink-muted mt-0.5">
               {isEdit
-                ? 'Modifique el número o nombre identificador de la mesa'
+                ? 'Modifique el número, capacidad o zona de la mesa'
                 : 'Registre una mesa para la asignación de pedidos en salón'}
             </p>
           </div>
@@ -206,6 +265,7 @@ export const MesaFormModal: React.FC<MesaFormModalProps> = ({
                 id="campo-nombre-mesa"
                 ref={inputRef}
                 type="text"
+                enterKeyHint="next"
                 maxLength={20}
                 value={nombre}
                 onChange={(e) => {
@@ -228,7 +288,7 @@ export const MesaFormModal: React.FC<MesaFormModalProps> = ({
               {errorNombre ? (
                 <p
                   id="error-nombre-mesa"
-                  className="mt-1.5 text-xs text-danger flex items-center gap-1 font-medium animate-in fade-in duration-150"
+                  className="mt-1.5 text-xs text-danger-text flex items-center gap-1 font-medium animate-in fade-in duration-150"
                 >
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>{errorNombre}</span>
@@ -238,6 +298,82 @@ export const MesaFormModal: React.FC<MesaFormModalProps> = ({
                   De 1 a 20 caracteres (letras, números, espacios, tildes, guion y punto).
                 </p>
               )}
+            </div>
+
+            {/* P32: Campos opcionales de capacidad y zona */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label htmlFor="campo-capacidad-mesa" className="form-label-standard">
+                  Capacidad <span className="text-ink-muted font-normal">(opcional)</span>
+                </label>
+                <input
+                  id="campo-capacidad-mesa"
+                  type="text"
+                  inputMode="numeric"
+                  enterKeyHint="next"
+                  maxLength={2}
+                  value={capacidadInput}
+                  onChange={(e) => {
+                    setCapacidadInput(e.target.value);
+                    if (errorCapacidad) setErrorCapacidad(null);
+                  }}
+                  onBlur={() => validarCapacidad(capacidadInput)}
+                  placeholder="Ej. 4"
+                  disabled={guardando}
+                  aria-invalid={!!errorCapacidad}
+                  aria-describedby={errorCapacidad ? 'error-capacidad-mesa' : undefined}
+                  className={`w-full px-3.5 py-2.5 rounded-xl border text-sm font-sans tabular-nums transition-all outline-none ${
+                    errorCapacidad
+                      ? 'border-rose-400 bg-rose-50/30 text-rose-900 focus:ring-2 focus:ring-rose-200'
+                      : 'border-neutral-200 focus:border-accent focus:ring-2 focus:ring-amber-200 text-ink'
+                  } ${guardando ? 'bg-neutral-100 text-neutral-500 cursor-not-allowed' : ''}`}
+                />
+                {errorCapacidad ? (
+                  <p id="error-capacidad-mesa" className="mt-1 text-xs text-danger-text font-medium">
+                    {errorCapacidad}
+                  </p>
+                ) : (
+                  <p className="mt-1 text-xs text-ink-muted">Personas (1 a 50).</p>
+                )}
+              </div>
+
+              <div>
+                <label htmlFor="campo-zona-mesa" className="form-label-standard">
+                  Zona <span className="text-ink-muted font-normal">(opcional)</span>
+                </label>
+                <input
+                  id="campo-zona-mesa"
+                  type="text"
+                  enterKeyHint="done"
+                  maxLength={40}
+                  value={zona}
+                  onChange={(e) => {
+                    setZona(e.target.value);
+                    if (errorZona) setErrorZona(null);
+                  }}
+                  onBlur={() => {
+                    const limpia = normalizeText(zona);
+                    setZona(limpia);
+                    if (errorZona) validarZona(limpia);
+                  }}
+                  placeholder="Ej. Salón, Terraza"
+                  disabled={guardando}
+                  aria-invalid={!!errorZona}
+                  aria-describedby={errorZona ? 'error-zona-mesa' : undefined}
+                  className={`w-full px-3.5 py-2.5 rounded-xl border text-sm font-sans transition-all outline-none ${
+                    errorZona
+                      ? 'border-rose-400 bg-rose-50/30 text-rose-900 focus:ring-2 focus:ring-rose-200'
+                      : 'border-neutral-200 focus:border-accent focus:ring-2 focus:ring-amber-200 text-ink'
+                  } ${guardando ? 'bg-neutral-100 text-neutral-500 cursor-not-allowed' : ''}`}
+                />
+                {errorZona ? (
+                  <p id="error-zona-mesa" className="mt-1 text-xs text-danger-text font-medium">
+                    {errorZona}
+                  </p>
+                ) : (
+                  <p className="mt-1 text-xs text-ink-muted">Agrupa mesas por área.</p>
+                )}
+              </div>
             </div>
 
             {/* Aviso informativo de estado inicial (RN-42) */}
@@ -281,4 +417,3 @@ export const MesaFormModal: React.FC<MesaFormModalProps> = ({
     </div>
   );
 };
-

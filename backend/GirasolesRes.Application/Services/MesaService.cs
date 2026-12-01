@@ -70,7 +70,9 @@ public class MesaService : IMesaService
                             info.OcupadaDesde,
                             info.TotalConsumo,
                             info.MozoId,
-                            string.IsNullOrWhiteSpace(info.MozoNombre) ? null : info.MozoNombre
+                            string.IsNullOrWhiteSpace(info.MozoNombre) ? null : info.MozoNombre,
+                            m.Mes_Capacidad,
+                            m.Mes_Zona
                         );
                     }
 
@@ -78,7 +80,9 @@ public class MesaService : IMesaService
                         m.Id_Mesa,
                         m.Mes_Nombre,
                         m.Mes_Ocupacion.ToString(),
-                        m.Mes_Activa
+                        m.Mes_Activa,
+                        Capacidad: m.Mes_Capacidad,
+                        Zona: m.Mes_Zona
                     );
                 })
                 .ToList();
@@ -105,7 +109,9 @@ public class MesaService : IMesaService
                 mesa.Id_Mesa,
                 mesa.Mes_Nombre,
                 mesa.Mes_Ocupacion.ToString(),
-                mesa.Mes_Activa
+                mesa.Mes_Activa,
+                Capacidad: mesa.Mes_Capacidad,
+                Zona: mesa.Mes_Zona
             ));
         }
         catch (Exception ex)
@@ -145,8 +151,23 @@ public class MesaService : IMesaService
                 return Result<MesaDto>.Fallido(MensajesCatalogo.MSG_83);
             }
 
+            if (request.Capacidad.HasValue && (request.Capacidad.Value < 1 || request.Capacidad.Value > 50))
+            {
+                return Result<MesaDto>.Fallido("La capacidad de la mesa debe ser un número entre 1 y 50 personas.");
+            }
+
+            string? zonaLimpia = null;
+            if (!string.IsNullOrWhiteSpace(request.Zona))
+            {
+                zonaLimpia = MesaValidationHelper.LimpiarEspacios(request.Zona);
+                if (zonaLimpia.Length > 40 || !Regex.IsMatch(zonaLimpia, @"^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s\-.]+$"))
+                {
+                    return Result<MesaDto>.Fallido("La zona de la mesa debe tener como máximo 40 caracteres válidos.");
+                }
+            }
+
             // RN-42: Toda mesa nueva se registra Activa y Libre
-            var mesa = new Mesa(nombreLimpio);
+            var mesa = new Mesa(nombreLimpio, request.Capacidad, zonaLimpia);
             await _mesaRepository.AgregarAsync(mesa, cancellationToken);
 
             // RN-47: Auditoría atómica
@@ -160,7 +181,13 @@ public class MesaService : IMesaService
             await _auditoriaMesaRepository.RegistrarAsync(auditoria, cancellationToken);
             await _mesaRepository.GuardarCambiosAsync(cancellationToken);
 
-            var dto = new MesaDto(mesa.Id_Mesa, mesa.Mes_Nombre, mesa.Mes_Ocupacion.ToString(), mesa.Mes_Activa);
+            var dto = new MesaDto(
+                mesa.Id_Mesa,
+                mesa.Mes_Nombre,
+                mesa.Mes_Ocupacion.ToString(),
+                mesa.Mes_Activa,
+                Capacidad: mesa.Mes_Capacidad,
+                Zona: mesa.Mes_Zona);
             return Result<MesaDto>.Exitoso(dto, MensajesCatalogo.MSG_84);
         }
         catch (Exception ex)
@@ -207,8 +234,24 @@ public class MesaService : IMesaService
                 return Result<MesaDto>.Fallido(MensajesCatalogo.MSG_83);
             }
 
+            if (request.Capacidad.HasValue && (request.Capacidad.Value < 1 || request.Capacidad.Value > 50))
+            {
+                return Result<MesaDto>.Fallido("La capacidad de la mesa debe ser un número entre 1 y 50 personas.");
+            }
+
+            string? zonaLimpia = null;
+            if (!string.IsNullOrWhiteSpace(request.Zona))
+            {
+                zonaLimpia = MesaValidationHelper.LimpiarEspacios(request.Zona);
+                if (zonaLimpia.Length > 40 || !Regex.IsMatch(zonaLimpia, @"^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s\-.]+$"))
+                {
+                    return Result<MesaDto>.Fallido("La zona de la mesa debe tener como máximo 40 caracteres válidos.");
+                }
+            }
+
             var nombreAnterior = mesa.Mes_Nombre;
             mesa.ActualizarNombre(nombreLimpio);
+            mesa.ActualizarCapacidadYZona(request.Capacidad, zonaLimpia);
             await _mesaRepository.ActualizarAsync(mesa, cancellationToken);
 
             // RN-47: Auditoría atómica
@@ -222,7 +265,13 @@ public class MesaService : IMesaService
             await _auditoriaMesaRepository.RegistrarAsync(auditoria, cancellationToken);
             await _mesaRepository.GuardarCambiosAsync(cancellationToken);
 
-            var dto = new MesaDto(mesa.Id_Mesa, mesa.Mes_Nombre, mesa.Mes_Ocupacion.ToString(), mesa.Mes_Activa);
+            var dto = new MesaDto(
+                mesa.Id_Mesa,
+                mesa.Mes_Nombre,
+                mesa.Mes_Ocupacion.ToString(),
+                mesa.Mes_Activa,
+                Capacidad: mesa.Mes_Capacidad,
+                Zona: mesa.Mes_Zona);
             return Result<MesaDto>.Exitoso(dto, MensajesCatalogo.MSG_85);
         }
         catch (Exception ex)

@@ -13,6 +13,9 @@ interface MesaFilterBarProps {
   soloMisMesas?: boolean;
   onSoloMisMesasChange?: (soloMias: boolean) => void;
   cantidadMisMesas?: number;
+  zonasDisponibles?: string[];
+  filtroZona?: string;
+  onFiltroZonaChange?: (zona: string) => void;
   esAdmin: boolean;
   mostrarInactivas: boolean;
   onMostrarInactivasChange: (mostrar: boolean) => void;
@@ -29,6 +32,9 @@ export const MesaFilterBar: React.FC<MesaFilterBarProps> = ({
   soloMisMesas = false,
   onSoloMisMesasChange,
   cantidadMisMesas = 0,
+  zonasDisponibles = [],
+  filtroZona = 'todas',
+  onFiltroZonaChange,
   esAdmin,
   mostrarInactivas,
   onMostrarInactivasChange
@@ -128,6 +134,28 @@ export const MesaFilterBar: React.FC<MesaFilterBarProps> = ({
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             )}
+          </div>
+        )}
+
+        {/* P32: Filtro por zona (solo visible cuando existen mesas con zona definida) */}
+        {zonasDisponibles.length > 0 && onFiltroZonaChange && (
+          <div className="flex items-center gap-1.5">
+            <label htmlFor="filtro-zona-mesas" className="text-xs font-semibold text-ink-muted">
+              Zona:
+            </label>
+            <select
+              id="filtro-zona-mesas"
+              value={filtroZona}
+              onChange={(e) => onFiltroZonaChange(e.target.value)}
+              className="px-2.5 py-1.5 min-h-[38px] rounded-xl border border-neutral-200 bg-canvas text-xs text-ink font-medium focus:outline-hidden focus:border-accent focus:ring-2 focus:ring-accent/20 cursor-pointer"
+            >
+              <option value="todas">Todas las zonas</option>
+              {zonasDisponibles.map((z) => (
+                <option key={z} value={z}>
+                  {z}
+                </option>
+              ))}
+            </select>
           </div>
         )}
 

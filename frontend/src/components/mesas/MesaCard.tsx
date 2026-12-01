@@ -6,7 +6,8 @@ import {
   PowerOff,
   Edit2,
   PlusCircle,
-  ShoppingBag
+  ShoppingBag,
+  Users
 } from 'lucide-react';
 import { SolesIcon } from '../ui/SolesIcon';
 import type { MesaItem } from '../../types/mesa';
@@ -118,12 +119,22 @@ export const MesaCard: React.FC<MesaCardProps> = ({
           >
             {mesa.nombre}
           </h3>
-          <span
-            className={`px-2 py-0.5 text-xs font-semibold rounded-full border shadow-2xs inline-flex items-center gap-1 w-fit ${badgeColor}`}
-          >
-            <IconoEstado className="w-3 h-3 shrink-0" />
-            <span>{esInactiva ? 'Inactiva' : mesa.ocupacion}</span>
-          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span
+              className={`px-2 py-0.5 text-xs font-semibold rounded-full border shadow-2xs inline-flex items-center gap-1 w-fit ${badgeColor}`}
+            >
+              <IconoEstado className="w-3 h-3 shrink-0" />
+              <span>{esInactiva ? 'Inactiva' : mesa.ocupacion}</span>
+            </span>
+            {mesa.capacidad !== null && mesa.capacidad !== undefined && mesa.capacidad > 0 && (
+              <span className="text-xs text-ink-muted font-medium inline-flex items-center gap-1 tabular-nums">
+                <Users className="w-3 h-3 shrink-0" aria-hidden="true" />
+                <span>
+                  {mesa.capacidad} {mesa.capacidad === 1 ? 'persona' : 'personas'}
+                </span>
+              </span>
+            )}
+          </div>
         </div>
 
         {/* Acciones Administrativas en la cabecera (Editar y Desactivar/Activar) */}

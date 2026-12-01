@@ -49,6 +49,9 @@ export const MesasPage: React.FC<MesasPageProps> = ({
     hayDatosMozo,
     cantidadMisMesas,
     esMesaDelMozoActual,
+    zonasDisponibles,
+    filtroZona,
+    setFiltroZona,
     limpiarFiltros,
     mostrarInactivas,
     setMostrarInactivas,
@@ -214,6 +217,9 @@ export const MesasPage: React.FC<MesasPageProps> = ({
           soloMisMesas={soloMisMesas}
           onSoloMisMesasChange={setSoloMisMesas}
           cantidadMisMesas={cantidadMisMesas}
+          zonasDisponibles={zonasDisponibles}
+          filtroZona={filtroZona}
+          onFiltroZonaChange={setFiltroZona}
           esAdmin={esAdmin}
           mostrarInactivas={mostrarInactivas}
           onMostrarInactivasChange={setMostrarInactivas}

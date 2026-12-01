@@ -301,4 +301,34 @@ public class MesaServiceUnitTests
         Assert.Equal(65.00m, payload[1].TotalConsumo);
         Assert.Equal("Mario Mozo", payload[1].MozoNombre);
     }
+
+    [Fact]
+    public async Task RegistrarMesaAsync_ConCapacidadYZonaOpcionales_GuardaYValidaCorrectamente_P32()
+    {
+        // ARRANGE
+        var request = new CrearMesaRequest
+        {
+            Nombre = "Terraza 1",
+            Capacidad = 4,
+            Zona = "  Terraza  "
+        };
+
+        _mesaRepoMock.Setup(r => r.ExisteNombreNormalizadoAsync("TERRAZA 1", null, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(false);
+
+        // ACT
+        var resultado = await _service.RegistrarMesaAsync(request, "admin", "127.0.0.1");
+
+        // ASSERT
+        Assert.True(resultado.IsSuccess);
+        Assert.NotNull(resultado.Data);
+        Assert.Equal(4, resultado.Data!.Capacidad);
+        Assert.Equal("Terraza", resultado.Data.Zona);
+
+        // Validar rechazo de capacidad fuera de rango
+        var reqInvalido = new CrearMesaRequest { Nombre = "Mesa 9", Capacidad = 0 };
+        var errores = reqInvalido.Validate(new System.ComponentModel.DataAnnotations.ValidationContext(reqInvalido)).ToList();
+        Assert.Single(errores);
+        Assert.Contains("capacidad", errores[0].ErrorMessage!, StringComparison.OrdinalIgnoreCase);
+    }
 }
