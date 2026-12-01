@@ -171,7 +171,7 @@ export const PedidoLlevarPage: React.FC<PedidoLlevarPageProps> = ({
                   type="button"
                   variant="secondary"
                   onClick={onVolver}
-                  className="w-auto shrink-0 whitespace-nowrap text-xs font-semibold px-3.5 py-2 min-h-[40px] h-10 inline-flex items-center justify-center"
+                  className="w-auto shrink-0 whitespace-nowrap text-xs font-semibold px-3.5 py-2 min-h-[44px] h-11 inline-flex items-center justify-center"
                 >
                   <ArrowLeft className="w-3.5 h-3.5 mr-1.5 shrink-0" />
                   Volver a mesas

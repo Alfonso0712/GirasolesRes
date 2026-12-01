@@ -63,76 +63,65 @@ exports[`ResumenPedidoPanel - Pruebas de Caracterización y Cálculos de Carrito
       </div>
     </div>
     <div
-      class="flex-1 overflow-y-auto p-4 min-h-0 space-y-3 scroll-thin bg-surface"
+      class="flex-1 overflow-y-auto px-4 py-2 min-h-0 scroll-thin bg-surface"
     >
       <div
-        class="p-3 rounded-xl border transition-all bg-canvas dark:bg-surface-raised border-neutral-200 dark:border-neutral-200/80 hover:border-neutral-300 dark:hover:border-neutral-300/60 shadow-2xs"
+        class="divide-y divide-neutral-200/80"
       >
         <div
-          class="flex items-start justify-between gap-2"
+          class="py-3 transition-colors "
         >
           <div
-            class="flex-1 min-w-0"
+            class="flex items-start justify-between gap-3"
           >
-            <span
-              class="font-bold text-xs sm:text-sm text-ink block truncate"
-              title="Menú Completo Criollo"
+            <div
+              class="flex-1 min-w-0"
             >
-              Menú Completo Criollo
-            </span>
+              <span
+                class="font-semibold text-sm text-ink block leading-snug"
+                title="Menú Completo Criollo"
+              >
+                <span
+                  class="font-bold text-accent tabular-nums"
+                >
+                  1
+                   ×
+                </span>
+                 
+                <span>
+                  Menú Completo Criollo
+                </span>
+              </span>
+              <span
+                class="text-xs text-ink-muted italic block mt-0.5 font-sans line-clamp-2"
+              >
+                Papa a la Huancaína + Seco de Pollo con Frejoles
+                 (incluye Refresco del día)
+              </span>
+              <span
+                class="text-xs text-ink-muted tabular-nums whitespace-nowrap block mt-0.5"
+              >
+                S/ 
+                18.00
+                 c/u
+              </span>
+            </div>
             <span
-              class="text-xs text-ink-muted italic block mt-0.5 font-sans line-clamp-2"
+              class="font-semibold text-sm text-ink tabular-nums whitespace-nowrap shrink-0"
             >
-              Papa a la Huancaína + Seco de Pollo con Frejoles
-               (incluye Refresco del día)
-            </span>
-            <span
-              class="text-xs text-ink-muted tabular-nums whitespace-nowrap"
-            >
-              1
-               × S/ 
+              S/ 
               18.00
             </span>
           </div>
-          <span
-            class="font-bold text-sm text-ink tabular-nums whitespace-nowrap"
-          >
-            S/ 
-            18.00
-          </span>
-        </div>
-        <div
-          class="mt-2 text-xs text-amber-950 bg-amber-50/90 px-2.5 py-1 rounded-lg border border-amber-200/80 flex items-center justify-between gap-2"
-        >
-          <span
-            class="truncate italic font-medium"
-          >
-            Nota: "
-            Servir primero la entrada
-            "
-          </span>
-          <button
-            class="text-accent font-bold text-xs hover:underline shrink-0 cursor-pointer"
-            title="Editar nota del plato"
-            type="button"
-          >
-            Editar
-          </button>
-        </div>
-        <div
-          class="mt-2.5 pt-2 border-t border-neutral-200/60 flex items-center justify-between gap-2"
-        >
           <div
-            class="flex items-center gap-1.5"
+            class="mt-2 text-xs text-notice-text bg-notice-bg px-2.5 py-1.5 rounded-lg border border-notice-border flex items-center justify-between gap-2"
           >
-            <button
-              class=" px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border shadow-2xs bg-amber-100/80 border-amber-300 text-amber-900 hover:bg-amber-200"
-              title="Editar observación: "Servir primero la entrada""
-              type="button"
+            <div
+              class="flex items-start gap-1.5 min-w-0"
             >
               <svg
                 aria-hidden="true"
-                class="lucide lucide-message-square w-3.5 h-3.5"
+                class="lucide lucide-message-square w-3.5 h-3.5 shrink-0 mt-0.5 text-notice-text"
                 fill="none"
                 height="24"
                 stroke="currentColor"
@@ -147,60 +136,36 @@ exports[`ResumenPedidoPanel - Pruebas de Caracterización y Cálculos de Carrito
                   d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"
                 />
               </svg>
-              <span>
-                Editar Nota
+              <span
+                class="font-medium break-words min-w-0"
+              >
+                Nota: "
+                Servir primero la entrada
+                "
               </span>
-            </button>
+            </div>
             <button
-              class=" px-2 py-1 rounded-lg text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-accent border border-amber-200 flex items-center gap-1 transition-colors cursor-pointer shadow-2xs font-sans disabled:opacity-40"
-              title="Repetir esta misma combinación de menú completo"
+              class="text-accent font-bold text-xs hover:underline shrink-0 cursor-pointer min-h-[44px] px-2 -my-1.5 inline-flex items-center"
+              title="Editar nota del plato"
               type="button"
             >
-              <svg
-                aria-hidden="true"
-                class="lucide lucide-copy w-3 h-3"
-                fill="none"
-                height="24"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                viewBox="0 0 24 24"
-                width="24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <rect
-                  height="14"
-                  rx="2"
-                  ry="2"
-                  width="14"
-                  x="8"
-                  y="8"
-                />
-                <path
-                  d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
-                />
-              </svg>
-              <span>
-                Repetir
-              </span>
+              Editar
             </button>
           </div>
           <div
-            class="flex items-center gap-2"
+            class="mt-2.5 flex flex-wrap items-center justify-between gap-2"
           >
             <div
-              class="flex items-center bg-surface border border-neutral-200 rounded-lg shadow-2xs"
+              class="flex items-center gap-1.5"
             >
               <button
-                aria-label="Restar una unidad"
-                class="w-7 h-7 rounded-l-lg flex items-center justify-center text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-colors cursor-pointer active:scale-95"
-                title="Restar una unidad"
+                class="min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border shadow-2xs bg-notice-bg border-notice-border text-notice-text hover:bg-amber-100"
+                title="Editar observación: "Servir primero la entrada""
                 type="button"
               >
                 <svg
                   aria-hidden="true"
-                  class="lucide lucide-minus w-3.5 h-3.5 stroke-[2.5]"
+                  class="lucide lucide-message-square w-3.5 h-3.5 shrink-0"
                   fill="none"
                   height="24"
                   stroke="currentColor"
@@ -212,24 +177,120 @@ exports[`ResumenPedidoPanel - Pruebas de Caracterización y Cálculos de Carrito
                   xmlns="http://www.w3.org/2000/svg"
                 >
                   <path
-                    d="M5 12h14"
+                    d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"
                   />
                 </svg>
+                <span>
+                  Editar Nota
+                </span>
               </button>
-              <span
-                class="w-7 text-center text-xs font-bold text-ink tabular-nums select-none"
-              >
-                1
-              </span>
               <button
-                aria-label="Sumar una unidad"
-                class="w-7 h-7 rounded-r-lg flex items-center justify-center text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 disabled:opacity-30 transition-colors cursor-pointer active:scale-95"
-                title="Sumar una unidad"
+                class="min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-accent border border-amber-200 flex items-center gap-1 transition-colors cursor-pointer shadow-2xs font-sans disabled:opacity-40"
+                title="Repetir esta misma combinación de menú completo"
                 type="button"
               >
                 <svg
                   aria-hidden="true"
-                  class="lucide lucide-plus w-3.5 h-3.5 stroke-[2.5]"
+                  class="lucide lucide-copy w-3.5 h-3.5 shrink-0"
+                  fill="none"
+                  height="24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
+                    height="14"
+                    rx="2"
+                    ry="2"
+                    width="14"
+                    x="8"
+                    y="8"
+                  />
+                  <path
+                    d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                  />
+                </svg>
+                <span>
+                  Repetir
+                </span>
+              </button>
+            </div>
+            <div
+              class="flex items-center gap-1.5"
+            >
+              <div
+                class="flex items-center bg-surface border border-neutral-200 rounded-xl shadow-2xs overflow-hidden"
+              >
+                <button
+                  aria-label="Restar una unidad"
+                  class="min-h-[44px] min-w-[44px] w-11 h-11 flex items-center justify-center text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-colors cursor-pointer active:scale-95 motion-reduce:active:scale-100"
+                  title="Restar una unidad"
+                  type="button"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-minus w-4 h-4 stroke-[2.5]"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M5 12h14"
+                    />
+                  </svg>
+                </button>
+                <span
+                  class="min-w-7 px-1 text-center text-xs font-bold text-ink tabular-nums select-none"
+                >
+                  1
+                </span>
+                <button
+                  aria-label="Sumar una unidad"
+                  class="min-h-[44px] min-w-[44px] w-11 h-11 flex items-center justify-center text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 disabled:opacity-30 transition-colors cursor-pointer active:scale-95 motion-reduce:active:scale-100"
+                  title="Sumar una unidad"
+                  type="button"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-plus w-4 h-4 stroke-[2.5]"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M5 12h14"
+                    />
+                    <path
+                      d="M12 5v14"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <button
+                aria-label="Quitar línea"
+                class="min-h-[44px] min-w-[44px] w-11 h-11 rounded-xl border border-neutral-200 bg-surface text-neutral-500 hover:text-danger hover:bg-rose-50 hover:border-rose-200 flex items-center justify-center transition-colors cursor-pointer shadow-2xs"
+                title="Quitar línea del pedido"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-trash lucide-trash-2 w-4 h-4"
                   fill="none"
                   height="24"
                   stroke="currentColor"
@@ -241,115 +302,73 @@ exports[`ResumenPedidoPanel - Pruebas de Caracterización y Cálculos de Carrito
                   xmlns="http://www.w3.org/2000/svg"
                 >
                   <path
-                    d="M5 12h14"
+                    d="M10 11v6"
                   />
                   <path
-                    d="M12 5v14"
+                    d="M14 11v6"
+                  />
+                  <path
+                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"
+                  />
+                  <path
+                    d="M3 6h18"
+                  />
+                  <path
+                    d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
                   />
                 </svg>
               </button>
             </div>
-            <button
-              aria-label="Quitar línea"
-              class="w-7 h-7 rounded-lg border border-neutral-200 bg-surface text-neutral-500 hover:text-danger hover:bg-rose-50 hover:border-rose-200 flex items-center justify-center transition-colors cursor-pointer shadow-2xs"
-              title="Quitar línea del pedido"
-              type="button"
+          </div>
+        </div>
+        <div
+          class="py-3 transition-colors "
+        >
+          <div
+            class="flex items-start justify-between gap-3"
+          >
+            <div
+              class="flex-1 min-w-0"
             >
-              <svg
-                aria-hidden="true"
-                class="lucide lucide-trash lucide-trash-2 w-3.5 h-3.5"
-                fill="none"
-                height="24"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                viewBox="0 0 24 24"
-                width="24"
-                xmlns="http://www.w3.org/2000/svg"
+              <span
+                class="font-semibold text-sm text-ink block leading-snug"
+                title="Ceviche Mixto Especial Criollo"
               >
-                <path
-                  d="M10 11v6"
-                />
-                <path
-                  d="M14 11v6"
-                />
-                <path
-                  d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"
-                />
-                <path
-                  d="M3 6h18"
-                />
-                <path
-                  d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
-                />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-      <div
-        class="p-3 rounded-xl border transition-all bg-canvas dark:bg-surface-raised border-neutral-200 dark:border-neutral-200/80 hover:border-neutral-300 dark:hover:border-neutral-300/60 shadow-2xs"
-      >
-        <div
-          class="flex items-start justify-between gap-2"
-        >
-          <div
-            class="flex-1 min-w-0"
-          >
+                <span
+                  class="font-bold text-accent tabular-nums"
+                >
+                  2
+                   ×
+                </span>
+                 
+                <span>
+                  Ceviche Mixto Especial Criollo
+                </span>
+              </span>
+              <span
+                class="text-xs text-ink-muted tabular-nums whitespace-nowrap block mt-0.5"
+              >
+                S/ 
+                30.00
+                 c/u
+              </span>
+            </div>
             <span
-              class="font-bold text-xs sm:text-sm text-ink block truncate"
-              title="Ceviche Mixto Especial Criollo"
+              class="font-semibold text-sm text-ink tabular-nums whitespace-nowrap shrink-0"
             >
-              Ceviche Mixto Especial Criollo
-            </span>
-            <span
-              class="text-xs text-ink-muted tabular-nums whitespace-nowrap"
-            >
-              2
-               × S/ 
-              30.00
+              S/ 
+              60.00
             </span>
           </div>
-          <span
-            class="font-bold text-sm text-ink tabular-nums whitespace-nowrap"
-          >
-            S/ 
-            60.00
-          </span>
-        </div>
-        <div
-          class="mt-2 text-xs text-amber-950 bg-amber-50/90 px-2.5 py-1 rounded-lg border border-amber-200/80 flex items-center justify-between gap-2"
-        >
-          <span
-            class="truncate italic font-medium"
-          >
-            Nota: "
-            Sin picante
-            "
-          </span>
-          <button
-            class="text-accent font-bold text-xs hover:underline shrink-0 cursor-pointer"
-            title="Editar nota del plato"
-            type="button"
-          >
-            Editar
-          </button>
-        </div>
-        <div
-          class="mt-2.5 pt-2 border-t border-neutral-200/60 flex items-center justify-between gap-2"
-        >
           <div
-            class="flex items-center gap-1.5"
+            class="mt-2 text-xs text-notice-text bg-notice-bg px-2.5 py-1.5 rounded-lg border border-notice-border flex items-center justify-between gap-2"
           >
-            <button
-              class=" px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border shadow-2xs bg-amber-100/80 border-amber-300 text-amber-900 hover:bg-amber-200"
-              title="Editar observación: "Sin picante""
-              type="button"
+            <div
+              class="flex items-start gap-1.5 min-w-0"
             >
               <svg
                 aria-hidden="true"
-                class="lucide lucide-message-square w-3.5 h-3.5"
+                class="lucide lucide-message-square w-3.5 h-3.5 shrink-0 mt-0.5 text-notice-text"
                 fill="none"
                 height="24"
                 stroke="currentColor"
@@ -364,26 +383,36 @@ exports[`ResumenPedidoPanel - Pruebas de Caracterización y Cálculos de Carrito
                   d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"
                 />
               </svg>
-              <span>
-                Editar Nota
+              <span
+                class="font-medium break-words min-w-0"
+              >
+                Nota: "
+                Sin picante
+                "
               </span>
+            </div>
+            <button
+              class="text-accent font-bold text-xs hover:underline shrink-0 cursor-pointer min-h-[44px] px-2 -my-1.5 inline-flex items-center"
+              title="Editar nota del plato"
+              type="button"
+            >
+              Editar
             </button>
           </div>
           <div
-            class="flex items-center gap-2"
+            class="mt-2.5 flex flex-wrap items-center justify-between gap-2"
           >
             <div
-              class="flex items-center bg-surface border border-neutral-200 rounded-lg shadow-2xs"
+              class="flex items-center gap-1.5"
             >
               <button
-                aria-label="Restar una unidad"
-                class="w-7 h-7 rounded-l-lg flex items-center justify-center text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-colors cursor-pointer active:scale-95"
-                title="Restar una unidad"
+                class="min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border shadow-2xs bg-notice-bg border-notice-border text-notice-text hover:bg-amber-100"
+                title="Editar observación: "Sin picante""
                 type="button"
               >
                 <svg
                   aria-hidden="true"
-                  class="lucide lucide-minus w-3.5 h-3.5 stroke-[2.5]"
+                  class="lucide lucide-message-square w-3.5 h-3.5 shrink-0"
                   fill="none"
                   height="24"
                   stroke="currentColor"
@@ -395,24 +424,86 @@ exports[`ResumenPedidoPanel - Pruebas de Caracterización y Cálculos de Carrito
                   xmlns="http://www.w3.org/2000/svg"
                 >
                   <path
-                    d="M5 12h14"
+                    d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"
                   />
                 </svg>
+                <span>
+                  Editar Nota
+                </span>
               </button>
-              <span
-                class="w-7 text-center text-xs font-bold text-ink tabular-nums select-none"
+            </div>
+            <div
+              class="flex items-center gap-1.5"
+            >
+              <div
+                class="flex items-center bg-surface border border-neutral-200 rounded-xl shadow-2xs overflow-hidden"
               >
-                2
-              </span>
+                <button
+                  aria-label="Restar una unidad"
+                  class="min-h-[44px] min-w-[44px] w-11 h-11 flex items-center justify-center text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-colors cursor-pointer active:scale-95 motion-reduce:active:scale-100"
+                  title="Restar una unidad"
+                  type="button"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-minus w-4 h-4 stroke-[2.5]"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M5 12h14"
+                    />
+                  </svg>
+                </button>
+                <span
+                  class="min-w-7 px-1 text-center text-xs font-bold text-ink tabular-nums select-none"
+                >
+                  2
+                </span>
+                <button
+                  aria-label="Sumar una unidad"
+                  class="min-h-[44px] min-w-[44px] w-11 h-11 flex items-center justify-center text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 disabled:opacity-30 transition-colors cursor-pointer active:scale-95 motion-reduce:active:scale-100"
+                  title="Sumar una unidad"
+                  type="button"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-plus w-4 h-4 stroke-[2.5]"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M5 12h14"
+                    />
+                    <path
+                      d="M12 5v14"
+                    />
+                  </svg>
+                </button>
+              </div>
               <button
-                aria-label="Sumar una unidad"
-                class="w-7 h-7 rounded-r-lg flex items-center justify-center text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 disabled:opacity-30 transition-colors cursor-pointer active:scale-95"
-                title="Sumar una unidad"
+                aria-label="Quitar línea"
+                class="min-h-[44px] min-w-[44px] w-11 h-11 rounded-xl border border-neutral-200 bg-surface text-neutral-500 hover:text-danger hover:bg-rose-50 hover:border-rose-200 flex items-center justify-center transition-colors cursor-pointer shadow-2xs"
+                title="Quitar línea del pedido"
                 type="button"
               >
                 <svg
                   aria-hidden="true"
-                  class="lucide lucide-plus w-3.5 h-3.5 stroke-[2.5]"
+                  class="lucide lucide-trash lucide-trash-2 w-4 h-4"
                   fill="none"
                   height="24"
                   stroke="currentColor"
@@ -424,50 +515,23 @@ exports[`ResumenPedidoPanel - Pruebas de Caracterización y Cálculos de Carrito
                   xmlns="http://www.w3.org/2000/svg"
                 >
                   <path
-                    d="M5 12h14"
+                    d="M10 11v6"
                   />
                   <path
-                    d="M12 5v14"
+                    d="M14 11v6"
+                  />
+                  <path
+                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"
+                  />
+                  <path
+                    d="M3 6h18"
+                  />
+                  <path
+                    d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
                   />
                 </svg>
               </button>
             </div>
-            <button
-              aria-label="Quitar línea"
-              class="w-7 h-7 rounded-lg border border-neutral-200 bg-surface text-neutral-500 hover:text-danger hover:bg-rose-50 hover:border-rose-200 flex items-center justify-center transition-colors cursor-pointer shadow-2xs"
-              title="Quitar línea del pedido"
-              type="button"
-            >
-              <svg
-                aria-hidden="true"
-                class="lucide lucide-trash lucide-trash-2 w-3.5 h-3.5"
-                fill="none"
-                height="24"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                viewBox="0 0 24 24"
-                width="24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M10 11v6"
-                />
-                <path
-                  d="M14 11v6"
-                />
-                <path
-                  d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"
-                />
-                <path
-                  d="M3 6h18"
-                />
-                <path
-                  d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
-                />
-              </svg>
-            </button>
           </div>
         </div>
       </div>
@@ -494,15 +558,15 @@ exports[`ResumenPedidoPanel - Pruebas de Caracterización y Cálculos de Carrito
           </span>
         </div>
         <div
-          class="flex justify-between items-baseline pt-2 mt-1 border-t border-neutral-200 dark:border-neutral-200/80"
+          class="flex justify-between items-baseline pt-3 mt-1.5 border-t border-neutral-200 dark:border-neutral-200/80"
         >
           <span
-            class="text-sm font-bold text-ink uppercase tracking-wide"
+            class="text-sm font-semibold text-ink uppercase tracking-wide"
           >
             Total a Cobrar
           </span>
           <span
-            class="text-lg sm:text-xl font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums"
+            class="text-2xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums"
           >
             S/ 
             78.00
@@ -510,7 +574,7 @@ exports[`ResumenPedidoPanel - Pruebas de Caracterización y Cálculos de Carrito
         </div>
       </div>
       <button
-        class="font-semibold transition-all duration-200 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer  min-h-[44px] py-2.5 px-4 text-sm rounded-xl bg-primary hover:bg-primary-hover active:bg-[#9E3B00] text-white focus:ring-accent shadow-md shadow-orange-900/15 w-full min-h-[44px] py-3 text-sm font-bold bg-primary hover:bg-primary-hover text-white shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+        class="font-semibold transition-all duration-200 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer  min-h-[44px] py-2.5 px-4 text-sm rounded-xl bg-primary hover:bg-primary-hover active:bg-[#9E3B00] text-white focus:ring-accent shadow-md shadow-orange-900/15 w-full min-h-[48px] py-3 text-sm font-bold bg-primary hover:bg-primary-hover text-white shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
         type="button"
       >
         <svg
@@ -542,7 +606,7 @@ exports[`ResumenPedidoPanel - Pruebas de Caracterización y Cálculos de Carrito
     </div>
   </div>
   <div
-    class="lg:hidden shrink-0 bg-surface border-t border-neutral-200/80 p-3 shadow-lg flex items-center justify-between gap-3"
+    class="lg:hidden sticky bottom-0 z-30 shrink-0 bg-surface border-t border-neutral-200/80 p-3 shadow-lg flex items-center justify-between gap-3"
   >
     <div
       class="flex-1 min-w-0 cursor-pointer"
@@ -568,7 +632,7 @@ exports[`ResumenPedidoPanel - Pruebas de Caracterización y Cálculos de Carrito
         </span>
       </div>
       <div
-        class="text-base font-bold text-ink tabular-nums"
+        class="text-lg font-semibold text-ink tabular-nums"
       >
         Total S/ 
         78.00
@@ -671,13 +735,13 @@ exports[`ResumenPedidoPanel - Pruebas de Caracterización y Cálculos de Carrito
       </div>
     </div>
     <div
-      class="flex-1 overflow-y-auto p-4 min-h-0 space-y-3 scroll-thin bg-surface"
+      class="flex-1 overflow-y-auto px-4 py-2 min-h-0 scroll-thin bg-surface"
     >
       <div
-        class="h-full min-h-[220px] flex flex-col items-center justify-center text-center p-6 text-neutral-500"
+        class="h-full min-h-[240px] flex flex-col items-center justify-center text-center py-10 px-6 text-neutral-500"
       >
         <div
-          class="w-12 h-12 rounded-2xl bg-canvas dark:bg-surface-raised border border-neutral-200 dark:border-neutral-200/80 flex items-center justify-center text-neutral-400 dark:text-neutral-500 mb-3 shadow-2xs"
+          class="w-14 h-14 rounded-2xl bg-canvas dark:bg-surface-raised border border-neutral-200 dark:border-neutral-200/80 flex items-center justify-center text-neutral-400 dark:text-neutral-500 mb-4 shadow-2xs"
         >
           <svg
             aria-hidden="true"
@@ -704,12 +768,12 @@ exports[`ResumenPedidoPanel - Pruebas de Caracterización y Cálculos de Carrito
           </svg>
         </div>
         <p
-          class="text-xs font-semibold text-neutral-600 dark:text-neutral-300"
+          class="text-sm font-semibold text-neutral-600 dark:text-neutral-300"
         >
           Aún no hay productos en el pedido
         </p>
         <p
-          class="text-xs text-neutral-500 dark:text-neutral-400 mt-1 max-w-[220px]"
+          class="text-xs text-neutral-500 dark:text-neutral-400 mt-1.5 max-w-[230px] leading-relaxed"
         >
           Toque + en cualquier producto para agregarlo
         </p>
@@ -737,15 +801,15 @@ exports[`ResumenPedidoPanel - Pruebas de Caracterización y Cálculos de Carrito
           </span>
         </div>
         <div
-          class="flex justify-between items-baseline pt-2 mt-1 border-t border-neutral-200 dark:border-neutral-200/80"
+          class="flex justify-between items-baseline pt-3 mt-1.5 border-t border-neutral-200 dark:border-neutral-200/80"
         >
           <span
-            class="text-sm font-bold text-ink uppercase tracking-wide"
+            class="text-sm font-semibold text-ink uppercase tracking-wide"
           >
             Total a Cobrar
           </span>
           <span
-            class="text-lg sm:text-xl font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums"
+            class="text-2xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums"
           >
             S/ 
             0.00
@@ -753,7 +817,7 @@ exports[`ResumenPedidoPanel - Pruebas de Caracterización y Cálculos de Carrito
         </div>
       </div>
       <button
-        class="font-semibold transition-all duration-200 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer  min-h-[44px] py-2.5 px-4 text-sm rounded-xl bg-primary hover:bg-primary-hover active:bg-[#9E3B00] text-white focus:ring-accent shadow-md shadow-orange-900/15 w-full min-h-[44px] py-3 text-sm font-bold bg-primary hover:bg-primary-hover text-white shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+        class="font-semibold transition-all duration-200 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer  min-h-[44px] py-2.5 px-4 text-sm rounded-xl bg-primary hover:bg-primary-hover active:bg-[#9E3B00] text-white focus:ring-accent shadow-md shadow-orange-900/15 w-full min-h-[48px] py-3 text-sm font-bold bg-primary hover:bg-primary-hover text-white shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
         disabled=""
         type="button"
       >
@@ -786,7 +850,7 @@ exports[`ResumenPedidoPanel - Pruebas de Caracterización y Cálculos de Carrito
     </div>
   </div>
   <div
-    class="lg:hidden shrink-0 bg-surface border-t border-neutral-200/80 p-3 shadow-lg flex items-center justify-between gap-3"
+    class="lg:hidden sticky bottom-0 z-30 shrink-0 bg-surface border-t border-neutral-200/80 p-3 shadow-lg flex items-center justify-between gap-3"
   >
     <div
       class="flex-1 min-w-0 cursor-pointer"
@@ -812,7 +876,7 @@ exports[`ResumenPedidoPanel - Pruebas de Caracterización y Cálculos de Carrito
         </span>
       </div>
       <div
-        class="text-base font-bold text-ink tabular-nums"
+        class="text-lg font-semibold text-ink tabular-nums"
       >
         Total S/ 
         0.00

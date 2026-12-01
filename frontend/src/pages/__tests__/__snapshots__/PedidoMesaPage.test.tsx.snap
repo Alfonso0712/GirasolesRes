@@ -75,7 +75,7 @@ exports[`PedidoMesaPage - Pruebas de Caracterización y Toma de Pedidos > debe r
               Limpiar borrador
             </button>
             <button
-              class="font-semibold transition-all duration-200 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer  min-h-[44px] py-2.5 px-4 text-sm rounded-xl bg-surface hover:bg-neutral-50 text-ink border border-line-strong focus:ring-neutral-400 shadow-2xs w-auto shrink-0 whitespace-nowrap text-xs font-semibold px-3.5 py-2 min-h-[40px] h-10 inline-flex items-center justify-center"
+              class="font-semibold transition-all duration-200 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer  min-h-[44px] py-2.5 px-4 text-sm rounded-xl bg-surface hover:bg-neutral-50 text-ink border border-line-strong focus:ring-neutral-400 shadow-2xs w-auto shrink-0 whitespace-nowrap text-xs font-semibold px-3.5 py-2 min-h-[44px] h-11 inline-flex items-center justify-center"
               type="button"
             >
               <svg
@@ -485,13 +485,13 @@ exports[`PedidoMesaPage - Pruebas de Caracterización y Toma de Pedidos > debe r
             </div>
           </div>
           <div
-            class="flex-1 overflow-y-auto p-4 min-h-0 space-y-3 scroll-thin bg-surface"
+            class="flex-1 overflow-y-auto px-4 py-2 min-h-0 scroll-thin bg-surface"
           >
             <div
-              class="h-full min-h-[220px] flex flex-col items-center justify-center text-center p-6 text-neutral-500"
+              class="h-full min-h-[240px] flex flex-col items-center justify-center text-center py-10 px-6 text-neutral-500"
             >
               <div
-                class="w-12 h-12 rounded-2xl bg-canvas dark:bg-surface-raised border border-neutral-200 dark:border-neutral-200/80 flex items-center justify-center text-neutral-400 dark:text-neutral-500 mb-3 shadow-2xs"
+                class="w-14 h-14 rounded-2xl bg-canvas dark:bg-surface-raised border border-neutral-200 dark:border-neutral-200/80 flex items-center justify-center text-neutral-400 dark:text-neutral-500 mb-4 shadow-2xs"
               >
                 <svg
                   aria-hidden="true"
@@ -518,12 +518,12 @@ exports[`PedidoMesaPage - Pruebas de Caracterización y Toma de Pedidos > debe r
                 </svg>
               </div>
               <p
-                class="text-xs font-semibold text-neutral-600 dark:text-neutral-300"
+                class="text-sm font-semibold text-neutral-600 dark:text-neutral-300"
               >
                 Aún no hay productos en el pedido
               </p>
               <p
-                class="text-xs text-neutral-500 dark:text-neutral-400 mt-1 max-w-[220px]"
+                class="text-xs text-neutral-500 dark:text-neutral-400 mt-1.5 max-w-[230px] leading-relaxed"
               >
                 Toque + en cualquier producto para agregarlo
               </p>
@@ -567,15 +567,15 @@ exports[`PedidoMesaPage - Pruebas de Caracterización y Toma de Pedidos > debe r
                 </span>
               </div>
               <div
-                class="flex justify-between items-baseline pt-2 mt-1 border-t border-neutral-200 dark:border-neutral-200/80"
+                class="flex justify-between items-baseline pt-3 mt-1.5 border-t border-neutral-200 dark:border-neutral-200/80"
               >
                 <span
-                  class="text-sm font-bold text-ink uppercase tracking-wide"
+                  class="text-sm font-semibold text-ink uppercase tracking-wide"
                 >
                   Total a Cobrar
                 </span>
                 <span
-                  class="text-lg sm:text-xl font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums"
+                  class="text-2xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums"
                 >
                   S/ 
                   0.00
@@ -583,7 +583,7 @@ exports[`PedidoMesaPage - Pruebas de Caracterización y Toma de Pedidos > debe r
               </div>
             </div>
             <button
-              class="font-semibold transition-all duration-200 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer  min-h-[44px] py-2.5 px-4 text-sm rounded-xl bg-primary hover:bg-primary-hover active:bg-[#9E3B00] text-white focus:ring-accent shadow-md shadow-orange-900/15 w-full min-h-[44px] py-3 text-sm font-bold bg-primary hover:bg-primary-hover text-white shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              class="font-semibold transition-all duration-200 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer  min-h-[44px] py-2.5 px-4 text-sm rounded-xl bg-primary hover:bg-primary-hover active:bg-[#9E3B00] text-white focus:ring-accent shadow-md shadow-orange-900/15 w-full min-h-[48px] py-3 text-sm font-bold bg-primary hover:bg-primary-hover text-white shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               disabled=""
               type="button"
             >
@@ -616,7 +616,7 @@ exports[`PedidoMesaPage - Pruebas de Caracterización y Toma de Pedidos > debe r
           </div>
         </div>
         <div
-          class="lg:hidden shrink-0 bg-surface border-t border-neutral-200/80 p-3 shadow-lg flex items-center justify-between gap-3"
+          class="lg:hidden sticky bottom-0 z-30 shrink-0 bg-surface border-t border-neutral-200/80 p-3 shadow-lg flex items-center justify-between gap-3"
         >
           <div
             class="flex-1 min-w-0 cursor-pointer"
@@ -642,7 +642,7 @@ exports[`PedidoMesaPage - Pruebas de Caracterización y Toma de Pedidos > debe r
               </span>
             </div>
             <div
-              class="text-base font-bold text-ink tabular-nums"
+              class="text-lg font-semibold text-ink tabular-nums"
             >
               Total S/ 
               0.00

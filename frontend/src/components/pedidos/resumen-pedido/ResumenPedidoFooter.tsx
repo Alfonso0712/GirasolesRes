@@ -63,11 +63,11 @@ export const ResumenPedidoFooter: React.FC<ResumenPedidoFooterProps> = ({
             <span className="tabular-nums">S/ {pedidoExistente.total.toFixed(2)}</span>
           </div>
         )}
-        <div className="flex justify-between items-baseline pt-2 mt-1 border-t border-neutral-200 dark:border-neutral-200/80">
-          <span className="text-sm font-bold text-ink uppercase tracking-wide">
+        <div className="flex justify-between items-baseline pt-3 mt-1.5 border-t border-neutral-200 dark:border-neutral-200/80">
+          <span className="text-sm font-semibold text-ink uppercase tracking-wide">
             Total a Cobrar
           </span>
-          <span className="text-lg sm:text-xl font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums">
+          <span className="text-2xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
             S/ {totalFinal.toFixed(2)}
           </span>
         </div>
@@ -78,7 +78,7 @@ export const ResumenPedidoFooter: React.FC<ResumenPedidoFooterProps> = ({
         variant="primary"
         disabled={botonDeshabilitado}
         onClick={onRegistrarPedido}
-        className="w-full min-h-[44px] py-3 text-sm font-bold bg-primary hover:bg-primary-hover text-white shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+        className="w-full min-h-[48px] py-3 text-sm font-bold bg-primary hover:bg-primary-hover text-white shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
       >
         {registrando ? (
           <>

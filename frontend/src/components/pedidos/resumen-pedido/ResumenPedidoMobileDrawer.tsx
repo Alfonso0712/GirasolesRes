@@ -31,11 +31,11 @@ export const ResumenPedidoMobileDrawer: React.FC<ResumenPedidoMobileDrawerProps>
   if (!isOpen) return null;
 
   return (
-    <div className="lg:hidden fixed inset-0 z-50 bg-fill-strong/60 backdrop-blur-xs flex flex-col justify-end animate-in fade-in duration-200">
+    <div className="lg:hidden fixed inset-0 z-50 bg-fill-strong/60 backdrop-blur-xs flex flex-col justify-end animate-in fade-in duration-200 motion-reduce:animate-none">
       <div className="bg-surface rounded-t-2xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl border-t border-neutral-200 dark:border-neutral-200/80">
         <div className="p-4 border-b border-neutral-200 dark:border-neutral-200/80 flex justify-between items-center bg-brand-tint border-t-4 border-t-primary">
           <div className="flex items-center gap-2">
-            <ShoppingBag className="w-5 h-5 text-accent" />
+            <ShoppingBag className="w-5 h-5 text-accent" aria-hidden="true" />
             <div>
               <h3 className="font-sans font-bold text-base text-ink">{titulo}</h3>
               <p className="text-xs text-ink-muted tabular-nums">
@@ -48,13 +48,13 @@ export const ResumenPedidoMobileDrawer: React.FC<ResumenPedidoMobileDrawerProps>
             onClick={onClose}
             aria-label="Cerrar resumen"
             title="Cerrar resumen"
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-200 cursor-pointer"
+            className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-xl flex items-center justify-center text-neutral-500 hover:text-neutral-700 hover:bg-black/5 dark:text-neutral-400 dark:hover:text-neutral-200 text-lg cursor-pointer"
           >
             ×
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 space-y-3 min-h-0 scroll-thin bg-surface">
+        <div className="flex-1 overflow-y-auto px-4 py-2 min-h-0 scroll-thin bg-surface">
           {children}
         </div>
 
@@ -79,12 +79,12 @@ export const ResumenPedidoMobileDrawer: React.FC<ResumenPedidoMobileDrawerProps>
             </div>
           )}
 
-          <div className="flex justify-between items-center pt-2 border-t border-neutral-200 dark:border-neutral-200/80">
+          <div className="flex justify-between items-center pt-3 border-t border-neutral-200 dark:border-neutral-200/80">
             <div>
-              <span className="text-xs font-bold text-ink uppercase tracking-wide block">
+              <span className="text-xs font-semibold text-ink uppercase tracking-wide block">
                 Total a Cobrar:
               </span>
-              <span className="font-extrabold text-lg text-emerald-700 dark:text-emerald-400 tabular-nums">
+              <span className="font-semibold text-2xl text-emerald-700 dark:text-emerald-400 tabular-nums">
                 S/ {totalFinal.toFixed(2)}
               </span>
             </div>
