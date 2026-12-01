@@ -6,6 +6,7 @@ export interface InputFieldProps extends React.InputHTMLAttributes<HTMLInputElem
   value: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   error?: string | null;
+  helperText?: string;
   rightElement?: React.ReactNode;
   leftIcon?: React.ReactNode;
   isPassword?: boolean;
@@ -20,6 +21,7 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(({
   type = 'text',
   required = false,
   error = '',
+  helperText,
   rightElement,
   leftIcon,
   isPassword = false,
@@ -75,7 +77,7 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(({
               : 'border-line-strong bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20'
           }`}
           aria-invalid={!!error}
-          aria-describedby={error ? `${inputId}-error` : undefined}
+          aria-describedby={error ? `${inputId}-error` : helperText ? `${inputId}-helper` : undefined}
           {...props}
         />
 
@@ -86,13 +88,17 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(({
         )}
       </div>
 
-      {/* Slot de error de altura fija para prevenir saltos de layout en el formulario */}
+      {/* Slot de error / ayuda de altura fija para prevenir saltos de layout en el formulario */}
       <div className="min-h-[1.25rem] mt-1">
-        {error && (
+        {error ? (
           <p id={`${inputId}-error`} className="text-danger-text text-xs font-medium leading-tight">
             {error}
           </p>
-        )}
+        ) : helperText ? (
+          <p id={`${inputId}-helper`} className="text-ink-muted text-xs leading-tight">
+            {helperText}
+          </p>
+        ) : null}
       </div>
     </div>
   );

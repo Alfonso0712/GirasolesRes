@@ -198,6 +198,7 @@ exports[`LoginPage - Navegación y Heurísticas de Usabilidad > debe coincidir c
                 </svg>
               </div>
               <input
+                aria-describedby="usuario-helper"
                 aria-invalid="false"
                 autocomplete="username"
                 class="w-full min-h-[48px] py-3 rounded-xl border text-sm transition-all duration-150 outline-none text-ink placeholder:text-ink-faint pl-10 pr-4 border-line-strong bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20"
@@ -212,7 +213,14 @@ exports[`LoginPage - Navegación y Heurísticas de Usabilidad > debe coincidir c
             </div>
             <div
               class="min-h-[1.25rem] mt-1"
-            />
+            >
+              <p
+                class="text-ink-muted text-xs leading-tight"
+                id="usuario-helper"
+              >
+                Ejemplo: dany
+              </p>
+            </div>
           </div>
           <div
             class="mb-1 sm:mb-1.5 text-left "
