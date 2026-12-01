@@ -237,3 +237,32 @@ Al concluir las tareas de su rol, el participante responde los 10 ítems siguien
 | `PU-02` | | | | | | |
 | `PU-03` | | | | | | |
 | `PU-04` | | | | | | |
+
+---
+
+## 7. Pruebas Automáticas de Accesibilidad (WCAG 2.2 / `vitest-axe`)
+
+Para garantizar la evaluación continua de accesibilidad (ISO 9241-210 / P23) sin modificar la lógica de negocio, el proyecto cuenta con una suite automatizada en `frontend/src/test/a11y.test.tsx` impulsada por **`vitest-axe`** que audita automáticamente:
+
+- `LoginPage` (pantalla de inicio de sesión)
+- `InputField` (estado normal y estado con error de validación)
+- `ProductoCard` (producto disponible con cantidad en borrador y producto agotado)
+- `ModalWrapper` (diálogo modal base con foco y etiquetas ARIA)
+- `CobroModal` (flujo completo de cobro con métodos de pago y comprobante)
+
+### Cómo ejecutar `test:a11y`
+
+Desde la raíz del repositorio (en entornos Node 20 / CI):
+
+```bash
+npm --prefix frontend run test:a11y
+```
+
+En entornos locales con Node 24+ (donde el flag `--harmony-iterator-helpers` de `vitest.config.ts` ya es nativo):
+
+```bash
+npm --prefix frontend run test:a11y -- --execArgv="--import=./src/test/node20-preload.mjs"
+```
+
+> **Nota técnica:** La regla `color-contrast` se excluye únicamente en el entorno `jsdom` (al no existir renderizado canvas real); el contraste AA ($\ge 4.5:1$) se verifica mediante los tokens semánticos documentados en `P09` y auditoría en navegador real.
+
