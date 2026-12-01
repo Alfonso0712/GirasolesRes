@@ -126,4 +126,41 @@ describe('MesasPage - Pruebas de Caracterización y Salón de Mesas', () => {
     expect(screen.getByText('Mesa 1')).toBeInTheDocument();
     expect(screen.queryByText('Mesa 2')).not.toBeInTheDocument();
   });
+
+  it('P31: tarjetas usan role="group" con aria-label descriptivo y botones admin de 44px', async () => {
+    const hace25Min = new Date(Date.now() - 25 * 60 * 1000).toISOString();
+    vi.spyOn(mesaService, 'getMesasService').mockResolvedValue([
+      {
+        id: 'm-1',
+        nombre: 'Mesa 1',
+        activa: true,
+        ocupacion: 'Libre',
+      },
+      {
+        id: 'm-2',
+        nombre: 'Mesa 2',
+        activa: true,
+        ocupacion: 'Ocupada',
+        ocupadaDesde: hace25Min,
+      },
+    ]);
+
+    render(<MesasPage session={mockSession} onLogout={vi.fn()} />);
+
+    const grupoLibre = await screen.findByRole('group', { name: 'Mesa 1, Libre' });
+    expect(grupoLibre).toBeInTheDocument();
+
+    const grupoOcupada = screen.getByRole('group', { name: /Mesa 2, Ocupada, hace 2[45] minutos/i });
+    expect(grupoOcupada).toBeInTheDocument();
+
+    const btnEditar = screen.getByRole('button', { name: 'Editar Mesa 1' });
+    expect(btnEditar.className).toContain('min-h-[44px]');
+    expect(btnEditar.className).toContain('min-w-[44px]');
+
+    const btnDesactivarOcupada = screen.getByRole('button', {
+      name: 'No se puede desactivar una mesa ocupada',
+    });
+    expect(btnDesactivarOcupada).toBeDisabled();
+    expect(btnDesactivarOcupada.className).toContain('min-h-[44px]');
+  });
 });

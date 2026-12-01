@@ -23,6 +23,18 @@ interface MesaCardProps {
   onAccionRol?: (mesa: MesaItem, accion: string) => void;
 }
 
+function formatearTiempoOcupacion(ocupadaDesde?: string | null): string | null {
+  if (!ocupadaDesde) return null;
+  const ts = Date.parse(ocupadaDesde);
+  if (Number.isNaN(ts)) return null;
+  const mins = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+  if (mins === 1) return 'hace 1 minuto';
+  if (mins < 60) return `hace ${mins} minutos`;
+  const horas = Math.floor(mins / 60);
+  const resto = mins % 60;
+  return resto > 0 ? `hace ${horas} h ${resto} min` : `hace ${horas} h`;
+}
+
 export const MesaCard: React.FC<MesaCardProps> = ({
   mesa,
   esAdmin,
@@ -80,9 +92,17 @@ export const MesaCard: React.FC<MesaCardProps> = ({
     }
   };
 
+  const estadoLabel = esInactiva ? 'Inactiva' : mesa.ocupacion;
+  const tiempoOcupacionTexto =
+    !esInactiva && esOcupada ? formatearTiempoOcupacion(mesa.ocupadaDesde) : null;
+  const ariaLabelTarjeta = tiempoOcupacionTexto
+    ? `${mesa.nombre}, ${estadoLabel}, ${tiempoOcupacionTexto}`
+    : `${mesa.nombre}, ${estadoLabel}`;
+
   return (
     <div
-      role="article"
+      role="group"
+      aria-label={ariaLabelTarjeta}
       tabIndex={0}
       onKeyDown={handleKeyDown}
       className={`rounded-2xl border p-3.5 sm:p-4 flex flex-col justify-between min-h-[140px] h-auto relative select-none ${estiloCard} ${claseResaltado} ${
@@ -117,9 +137,9 @@ export const MesaCard: React.FC<MesaCardProps> = ({
               }}
               title={`Editar ${mesa.nombre}`}
               aria-label={`Editar ${mesa.nombre}`}
-              className="w-7 h-7 rounded-lg border border-neutral-200 bg-surface hover:bg-neutral-100 text-neutral-600 shadow-2xs inline-flex items-center justify-center transition-colors cursor-pointer"
+              className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-lg border border-neutral-200 bg-surface hover:bg-neutral-100 text-neutral-600 shadow-2xs inline-flex items-center justify-center transition-colors cursor-pointer"
             >
-              <Edit2 className="w-3.5 h-3.5 text-neutral-600" />
+              <Edit2 className="w-3.5 h-3.5 text-neutral-600" aria-hidden="true" />
             </button>
 
             <button
@@ -144,7 +164,7 @@ export const MesaCard: React.FC<MesaCardProps> = ({
                   ? 'No se puede desactivar una mesa ocupada'
                   : `Desactivar ${mesa.nombre}`
               }
-              className={`w-7 h-7 rounded-lg border shadow-2xs inline-flex items-center justify-center transition-colors ${
+              className={`min-w-[44px] min-h-[44px] w-11 h-11 rounded-lg border shadow-2xs inline-flex items-center justify-center transition-colors ${
                 !mesa.activa
                   ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200 cursor-pointer'
                   : esOcupada
@@ -152,7 +172,7 @@ export const MesaCard: React.FC<MesaCardProps> = ({
                   : 'bg-amber-50 hover:bg-amber-100 text-accent border-amber-200 cursor-pointer'
               }`}
             >
-              {mesa.activa ? <PowerOff className="w-3.5 h-3.5" /> : <Power className="w-3.5 h-3.5" />}
+              {mesa.activa ? <PowerOff className="w-3.5 h-3.5" aria-hidden="true" /> : <Power className="w-3.5 h-3.5" aria-hidden="true" />}
             </button>
           </div>
         )}
