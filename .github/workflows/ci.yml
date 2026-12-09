@@ -73,7 +73,7 @@ jobs:
       - name: Build Solution (Release)
         run: dotnet build GirasolesRes.sln --no-restore --configuration Release
 
-      - name: Run Unit & Integration Tests with Coverage (xUnit)
+      - name: Run Unit Tests with Coverage (xUnit)
         run: >-
           dotnet test GirasolesRes.sln --no-build --configuration Release --verbosity normal
           --collect:"XPlat Code Coverage"
